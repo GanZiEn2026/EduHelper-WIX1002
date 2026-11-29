@@ -51,7 +51,7 @@ public class Session {
         status = "CANCELLED";
     }
 
-    // Records Pre-Test 1 and Post-Test 2 on both Session and Student
+    // Records Pre-Test 1 and Post-Test 2 scores on both Session and Student
     public void recordTestScores(int t1, int t2) {
         test1Score = t1;
         test2Score = t2;
@@ -60,7 +60,7 @@ public class Session {
         }
     }
 
-    // Records student rating (1-5 stars), updates Tutor rating, then sets status to COMPLETED
+    // Records student rating (1-5 stars), updates Tutor's rating, and sets status to COMPLETED
     public void completeSession(int stars) throws InvalidInputException {
         if (stars < 1 || stars > 5) {
             throw new InvalidInputException("Rating must be between 1 and 5 stars. Got: " + stars);
@@ -72,12 +72,12 @@ public class Session {
         }
     }
 
-    // total session fee (hourly agreedPrice * hours)
+    // Calculates total session fee (hourly agreedPrice * hours)
     public double getTotalCost() {
         return agreedPrice * hours;
     }
 
-    // Calculates learning improvement (Post-Test 2 - Pre-Test 1)
+    // Calculates learning score improvement (Post-Test 2 minus Pre-Test 1)
     public int getScoreImprovement() {
         return test2Score - test1Score;
     }
