@@ -4,27 +4,24 @@
  */
 package eduhelper.wix1002;
 
-/**
- *
- * @author User
- */
 
-//student under user
+//student sub class of User
 //store extra data: subject, budget, two test score
+//Course and topic chosen AFTER registraion
 public class Student extends User {
     //protected= sutdent class and same file class all can use these string
     String subject;
+    String topic;
     double budget;
     int test1score;
     int test2score;
     
-    //public= othere java file can change use and change these
-    public Student(String id, String userName, String pw, String course,
-                   String subj, double money){
-        //super: give data to the User constructor
-        super(id, userName, pw, course);
-        subject = subj;
-        budget = money;
+    //Registration
+    public Student(String id, String userName, String pw, String contactInfo){
+        super(id, userName, pw, contactInfo);
+        subject = ""; //chosen later
+        topic = "";  //chosen later
+        budget = 0; //chosen later
         test1score =0;
         test2score =0;
            
@@ -40,7 +37,22 @@ public class Student extends User {
              + " | Post-Test: " + test2score + "/5";
     }
     
-    //save the test1 test2 score
+    //student pick course
+    public void setSubject(String subj){
+        subject = subj;
+    }
+    
+    //student pick topic
+    public void setTopic(String chosenTopic){
+        topic = chosenTopic;
+    }
+    
+    //student enter thier budget
+    public void setBudget(double money){
+        budget = money;
+    }
+    
+    //save the test score
     public void setTestScores(int t1, int t2){
         test1score = t1;
         test2score = t2;

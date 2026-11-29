@@ -10,18 +10,15 @@ package eduhelper.wix1002;
  */
 public class GoldTutor extends Tutor {
     
-    public GoldTutor(String id, String userName, String pw, String course,
-                     int score, double rate) throws InvalidInputException {
+    public GoldTutor(String id, String userName, String pw, String contactInfo)
+                     throws InvalidInputException {
         
-        super(id, userName, pw, course, score, rate);
+        super(id, userName, pw, contactInfo);
         
-        if (score <80){
-            throw new InvalidInputException(
-            "GoldTutor needs a diagnostic score of 80 or more. Got " + score + ".");
-        }
     }
     
     //gold tutor max limit of tution fees
+    @Override
     public double getMaxAllowedRate(){
         return 15.0;
     }

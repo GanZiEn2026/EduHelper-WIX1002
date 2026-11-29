@@ -60,7 +60,7 @@ public class Session {
         }
     }
 
-    // Records student rating (1-5 stars), updates Tutor's cumulative rating, and sets status to COMPLETED
+    // Records student rating (1-5 stars), updates Tutor's rating, and sets status to COMPLETED
     public void completeSession(int stars) throws InvalidInputException {
         if (stars < 1 || stars > 5) {
             throw new InvalidInputException("Rating must be between 1 and 5 stars. Got: " + stars);

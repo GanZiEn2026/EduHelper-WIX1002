@@ -9,18 +9,29 @@ package eduhelper.wix1002;
  * @author User
  */
 
-//parent class for(Student;Tutor)
+//parent class for(Student and Tutor)
 public abstract class User {
     
     String userId; //T001/S002
     String name;
     String password;
     String courseCode;//WIX1002
+    String contact;
     
-    public User(String id, String userName, String pw, String course){
+    //registration constructor (step 2)
+    //user only give name,password and contact
+    //courseCode empty (choosen later)
+    
+    public User(String id, String userName, String pw, String contactInfo){
         userId = id;
         name = userName;
         password = pw;
+        courseCode = ""; //not chosen yet
+        contact = contactInfo;
+    }
+    
+    //called when user pick a course
+    public void setCourseCode(String course){
         courseCode = course;
     }
     
