@@ -1,39 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package eduhelper.wix1002;
-
-/**
- *
- * @author User
- */
-
-//parent class for(Student;Tutor)
+//parent class for (Student;Tutor)
 public abstract class User {
     
-    String userId; //T001/S002
+    String userId; //T001/S001
     String name;
     String password;
-    String courseCode;//WIX1002
+    String courseCode; //WIX1002
+    String contactNumber;
     
-    public User(String id, String userName, String pw, String course){
+    // 5-parameter constructor (with contactNumber)
+    public User(String id, String userName, String pw, String course, String contact) {
         userId = id;
         name = userName;
         password = pw;
         courseCode = course;
+        contactNumber = contact;
     }
     
-    //ever subclass write its own method (polymorphism)
+    //ever subclass writes its own method (polymorphism)
     public abstract String getRoleSummary();
     
-    //check if password typed is correct
-    public boolean checkPassword(String input){
-        if(input.equals(password)){
-            return true;
-        }else{
-            return false;
-        }
+    //check if password typedis correct
+    public boolean checkPassword(String input) {
+        return input.equals(password);
     }
-    
-}  
+}
