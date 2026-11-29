@@ -3,8 +3,7 @@ public class StandardTutor extends Tutor {
     
     public StandardTutor(String id, String userName, String pw, String course, String contact, 
                          int score, double rate) throws InvalidInputException {
-        super(id, userName, pw, course, score, rate);
-        contactNumber = contact; 
+        super(id, userName, pw, course, contact, score, rate);
         
         //rule: StandardTutor need a score from 50 to 79 ***rule can be changes
         if (score <50 || score > 79){
