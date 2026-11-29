@@ -4,8 +4,7 @@ public class GoldTutor extends Tutor {
     public GoldTutor(String id, String userName, String pw, String course, String contact,
                      int score, double rate) throws InvalidInputException {
         
-        super(id, userName, pw, course, score, rate);
-        contactNumber = contact;
+        super(id, userName, pw, course, contact, score, rate);
         
         if (score <80){
             throw new InvalidInputException(
