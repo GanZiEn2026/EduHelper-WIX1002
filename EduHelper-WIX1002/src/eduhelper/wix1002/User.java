@@ -16,11 +16,6 @@ public abstract class User {
         courseCode = course;
         contactNumber = contact;
     }
-
-    // 4-parameter constructor (for existing code without contactNumber)
-    public User(String id, String userName, String pw, String course) {
-        this(id, userName, pw, course, "Not provided");
-    }
     
     //ever subclass writes its own method (polymorphism)
     public abstract String getRoleSummary();

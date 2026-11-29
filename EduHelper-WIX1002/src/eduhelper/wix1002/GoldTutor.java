@@ -5,7 +5,7 @@ public class GoldTutor extends Tutor {
                      int score, double rate) throws InvalidInputException {
         
         super(id, userName, pw, course, score, rate);
-        this.contactNumber = contact;
+        contactNumber = contact;
         
         if (score <80){
             throw new InvalidInputException(
