@@ -1,0 +1,1 @@
+In Java, an array stores multiple values of the same data type in a fixed-size structure. Array indexing starts at 0, and the last element is at index length - 1.
