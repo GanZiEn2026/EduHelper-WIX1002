@@ -66,7 +66,7 @@ public class AIHelper {
         return content.toString();
     }
 
-    // Step 5a: Generates 20 Tutor Diagnostic Questions (16 BASIC + 4 HARD)
+    // Generates 20 Tutor Diagnostic Questions (16 BASIC + 4 HARD)
     public Question[] generateTutorDiagnosticTest(String lectureNotes, String courseCode)
             throws AIServiceException {
         String prompt = "You are a Java university examiner for " + courseCode + ". "
@@ -82,7 +82,7 @@ public class AIHelper {
         return parseQuestions(rawResponse, courseCode, "All Topics", 20);
     }
 
-    // Step 5b & 8: Generates topic-specific questions for Student Test 1 or Test 2
+    // Generates topic-specific questions for Student Test 1 or Test 2
     public Question[] generateStudentTopicTest(String lectureNotes, String courseCode,
                                                String topic, int numQuestions)
             throws AIServiceException {
@@ -97,7 +97,7 @@ public class AIHelper {
         return parseQuestions(rawResponse, courseCode, topic, numQuestions);
     }
 
-    // Step 5b: Generates a weakness summary for the tutor based on Student Test 1 answers
+    // Generates a weakness summary for the tutor based on Student Test 1 answers
     public String generateWeaknessSummary(Student student, Question[] questions, char[] answers)
             throws AIServiceException {
         StringBuilder wrongList = new StringBuilder();
