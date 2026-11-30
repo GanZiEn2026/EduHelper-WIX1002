@@ -1,11 +1,4 @@
 package eduhelper.wix1002;
-
-/**
- *
- * @author User
- */
-
-//parent class for(Student and Tutor)
 public abstract class User {
     
     String userId; //T001/S001
@@ -29,7 +22,6 @@ public abstract class User {
     //called when user pick a course
     public void setCourseCode(String course){
         courseCode = course;
-        contactNumber = contact;
     }
     
     //ever subclass writes its own method (polymorphism)
