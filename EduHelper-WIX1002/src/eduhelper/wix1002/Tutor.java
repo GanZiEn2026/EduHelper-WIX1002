@@ -17,10 +17,10 @@ public abstract class Tutor extends User {
     double ratingSum;
     int ratingCount;
     
-    public Tutor(String id, String userName, String pw, String course,
+    public Tutor(String id, String userName, String pw, String course, String contact, 
                  int score, double rate) throws InvalidInputException {
         
-        super(id, userName, pw ,course);
+        super(id, userName, pw ,course, contact);
         
         //rule: tutor score above 50 to register ***need to change!!!
         if(score <50){

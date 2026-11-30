@@ -19,10 +19,10 @@ public class Student extends User {
     int test2score;
     
     //public= othere java file can change use and change these
-    public Student(String id, String userName, String pw, String course,
+    public Student(String id, String userName, String pw, String course, String contact, 
                    String subj, double money){
         //super: give data to the User constructor
-        super(id, userName, pw, course);
+        super(id, userName, pw, course, contact);
         subject = subj;
         budget = money;
         test1score =0;
