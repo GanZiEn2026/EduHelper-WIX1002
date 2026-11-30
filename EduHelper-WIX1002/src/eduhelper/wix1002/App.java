@@ -20,11 +20,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage){
         try{
-        Parent root = FXMLLoader.load(getClass().getResource("mainmenu.fxml"));
-        Scene scene = new Scene(root,600,600);
+        Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
+        Scene scene = new Scene(root);
         stage.setScene(scene);
         
-        stage.setMaximized(true);
+        stage.setMaximized(false);
         stage.show();
     } catch (Exception e){
     e.printStackTrace();
