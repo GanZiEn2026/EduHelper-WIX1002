@@ -67,11 +67,10 @@ public class LoginController {
                 String id = parts[0];
                 String name = parts[1];
                 String pw = parts[2];
-                String course = parts[3];
-                String subj = parts[4];
-                double money = Double.parseDouble(parts[5]);
+                String info = parts[3];
+                
 
-                users[index] = new Student(id, name, pw, course, subj, money);
+                users[index] = new Student(id, name, pw, info);
                 index++;
             }
         }
