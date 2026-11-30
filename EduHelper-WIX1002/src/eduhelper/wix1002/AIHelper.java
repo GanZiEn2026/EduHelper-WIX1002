@@ -8,6 +8,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
@@ -65,7 +66,7 @@ public class AIHelper {
         return content.toString();
     }
 
-    // SGenerates 20 Tutor Diagnostic Questions (16 BASIC + 4 HARD)
+    // Step 5a: Generates 20 Tutor Diagnostic Questions (16 BASIC + 4 HARD)
     public Question[] generateTutorDiagnosticTest(String lectureNotes, String courseCode)
             throws AIServiceException {
         String prompt = "You are a Java university examiner for " + courseCode + ". "
@@ -81,7 +82,7 @@ public class AIHelper {
         return parseQuestions(rawResponse, courseCode, "All Topics", 20);
     }
 
-    // Generates topic-specific questions for Student Test 1 or Test 2
+    // Step 5b & 8: Generates topic-specific questions for Student Test 1 or Test 2
     public Question[] generateStudentTopicTest(String lectureNotes, String courseCode,
                                                String topic, int numQuestions)
             throws AIServiceException {
@@ -96,7 +97,7 @@ public class AIHelper {
         return parseQuestions(rawResponse, courseCode, topic, numQuestions);
     }
 
-    // Generates a weakness summary for the tutor based on Student Test 1 answers
+    // Step 5b: Generates a weakness summary for the tutor based on Student Test 1 answers
     public String generateWeaknessSummary(Student student, Question[] questions, char[] answers)
             throws AIServiceException {
         StringBuilder wrongList = new StringBuilder();
@@ -113,12 +114,12 @@ public class AIHelper {
         }
 
         if (wrongCount == 0) {
-            return "Student " + student.name + " scored 100% on topic " + student.subject
+            return "Student " + student.name + " scored 100% on topic " + student.topic
                  + ". Recommend advancing to challenging problem-solving exercises.";
         }
 
         String prompt = "You are an academic assistant preparing a brief report for a peer tutor. "
-                + "Student " + student.name + " took a diagnostic quiz on topic '" + student.subject + "' "
+                + "Student " + student.name + " took a diagnostic quiz on topic '" + student.topic + "' "
                 + "and missed the following questions:\n" + wrongList
                 + "\nWrite a clear 3-bullet summary of the student's specific conceptual weaknesses and what the tutor should focus on first.";
 
@@ -160,7 +161,7 @@ public class AIHelper {
 
         HttpURLConnection conn = null;
         try {
-            URL url = new URL(apiUrl);
+            URL url = URI.create(apiUrl).toURL();
             conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("POST");
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
@@ -195,8 +196,8 @@ public class AIHelper {
 
             return extractAssistantContent(responseJson);
 
-        } catch (IOException e) {
-            throw new AIServiceException("Network error connecting to ILMU API: " + e.getMessage(), e);
+        } catch (Exception e) {
+            throw new AIServiceException("Error connecting to ILMU API: " + e.getMessage(), e);
         } finally {
             if (conn != null) {
                 conn.disconnect();
