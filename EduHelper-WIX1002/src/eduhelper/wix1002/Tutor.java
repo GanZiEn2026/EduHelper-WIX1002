@@ -12,32 +12,26 @@ package eduhelper.wix1002;
 //tutor also sub class of User
 public abstract class Tutor extends User {
     
-    int diagnosticScore;
-    double hourlyRate;
-    double ratingSum;
-    int ratingCount;
+    int diagnosticScore; //score from diagnostic quiz(0-20)
+    double hourlyRate;   //money/hr for tutor charge
+    double ratingSum;    //total for all star ratings given
+    int ratingCount;     //how many ratings were given
     
-    public Tutor(String id, String userName, String pw, String course, String contact, 
-                 int score, double rate) throws InvalidInputException {
+    //passMark: at least score 15 question to become tutor 
+    static int passMark = 15;
+    
+    //registration for tutor
+    public Tutor(String id, String userName, String pw, String contactInfo)
+                 throws InvalidInputException {
         
-        super(id, userName, pw ,course, contact);
-        
-        //rule: tutor score above 50 to register ***need to change!!!
-        if(score <50){
-            throw new InvalidInputException(
-            "Diagnostic score "+score+" is below 50. Tutor is not qualified.");
-        }
-        if (score > 100) {
-            throw new InvalidInputException("Diagnostic score cannot be more than 100.");
-        }
-        
-        diagnosticScore = score;
-        hourlyRate = rate;
+        super(id, userName, pw ,contactInfo);
+        diagnosticScore = 0;
+        hourlyRate = 0;
         ratingSum = 0;
         ratingCount = 0;
     }
-    
-    //Goldtutor retrun 15.0 and StandardTutor return 10.0
+            
+    //Goldtutor retrun 15.0 per hr and StandardTutor return 10.0 per hr
     public abstract double getMaxAllowedRate();
     
     //own version of getRoleSummary() from User
@@ -48,7 +42,29 @@ public abstract class Tutor extends User {
              + " | Average rating: " + getAverageRating() + "/5";
     }
     
+    public void setDiagnosticResult(int score)throws InvalidInputException{
+        if(score <passMark){
+            throw new InvalidInputException(
+            "Diagnostic score "+score+" is below 15. Tutor is not qualified.");
+        }
+        if (score > 20) {
+            throw new InvalidInputException("Diagnostic score cannot be more than 20.");
+        }
+        
+        diagnosticScore = score;
+    }
+    
+    //tutor set rate used in standardTutor & Goldtutor part
+    public void setCourseRate(double rate)throws InvalidInputException{
+        if(rate > getMaxAllowedRate()){
+            throw new InvalidInputException(
+            "Rate RM" + rate + " is too high. Maximum allowed is RM" + getMaxAllowedRate() + ".");
+        }
+        hourlyRate = rate;
+    }
+    
     //Add star rating (1 to 5) to the totals
+    //!!!need to be change!!!
     public void updateRating(int stars){
         if (stars >= 1 && stars <= 5) {
             ratingSum = ratingSum + stars;
@@ -65,17 +81,33 @@ public abstract class Tutor extends User {
     }
     
     //check new hourly rate against the tutor fees limit
-    public void setHourlyRate(double newRate) throws InvalidInputException{
+    /*public void setHourlyRate(double newRate) throws InvalidInputException{
         if(newRate>getMaxAllowedRate()){
             throw new InvalidInputException(
             "Rate RM" + newRate + " is too high. Maximum allowed is RM" + getMaxAllowedRate() + ".");
         }
         hourlyRate = newRate;
-    }
+    }*/
     
     //User by FileManager put saved rating back when the program starts
     public void setRatingData(double sum, int count){
         ratingSum = sum;
         ratingCount = count;
     }
+    
+    //AFTER tutor finish 20 question test
+    public static Tutor createTutor(String id, String userName, String pw,
+            String contactInfo, int score) throws InvalidInputException{
+                Tutor t;
+                if(score >=18){
+                    t = new GoldTutor(id,userName,pw,contactInfo);
+                }else if (score >= passMark){
+                    t = new StandardTutor(id, userName,pw,contactInfo);
+                }else{
+                    throw new InvalidInputException(
+                    "Diagnostic score "+score+"/20 is below the pass mark 16. Tutor is not qualified.");
+                }
+                t.setDiagnosticResult(score);
+                return t;
+            }
 }
