@@ -5,8 +5,12 @@
 package eduhelper.wix1002;
 
 
+import java.io.IOException;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.layout.StackPane;
 
 /**
  *
@@ -19,6 +23,22 @@ public class MainMenuController {
     public void displayName(String username) {
         
         
+    }
+    @FXML
+    private StackPane contentArea;
+
+    // Matches the On Action name for Button 1
+    @FXML
+    void openDiagnosisTest(ActionEvent event) {
+        loadPage("DiagnosisTest.fxml");
+    }
+    private void loadPage(String fxmlFileName) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(fxmlFileName));
+            contentArea.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     
 }
