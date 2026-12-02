@@ -26,12 +26,90 @@ public class MainMenuController {
     }
     @FXML
     private StackPane contentArea;
+    
+    private FileManager fileManager = new FileManager();
+    private User[] users = new User[100];
+    private int userCount = 0;
+    private Session[] sessions = new Session[100];
+    private int sessionCount = 0;
+    
+    private User currentUser;
+    private Tutor selectedTutor;
+    private Session currentSession;
 
-    // Matches the On Action name for Button 1
+    public void setLoggedInUser(User user) {
+        this.currentUser = user;
+        displayName(user.name);
+    }
+    
+    
+
+
+// Matches the On Action name for Button 1
     @FXML
     void openDiagnosisTest(ActionEvent event) {
         loadPage("DiagnosisTest.fxml");
     }
+    
+    @FXML
+    void openTutorNegotiation(ActionEvent event) {
+        try {
+            // Reload latest users and sessions from files
+            userCount = fileManager.loadUsers(users);
+            sessionCount = fileManager.loadSessions(sessions, users, userCount);
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("TutorNegotiation.fxml"));
+            Parent root = loader.load();
+
+            TutorNegotiationController negController = loader.getController();
+
+            // Get logged-in Student (or fallback to first Student in users.txt)
+            Student student = (currentUser instanceof Student)
+                    ? (Student) currentUser
+                    : findFirstAvailableStudent();
+
+            if (student != null) {
+                
+                negController.initData(student, users, userCount, fileManager, sessions, sessionCount);
+            }
+
+            contentArea.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private Student findFirstAvailableStudent() {
+        for (int i = 0; i < userCount; i++) {
+            if (users[i] instanceof Student) {
+                return (Student) users[i];
+            }
+        }
+        // Fallback student if users.txt has no students yet
+        Student fallback = new Student("S001", "Test Student", "1234", "0123456789");
+        fallback.setCourseCode("WIX1002");
+        fallback.setBudget(50.0);
+        return fallback;
+    }
+    
+    private Tutor findFirstAvailableTutor() {
+        for (int i = 0; i < userCount; i++) {
+            if (users[i] instanceof Tutor) {
+                return (Tutor) users[i];
+            }
+        }
+        try {
+        Tutor dummy = Tutor.createTutor("T001", "DefaultTutor", "1234", "0123456789", 18);
+        dummy.setCourseCode("WIX1002");
+        dummy.setCourseRate(15.0);
+        return dummy;
+    } catch (InvalidInputException e) {
+        e.printStackTrace();
+        return null;
+    }
+    }
+    
+    
     private void loadPage(String fxmlFileName) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxmlFileName));
