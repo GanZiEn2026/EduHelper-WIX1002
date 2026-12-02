@@ -4,72 +4,89 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<StackPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.DiagnosisTestController">
+<StackPane prefHeight="520.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.DiagnosisTestController">
    <children>
-      <BorderPane fx:id="quizPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" visible="false">
-         <center>
-            <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
+      <!-- QUIZ SCREEN -->
+      <BorderPane fx:id="quizPane" maxHeight="440.0" maxWidth="620.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;" visible="false">
+         <padding>
+            <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
+         </padding>
+         <top>
+            <VBox spacing="12.0">
                <children>
-                  <Label fx:id="questionLabel" text="Test Question" wrapText="true">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <RadioButton fx:id="option1" mnemonicParsing="false" text="RadioButton">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="optionsGroup" />
-                     </toggleGroup>
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton fx:id="option2" mnemonicParsing="false" text="RadioButton" toggleGroup="$optionsGroup">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton fx:id="option3" mnemonicParsing="false" text="RadioButton" toggleGroup="$optionsGroup">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton fx:id="option4" mnemonicParsing="false" text="RadioButton" toggleGroup="$optionsGroup">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </RadioButton>
-                  <Button fx:id="nextButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleNext" text="Next">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Button>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="caption, text-bold, accent" text="DIAGNOSIS TEST" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="progressLabel" styleClass="caption, text-muted" text="Question 1 of 10" />
+                     </children>
+                  </HBox>
+                  <Separator />
+               </children>
+            </VBox>
+         </top>
+         <center>
+            <VBox alignment="CENTER_LEFT" spacing="18.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="questionLabel" styleClass="title-4" text="Test Question" wrapText="true" />
+                  <VBox spacing="10.0">
+                     <children>
+                        <RadioButton fx:id="option1" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 1">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="optionsGroup" />
+                           </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="option2" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 2" toggleGroup="$optionsGroup" />
+                        <RadioButton fx:id="option3" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 3" toggleGroup="$optionsGroup" />
+                        <RadioButton fx:id="option4" maxWidth="1.7976931348623157E308" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 4" toggleGroup="$optionsGroup" />
+                     </children>
+                  </VBox>
                </children>
                <padding>
-                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  <Insets bottom="16.0" top="18.0" />
                </padding>
             </VBox>
          </center>
-      </BorderPane>
-      <BorderPane fx:id="startPane" prefHeight="200.0" prefWidth="200.0">
-         <center>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <bottom>
+            <VBox spacing="14.0">
                <children>
-                  <Label fx:id="titleLabel" text="Proficiency Diagnosis Test">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-                  <Label fx:id="historyLabel" text="Previous Attempts: None" />
-                  <Button fx:id="startButton" mnemonicParsing="false" onAction="#startQuiz" text="Start" />
+                  <Separator />
+                  <HBox alignment="CENTER_RIGHT">
+                     <children>
+                        <Button fx:id="nextButton" defaultButton="true" mnemonicParsing="false" onAction="#handleNext" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="accent" text="Next Question →" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </bottom>
+      </BorderPane>
+
+      <!-- START SCREEN -->
+      <BorderPane fx:id="startPane" maxHeight="340.0" maxWidth="480.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
+         <padding>
+            <Insets bottom="36.0" left="40.0" right="40.0" top="36.0" />
+         </padding>
+         <center>
+            <VBox alignment="CENTER" spacing="16.0" BorderPane.alignment="CENTER">
+               <children>
+                  <Label fx:id="titleLabel" styleClass="title-2" text="Proficiency Diagnosis Test" textAlignment="CENTER" wrapText="true" />
+                  <Label styleClass="text-muted" text="5 Multiple-Choice Questions " textAlignment="CENTER" wrapText="true" />
+                  <Separator maxWidth="240.0" />
+                  <Label fx:id="historyLabel" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 6 16;" styleClass="caption" text="Previous Attempts: None" />
                </children>
             </VBox>
          </center>
+         <bottom>
+            <Button fx:id="startButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#startQuiz" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="accent, large" text="Start Assessment" BorderPane.alignment="CENTER" />
+         </bottom>
       </BorderPane>
    </children>
 </StackPane>

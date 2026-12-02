@@ -11,7 +11,7 @@
          <children>
             <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="64.0" prefWidth="162.0" text="Profile" VBox.vgrow="ALWAYS" />
             <Button fx:id="testButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openDiagnosisTest" prefHeight="0.0" text="Proficiency Diagnosis Test" textAlignment="CENTER" wrapText="true" VBox.vgrow="ALWAYS" />
-            <Button fx:id="tutorButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="0.0" text="Tutor Negotiation" textAlignment="CENTER" VBox.vgrow="ALWAYS" />
+            <Button fx:id="tutorButton" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="0.0" text="Tutor Negotiation" textAlignment="CENTER" VBox.vgrow="ALWAYS" />
             <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="0.0" text="Button" textAlignment="CENTER" VBox.vgrow="ALWAYS" />
             <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="0.0" text="Button" textAlignment="CENTER" VBox.vgrow="ALWAYS" />
             <Button maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" mnemonicParsing="false" prefHeight="0.0" text="Button" textAlignment="CENTER" VBox.vgrow="ALWAYS" />

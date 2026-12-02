@@ -4,15 +4,12 @@
  */
 package eduhelper.wix1002;
 
-import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Scanner;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -38,7 +35,9 @@ public class LoginController {
     
     private String[] roles = {"Student","Tutor"};
     
+    private FileManager fileManager = new FileManager();
     private User[] users = new User[100];
+    private int userCount = 0;
        
     
     private Stage stage;
@@ -49,6 +48,8 @@ public class LoginController {
     public void initialize(){
         roleChoiceBox.getItems().addAll(roles);
         roleChoiceBox.setValue("Student");
+        
+        userCount = fileManager.loadUsers(users);
     }
             
     
@@ -80,7 +81,7 @@ public class LoginController {
 }
     //handles login when button is pressed, if info is valid, transitions to next scenes, if not, popup error
     public void login(ActionEvent event) throws IOException{
-        loadUsersFromFile();
+        userCount = fileManager.loadUsers(users);
         String username = nameTextField.getText();
         String password = passwordTextField.getText();
         
@@ -98,7 +99,7 @@ public class LoginController {
         root = loader.load();
         
         MainMenuController MainMenuController = loader.getController();
-        MainMenuController.displayName(username);
+        MainMenuController.setLoggedInUser(loggedinUser);
         
         //root = FXMLLoader.load(getClass().getResource("mainmenu.fxml"));
         stage = (Stage)((Node)event.getSource()).getScene().getWindow();
@@ -119,30 +120,55 @@ public class LoginController {
     @FXML
     //handles registration
     public void register(ActionEvent event){
-        String username = nameTextField.getText().trim();
+    String username = nameTextField.getText().trim();
     String password = passwordTextField.getText().trim();
+    String selectedRole = roleChoiceBox.getValue();
 
     if (username.isEmpty() || password.isEmpty()) {
         showAlert(Alert.AlertType.WARNING, "Missing Info", "Please enter both Name and Password.");
         return;
     }
+    if (userCount >= users.length) {
+            showAlert(Alert.AlertType.ERROR, "Storage Full", "Maximum user limit reached.");
+            return;
+        }
     
-    String id = "S" + (int)(Math.random() * 900 + 100);
-    String course = "Computer Science";
-    String subject = "WIX1002";
-    double budget = 0.0;
-    
-    try (BufferedWriter writer = new BufferedWriter(new FileWriter("users.txt", true))) {
-        writer.write(id + "," + username + "," + password + "," + course + "," + subject + "," + budget);
-        writer.newLine();
-        
-        showAlert(Alert.AlertType.INFORMATION, "Success", "Account registered for " + username + "!");
+       
+    if (selectedRole.equals("Student")) {
+            String id = fileManager.generateStudentId(users, userCount);
+            Student s = new Student(id, username, password, "No Contact");
+            s.setCourseCode("WIX1002");
+            s.setSubject("Computer Science");
+            s.setTopic("General");
+            s.setBudget(0.0);
+            s.setTestScores(0, 0);
+
+            users[userCount] = s;
+            userCount++;
+
+        } else if (selectedRole.equals("Tutor")) {
+            try {
+                String id = fileManager.generateTutorId(users, userCount);
+                // Default diagnostic score 80 (adjust to match your Tutor.createTutor rules)
+                Tutor t = Tutor.createTutor(id, username, password, "No Contact", 15);
+                t.setCourseCode("WIX1002");
+                t.setCourseRate(10.0);
+                t.setRatingData(0.0, 0);
+
+                users[userCount] = t;
+                userCount++;
+            } catch (InvalidInputException e) {
+                showAlert(Alert.AlertType.ERROR, "Registration Error", e.getMessage());
+                return;
+            }
+        }
+
+        // 5. Save the updated array back to users.txt via FileManager
+        fileManager.saveUsers(users, userCount);
+
+        showAlert(Alert.AlertType.INFORMATION, "Success", selectedRole + " account registered for " + username + "!");
         nameTextField.clear();
         passwordTextField.clear();
-    } catch (IOException e) {
-        showAlert(Alert.AlertType.ERROR, "File Error", "Could not save user to file.");
-        e.printStackTrace();
-    }        
         
     }
         
