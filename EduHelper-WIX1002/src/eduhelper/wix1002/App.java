@@ -19,6 +19,9 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage){
+        Application.setUserAgentStylesheet(
+        getClass().getResource("nord-dark.css").toExternalForm()
+    );
         try{
         Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         Scene scene = new Scene(root);
