@@ -50,7 +50,10 @@ public class MainMenuController {
     void openDiagnosisTest(ActionEvent event) {
         loadPage("DiagnosisTest.fxml");
     }
-    
+    @FXML
+    void openProfile(ActionEvent event) {
+        loadPage("ProfilePage.fxml");
+    }
     @FXML
     void openTutorNegotiation(ActionEvent event) {
         try {

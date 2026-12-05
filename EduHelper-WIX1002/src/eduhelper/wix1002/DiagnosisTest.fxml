@@ -15,7 +15,7 @@
 <StackPane prefHeight="520.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.DiagnosisTestController">
    <children>
       <!-- QUIZ SCREEN -->
-      <BorderPane fx:id="quizPane" maxHeight="440.0" maxWidth="620.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;" visible="false">
+      <BorderPane fx:id="quizPane" maxHeight="440.0" maxWidth="620.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
          <padding>
             <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
          </padding>
