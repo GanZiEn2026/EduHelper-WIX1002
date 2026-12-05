@@ -38,6 +38,7 @@ public class DiagnosisTestController {
     @FXML private RadioButton option4;
     @FXML private ToggleGroup optionsGroup;
     @FXML private Button nextButton;
+    @FXML private Label progressLabel;
 
     // 2. Java Arrays for Questions, Options, and Answers
     private final String[] questions = {
@@ -100,6 +101,7 @@ public class DiagnosisTestController {
         startPane.setVisible(false);
         quizPane.setVisible(true);
         loadQuestion(currentIndex);
+        progressLabel.setText("Question " + 1 + " of " + questions.length);
     }
     
     private void finishQuiz() {
@@ -157,6 +159,7 @@ public class DiagnosisTestController {
         currentIndex++;
         if (currentIndex < questions.length) {
             loadQuestion(currentIndex);
+            progressLabel.setText("Question " + (currentIndex+1) + " of " + questions.length);
         } else {
             finishQuiz();
         }
