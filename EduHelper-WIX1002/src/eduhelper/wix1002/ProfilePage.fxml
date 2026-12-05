@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/27.0.1.1">
+   <children>
+      <BorderPane layoutX="10.0" layoutY="10.0" prefHeight="620.0" prefWidth="860.0" styleClass="root-pane" stylesheets="@profile.css">
+         <top>
+            <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+               <padding>
+                  <Insets bottom="14.0" left="24.0" right="24.0" top="14.0" />
+               </padding>
+               <children>
+                  <Label styleClass="page-title" text="My profile" />
+               </children>
+            </HBox>
+         </top>
+         <left>
+            <VBox alignment="TOP_CENTER" prefWidth="250.0" spacing="10.0" styleClass="side-panel">
+               <padding>
+                  <Insets bottom="28.0" left="20.0" right="20.0" top="32.0" />
+               </padding>
+               <children>
+                  <StackPane>
+                     <children>
+                        <Circle radius="48.0" styleClass="avatar-circle" />
+                        <Label fx:id="initialsLabel" styleClass="avatar-initials" text="AB" />
+                     </children>
+                  </StackPane>
+                  <Label fx:id="nameLabel" styleClass="side-name" text="Full name" />
+                  <Label fx:id="roleBadge" styleClass="role-badge" text="Student" />
+                  <Label fx:id="idLabel" styleClass="muted" text="ID: S001" />
+                  <Separator prefWidth="200.0" />
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label fx:id="stat1Value" styleClass="stat-value" text="-" />
+                        <Label fx:id="stat1Caption" styleClass="muted" text="Pre-test" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="CENTER" spacing="2.0">
+                     <children>
+                        <Label fx:id="stat2Value" styleClass="stat-value" text="-" />
+                        <Label fx:id="stat2Caption" styleClass="muted" text="Post-test" />
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </left>
+         <center>
+            <VBox spacing="22.0" styleClass="content-area">
+               <padding>
+                  <Insets bottom="28.0" left="32.0" right="32.0" top="28.0" />
+               </padding>
+               <children>
+                  <VBox spacing="12.0" styleClass="section">
+                     <children>
+                        <Label styleClass="section-title" text="Personal details" />
+                        <GridPane hgap="16.0" vgap="12.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="140.0" prefWidth="140.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Full name" GridPane.rowIndex="0" />
+                              <TextField fx:id="nameField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="Contact number" GridPane.rowIndex="1" />
+                              <TextField fx:id="contactField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label fx:id="courseLabel" text="Course code" GridPane.rowIndex="2" />
+                              <TextField fx:id="courseField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                              <Label fx:id="subjectLabel" text="Subject" GridPane.rowIndex="3" />
+                              <TextField fx:id="subjectField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                              <Label fx:id="topicLabel" text="Topic to improve" GridPane.rowIndex="4" />
+                              <TextField fx:id="topicField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label fx:id="budgetLabel" text="Maximum budget (RM/hr)" GridPane.rowIndex="5" />
+                              <TextField fx:id="budgetField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <Label fx:id="rateLabel" text="Hourly rate (RM)" GridPane.rowIndex="6" />
+                              <VBox spacing="2.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                 <children>
+                                    <TextField fx:id="rateField" />
+                                    <Label fx:id="rateHint" styleClass="muted" text="Maximum RM15.00/hr for your tier" />
+                                 </children>
+                              </VBox>
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                        <HBox alignment="CENTER_RIGHT">
+                           <children>
+                              <Button fx:id="saveButton" onAction="#onSaveProfile" styleClass="primary-button" text="Save changes" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox spacing="12.0" styleClass="section">
+                     <children>
+                        <Label styleClass="section-title" text="Change password" />
+                        <GridPane hgap="16.0" vgap="12.0">
+                           <columnConstraints>
+                              <ColumnConstraints minWidth="140.0" prefWidth="140.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label text="Current password" GridPane.rowIndex="0" />
+                              <PasswordField fx:id="currentPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                              <Label text="New password" GridPane.rowIndex="1" />
+                              <PasswordField fx:id="newPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <Label text="Confirm new password" GridPane.rowIndex="2" />
+                              <PasswordField fx:id="confirmPasswordField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                           <rowConstraints>
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                           </rowConstraints>
+                        </GridPane>
+                        <HBox alignment="CENTER_RIGHT">
+                           <children>
+                              <Button fx:id="passwordButton" onAction="#onChangePassword" styleClass="secondary-button" text="Update password" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <Label fx:id="messageLabel" styleClass="message-label" wrapText="true" />
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+   </children>
+</AnchorPane>
