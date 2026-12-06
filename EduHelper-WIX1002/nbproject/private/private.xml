@@ -3,27 +3,18 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/EduHelperWIX1002.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/BudgetTooLowException.java</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/DiagnosisTestController.java</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/DiagnosisTest.fxml</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/TutorNegotiationController.java</file>
             <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/App.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/nbproject/project.properties</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Student.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/InvalidInputException.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/NegotiatingTesting.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/NegotiationFailedException.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Negotiator.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/NoTutorFound.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Session.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/StandardTutor.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/User.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Matcher.java</file>
             <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/GoldTutor.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Tutor.java</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/LoginController.java</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/Login.fxml</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/MainMenuController.java</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/ProfilePageController.java</file>
             <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/AIServiceException.java</file>
             <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/src/eduhelper/wix1002/AIHelper.java</file>
+            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/sessions.txt</file>
             <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/notes.txt</file>
-            <file>file:/C:/Users/Alex%20Ting/Documents/NetBeansProjects/EduHelper-WIX1002/EduHelper-WIX1002/users.txt</file>
         </group>
     </open-files>
 </project-private>

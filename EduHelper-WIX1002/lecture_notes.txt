@@ -1,0 +1,68 @@
+COURSE: WIX1002 - Fundamentals of Programming (Java)
+====================================================================
+
+TOPIC 1: INTRODUCTION TO JAVA & PROGRAM STRUCTURE
+- Java is a high-level, object-oriented, platform-independent programming language.
+- Java source code (.java) is compiled by the Java Compiler (javac) into bytecode (.class).
+- The Java Virtual Machine (JVM) executes bytecode, enabling "Write Once, Run Anywhere".
+- Every standalone Java application must have a main method as its entry point:
+  public static void main(String[] args)
+- Statements end with a semicolon (;), and code blocks are enclosed in curly braces ({ }).
+- Single-line comments start with //, while multi-line comments are enclosed in /* ... */.
+
+TOPIC 2: VARIABLES, DATA TYPES & OPERATORS
+- Primitive Data Types (8 total):
+  1. byte: 8-bit signed integer (-128 to 127)
+  2. short: 16-bit signed integer (-32,768 to 32,767)
+  3. int: 32-bit signed integer (default value for instance/array elements: 0)
+  4. long: 64-bit signed integer (suffix L, e.g., 100L)
+  5. float: 32-bit floating-point (suffix f, e.g., 3.14f, default: 0.0f)
+  6. double: 64-bit floating-point (default for decimals, default value: 0.0)
+  7. char: 16-bit Unicode character enclosed in single quotes (e.g., 'A', default: '\u0000')
+  8. boolean: true or false (default value: false)
+- Reference Data Types: Strings, Arrays, and Objects (default value: null).
+- Constants are declared using the final keyword (e.g., final double PI = 3.14159;).
+- Type Casting:
+  - Widening (Implicit): smaller type to larger type (int -> double). No data loss.
+  - Narrowing (Explicit): larger type to smaller type (double -> int). Requires cast operator (int) and may truncate decimals.
+- Operators:
+  - Arithmetic: +, -, *, /, % (modulus returns remainder). Integer division truncates decimals (e.g., 7 / 2 == 3).
+  - Relational: ==, !=, >, <, >=, <=
+  - Logical: && (AND - short-circuit), || (OR - short-circuit), ! (NOT)
+
+TOPIC 3: CONTROL FLOW (SELECTION & LOOPS)
+- Selection Statements:
+  - if, else if, else: evaluates boolean conditions.
+  - switch: compares a variable (byte, short, int, char, String, enum) against constant case values. Requires break to prevent fall-through.
+- Iteration (Loops):
+  - for loop: best when the number of iterations is known. Syntax: for (init; condition; update)
+  - while loop: pre-test loop; checks condition before executing body (may run 0 times).
+  - do-while loop: post-test loop; executes body at least once before checking condition.
+  - break exits the loop immediately; continue skips the current iteration and jumps to the next check.
+
+TOPIC 4: ARRAYS
+- An array is a fixed-size, contiguous data structure storing elements of the same data type.
+- Declaration and instantiation: int[] numbers = new int[5];
+- Array indices are zero-based, ranging from 0 to array.length - 1.
+- Accessing an index out of bounds throws ArrayIndexOutOfBoundsException at runtime.
+- Default values when instantiated with new: 0 for numeric types, false for boolean, null for object references (like String).
+- Enhanced for-each loop: for (int num : numbers) { ... } iterates cleanly without an index variable.
+- 2D Arrays: int[][] matrix = new int[3][4]; (3 rows, 4 columns). Number of rows is matrix.length; columns in row i is matrix[i].length.
+
+TOPIC 5: METHODS
+- Methods encapsulate reusable blocks of logic.
+- Method signature consists of the method name and parameter list (return type is NOT part of the signature).
+- Java passes all arguments by value:
+  - For primitive types, a copy of the value is passed (changes inside method do not affect caller).
+  - For object references and arrays, a copy of the reference is passed (modifying array elements inside a method affects the original array).
+- Method Overloading: defining multiple methods in the same class with the same name but different parameter lists (different number, types, or order of parameters).
+
+TOPIC 6: OBJECT-ORIENTED PROGRAMMING (OOP) BASICS
+- A class is a blueprint; an object is an instance created using the new keyword.
+- Encapsulation: hiding internal data using private fields and providing controlled access via public getters and setters.
+- Constructors: special methods with the exact same name as the class and no return type, called automatically when an object is instantiated. If no constructor is defined, Java provides a default no-arg constructor.
+- The this keyword refers to the current object instance.
+- Static members (static variables/methods) belong to the class itself rather than any individual object instance and can be accessed without creating an object.
+- Inheritance: a subclass inherits fields and methods from a superclass using the extends keyword. Java supports single class inheritance.
+- Method Overriding: a subclass provides a specific implementation for a method already defined in its superclass (using @Override).
+- Polymorphism: a superclass reference variable can refer to a subclass object (e.g., Animal a = new Dog();).

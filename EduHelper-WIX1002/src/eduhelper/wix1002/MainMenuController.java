@@ -4,7 +4,6 @@
  */
 package eduhelper.wix1002;
 
-
 import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,22 +16,19 @@ import javafx.scene.layout.StackPane;
  * @author Alex Ting
  */
 public class MainMenuController {
-    
-    
-    
+
     public void displayName(String username) {
-        
-        
     }
+
     @FXML
     private StackPane contentArea;
-    
+
     private FileManager fileManager = new FileManager();
     private User[] users = new User[100];
     private int userCount = 0;
     private Session[] sessions = new Session[100];
     private int sessionCount = 0;
-    
+
     private User currentUser;
     private Tutor selectedTutor;
     private Session currentSession;
@@ -41,19 +37,39 @@ public class MainMenuController {
         this.currentUser = user;
         displayName(user.name);
     }
-    
-    
 
-
-// Matches the On Action name for Button 1
+    // Matches the On Action name for Button 1
     @FXML
     void openDiagnosisTest(ActionEvent event) {
-        loadPage("DiagnosisTest.fxml");
+        try {
+            if (userCount == 0) {
+                userCount = fileManager.loadUsers(users);
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("DiagnosisTest.fxml"));
+            Parent root = loader.load();
+
+            DiagnosisTestController testController = loader.getController();
+
+            Student student = (currentUser instanceof Student)
+                    ? (Student) currentUser
+                    : findFirstAvailableStudent();
+
+            if (student != null) {
+                testController.setStudent(student);
+            }
+
+            contentArea.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
+
     @FXML
     void openProfile(ActionEvent event) {
         loadPage("ProfilePage.fxml");
     }
+
     @FXML
     void openTutorNegotiation(ActionEvent event) {
         try {
@@ -72,7 +88,6 @@ public class MainMenuController {
                     : findFirstAvailableStudent();
 
             if (student != null) {
-                
                 negController.initData(student, users, userCount, fileManager, sessions, sessionCount);
             }
 
@@ -81,7 +96,7 @@ public class MainMenuController {
             e.printStackTrace();
         }
     }
-    
+
     private Student findFirstAvailableStudent() {
         for (int i = 0; i < userCount; i++) {
             if (users[i] instanceof Student) {
@@ -90,11 +105,11 @@ public class MainMenuController {
         }
         // Fallback student if users.txt has no students yet
         Student fallback = new Student("S001", "Test Student", "1234", "0123456789");
-        fallback.setCourseCode("WIX1002");
+        fallback.setSubject("WIX1002");
         fallback.setBudget(50.0);
         return fallback;
     }
-    
+
     private Tutor findFirstAvailableTutor() {
         for (int i = 0; i < userCount; i++) {
             if (users[i] instanceof Tutor) {
@@ -102,17 +117,16 @@ public class MainMenuController {
             }
         }
         try {
-        Tutor dummy = Tutor.createTutor("T001", "DefaultTutor", "1234", "0123456789", 18);
-        dummy.setCourseCode("WIX1002");
-        dummy.setCourseRate(15.0);
-        return dummy;
-    } catch (InvalidInputException e) {
-        e.printStackTrace();
-        return null;
+            Tutor dummy = Tutor.createTutor("T001", "DefaultTutor", "1234", "0123456789", 18);
+            dummy.setCourseCode("WIX1002");
+            dummy.setCourseRate(15.0);
+            return dummy;
+        } catch (InvalidInputException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
-    }
-    
-    
+
     private void loadPage(String fxmlFileName) {
         try {
             Parent root = FXMLLoader.load(getClass().getResource(fxmlFileName));
@@ -121,5 +135,4 @@ public class MainMenuController {
             e.printStackTrace();
         }
     }
-    
 }
