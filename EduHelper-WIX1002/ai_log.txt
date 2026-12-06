@@ -1,0 +1,166 @@
+==================================================
+STUDENT: Mariah (S001)
+SUBJECT: Computer Science | TOPIC: General
+SCORE: 3 / 20
+
+--- AI WEAKNESS ANALYSIS ---
+## Diagnostic Report: Mariah — Java 'General' Topic
+
+Below is a summary of the 17 missed questions, grouped into conceptual patterns rather than isolated facts. The errors cluster into three areas, with a suggested tutoring priority order.
+
+### 🔴 1. Java Fundamentals: Compilation, JVM, and Basic Syntax
+Mariah missed foundational questions about **how Java works as a language**: what `javac` produces (bytecode, not machine code), the meaning of "Write Once, Run Anywhere" (JVM interprets bytecode on any platform), and even how single-line comments (`//`) are written. She also missed the `extends` keyword for inheritance and the `do-while` post-test loop / `continue` behavior. These suggest she may be working from memorized fragments rather than a mental model of Java's **compile → bytecode → JVM execution** pipeline and its core syntax rules. **This should be the first focus area**, since everything else in the course builds on it.
+
+### 🟠 2. Primitive Types, Literals, Defaults, and Operators
+Mariah consistently missed questions about **data type mechanics**: the size/range of `byte`, the `L` suffix for `long` literals, default values for `boolean` (false) and object references (null — e.g., `String` array elements), and **integer division** (`7 / 2 == 3`, not 3.5). Her answer pattern (often choosing the "intuitive" math answer or the wrong default) indicates she hasn't internalized Java's static typing rules and primitive/reference distinction. Drilling with a small reference table (types, sizes, ranges, defaults, literal suffixes) plus hands-on integer-division exercises would close this gap quickly.
+
+### 🟡 3. Runtime Semantics: Arrays, Casting, Reference Passing, and Polymorphism
+Mariah missed the "what actually happens" questions: array out-of-bounds access throwing an `ArrayIndexOutOfBoundsException` (twice — including recognizing that `numbers[5]` on a 5-element array is invalid), truncating cast `(int) 3.9 → 3`, arrays being **passed by reference** so `nums[0]` becomes 99, and **dynamic dispatch** (`Animal a = new Dog()` invokes `Dog`'s overridden `makeSound()`). These point to weak runtime tracing skills — she's not mentally stepping through code line-by-line. Recommend **tracing exercises with diagrams** (draw the array, the stack variable, and what it points to) before covering advanced OOP concepts.
+
+---
+
+**Recommended tutor sequencing:** (1) Fix the compilation/JVM mental model first — it reframes everything else; (2) drill the primitive types/literals/defaults table and integer division; (3) use trace tables and memory diagrams for arrays, casting, reference passing, and polymorphism. Encourage Mariah to run short snippets in an IDE to *observe* the exceptions and values she's predicting — several errors (bounds, division, casting) are quickly self-corrected through experimentation.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What does the Java compiler (javac) generate from a .java source file?
+   A. Machine code
+   B. Bytecode (.class file)
+   C. HTML file
+   D. Assembly code
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q2 [BASIC]: What is the correct signature of the main method in a standalone Java application?
+   A. public void main(String[] args)
+   B. static void main()
+   C. public static void main(String[] args)
+   D. private static main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [BASIC]: Which statement best describes the "Write Once, Run Anywhere" feature of Java?
+   A. Java code runs only on Windows
+   B. Bytecode can be executed by the JVM on any platform
+   C. Java compiles directly to native hardware code
+   D. Java programs do not need compilation
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [BASIC]: How do you write a single-line comment in Java?
+   A. /* comment */
+   B. // comment
+   C. # comment
+   D. <!-- comment -->
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q5 [BASIC]: What is the size and range of the byte data type?
+   A. 16-bit, -32768 to 32767
+   B. 8-bit, -128 to 127
+   C. 32-bit, 0 to 255
+   D. 8-bit, 0 to 127
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q6 [BASIC]: Which suffix is required when assigning a literal value to a long variable?
+   A. F
+   B. D
+   C. L
+   D. No suffix is ever required
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q7 [BASIC]: What is the default value of a boolean instance or array element?
+   A. true
+   B. 0
+   C. null
+   D. false
+   Student Answer: B | Correct Answer: D (WRONG)
+
+Q8 [BASIC]: What is the default value of an object reference (such as a String) in an array?
+   A. Empty string
+   B. 0
+   C. null
+   D. false
+   Student Answer: D | Correct Answer: C (WRONG)
+
+Q9 [BASIC]: Which keyword is used to declare a constant in Java?
+   A. const
+   B. static
+   C. final
+   D. constant
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q10 [BASIC]: What is the result of the expression 7 / 2 in Java when both operands are int?
+   A. 3.5
+   B. 4
+   C. 3
+   D. 0
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q11 [BASIC]: What does the modulus operator (%) return?
+   A. The quotient
+   B. The remainder
+   C. The average
+   D. The absolute difference
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q12 [BASIC]: Which data types can be used in a switch statement according to the lecture notes?
+   A. Only int and long
+   B. byte, short, int, char, String, and enum
+   C. double, float, int
+   D. Any object type
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q13 [BASIC]: Which loop is a post-test loop that executes its body at least once?
+   A. for loop
+   B. while loop
+   C. do-while loop
+   D. enhanced for loop
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q14 [BASIC]: What does the continue statement do inside a loop?
+   A. Exits the loop immediately
+   B. Skips the current iteration and jumps to the next check
+   C. Restarts the loop from the beginning
+   D. Jumps to the end of the program
+   Student Answer: D | Correct Answer: B (WRONG)
+
+Q15 [BASIC]: What happens at runtime if you access an array index that is out of bounds?
+   A. The program returns null
+   B. A compile-time error
+   C. ArrayIndexOutOfBoundsException is thrown
+   D. The array automatically resizes
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q16 [BASIC]: How is a subclass created to inherit from a superclass in Java?
+   A. using the implements keyword
+   B. using the inherits keyword
+   C. using the extends keyword
+   D. using the super keyword
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q17 [HARD]: Given the code: int[] numbers = new int[5]; numbers[5] = 10; what is the result?
+   A. The array expands to size 6
+   B. The value is stored in the last element
+   C. ArrayIndexOutOfBoundsException is thrown at runtime
+   D. A compile-time error occurs
+   Student Answer: D | Correct Answer: C (WRONG)
+
+Q18 [HARD]: A method contains: double d = 3.9; int i = (int) d; What is the value of i after execution?
+   A. 4
+   B. 3
+   C. 3.9
+   D. A compile error occurs
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q19 [HARD]: A method is defined as: void modify(int[] arr) { arr[0] = 99; } and called with modify(nums); where nums is an int array. What happens to nums[0] after the call?
+   A. It remains unchanged because Java passes by value
+   B. It becomes 99 because a copy of the reference is passed and the element is modified
+   C. It becomes null
+   D. A runtime error occurs
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q20 [HARD]: Given: Animal a = new Dog(); where Dog extends Animal and both define makeSound(), which version of makeSound() is invoked when a.makeSound() is called?
+   A. Animal's version, because the reference type is Animal
+   B. Dog's version, due to polymorphism and method overriding
+   C. A compile error occurs
+   D. Neither, the method must be static
+   Student Answer: D | Correct Answer: B (WRONG)
+
+==================================================
+
