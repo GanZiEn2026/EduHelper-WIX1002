@@ -27,7 +27,7 @@ public class App extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         Scene scene = new Scene(root);
         
-        stage.setTitle("Eduhelper");
+        stage.setTitle("EduHelper");
         stage.setScene(scene);
         Image logo = new Image(getClass().getResourceAsStream("logo.jpg"));
         stage.getIcons().add(logo);

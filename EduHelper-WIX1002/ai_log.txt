@@ -221,3 +221,115 @@ Q5 [MEDIUM]: Which of the following correctly describes statements and code bloc
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which component executes Java bytecode to achieve "Write Once, Run Anywhere"?
+   A. The Java Compiler (javac)
+   B. The Java Virtual Machine (JVM)
+   C. The operating system directly
+   D. The .java source file
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct entry point (main method) of a standalone Java application?
+   A. public void main(String args)
+   B. public static void main(String[] args)
+   C. static private main(String[] args)
+   D. public class main(String[] args)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What is the result of evaluating the expression 7 / 2 and 7 % 2 in Java, respectively?
+   A. 3.5 and 1
+   B. 3 and 1
+   C. 3 and 2
+   D. 3.5 and 0.5
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following statements about type casting in Java is TRUE?
+   A. Widening casting requires an explicit cast operator and may lose data
+   B. Narrowing casting from double to int happens implicitly without data loss
+   C. Widening casting (int to double) is implicit and does not lose data
+   D. Both widening and narrowing casting are always implicit
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Consider: int[] numbers = new int[5]; System.out.println(numbers[5]); What is the outcome when this code runs?
+   A. It prints 0 because array elements are auto-initialized
+   B. It prints null because the index is a reference type
+   C. It compiles but throws ArrayIndexOutOfBoundsException at runtime
+   D. It produces a compilation error since 5 exceeds the array size
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Peer Tutor Brief: Student Zi — Diagnostic Results
+
+**Question missed:** "What does the phrase 'Write Once, Run Anywhere' refer to in Java?" (Student answered C, correct answer B)
+
+---
+
+## Summary of Conceptual Gaps
+
+- **Core Java platform architecture misunderstanding:** Student Zi does not have a firm grasp on Java's defining feature—platform independence through the **Java Virtual Machine (JVM)**. "Write Once, Run Anywhere" means that Java source code is compiled once into bytecode, which can then execute on any system with a JVM. Selecting answer C suggests the student may be confusing this concept with something else (e.g., compiled source code running directly on hardware, or portability achieved by compilation for each target platform, as in C/C++).
+
+- **Likely confusion between bytecode, machine code, and the JVM's role:** The incorrect answer points to a weak mental model of the compilation pipeline in Java—source code → bytecode (via the Java compiler) → interpreted/JIT-compiled by the JVM on any host machine. This is one of the most commonly confused distinctions in intro Java courses, and it underpins many later topics (class loaders, JIT, cross-platform deployment).
+
+- **Vocabulary/concept mapping from lecture material needs reinforcement:** Since this is a definitional-level question (a slogan tied to a specific concept), the miss indicates that key terminology from the readings—platform independence, bytecode, JVM vs. compiler—has not yet been internalized. This is a foundational gap, not an advanced one, and it will affect performance on related quiz questions (e.g., "What does the Java compiler produce?").
+
+---
+
+## Recommended Tutor Focus (in order)
+
+1. **First session — the JVM and bytecode:** Walk through the full "hello world" pipeline: `.java` → compiler → `.class` bytecode → JVM execution. Draw it side-by-side with how C/C++ compiles per-platform to highlight the contrast.
+2. **Then — platform independence vocabulary:** Have Zi explain "Write Once, Run Anywhere" back in their own words and identify the JVM as the component that makes it possible.
+3. **Ongoing — quick check-ins:** Re-quiz similar definitional questions at the start of each session to confirm retention before moving to syntax and logic topics.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct file extension for Java source code before compilation?
+   A. .jav
+   B. .java
+   C. .class
+   D. .bytecode
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which component executes Java bytecode to achieve platform independence?
+   A. Java Compiler (javac)
+   B. JDK
+   C. Java Virtual Machine (JVM)
+   D. IDE
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What is the correct method signature for the entry point of a standalone Java application?
+   A. void main(String args[])
+   B. public void main(String[] args)
+   C. static void main(String[] args)
+   D. public static void main(String[] args)
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is a valid multi-line comment in Java?
+   A. // comment //
+   B. # comment #
+   C. /* comment */
+   D. <!-- comment -->
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [MEDIUM]: What does the phrase "Write Once, Run Anywhere" refer to in Java?
+   A. Java code runs without compilation
+   B. Java bytecode can run on any platform with a JVM
+   C. Java is the only cross-platform language
+   D. Java source code must be recompiled for each OS
+   Student Answer: C | Correct Answer: B (WRONG)
+
+==================================================
+

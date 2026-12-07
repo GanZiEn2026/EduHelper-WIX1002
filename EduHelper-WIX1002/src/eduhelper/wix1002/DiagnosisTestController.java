@@ -161,17 +161,15 @@ public class DiagnosisTestController {
 
     @FXML
     void startQuiz(ActionEvent event) {
-        // Course MUST be chosen before the questions (both roles).
-        if (courseChoiceBox == null
-                || courseChoiceBox.getValue() == null
-                || courseChoiceBox.getValue().trim().isEmpty()) {
-            courseErrorLabel.setText("Please choose a course code first.");
-            return;
+        String chosenCourse = "WIX1002";
+        if (courseChoiceBox != null && courseChoiceBox.getValue() != null && !courseChoiceBox.getValue().trim().isEmpty()) {
+            chosenCourse = courseChoiceBox.getValue().trim().toUpperCase();
         }
-        courseErrorLabel.setText("");
+        if (courseErrorLabel != null) {
+            courseErrorLabel.setText("");
+        }
 
         // Save the chosen course on the user right away.
-        String chosenCourse = courseChoiceBox.getValue().trim().toUpperCase();
         currentUser.setCourseCode(chosenCourse);
         if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
