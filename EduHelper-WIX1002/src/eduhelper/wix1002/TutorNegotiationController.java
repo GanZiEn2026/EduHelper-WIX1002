@@ -21,7 +21,6 @@ public class TutorNegotiationController {
     @FXML private Button acceptCounterBtn;
 
     private Matcher matcher = new Matcher();
-    private Negotiator negotiator = new Negotiator();
 
     private Student student;
     private Tutor[] matchedTutors;
@@ -38,6 +37,11 @@ public class TutorNegotiationController {
         this.fileManager = fm;
         this.sessions = allSessions;
         this.sessionCount = count;
+
+        // Reload latest sessions from file so student sees any new tutor counter-offers
+        if (this.fileManager != null && this.sessions != null) {
+            this.sessionCount = this.fileManager.loadSessions(this.sessions, users, userCount);
+        }
 
         // 1. Extract all Tutor objects from users[] into a Tutor[] array for Matcher
         Tutor[] allTutors = new Tutor[userCount];
@@ -80,70 +84,94 @@ public class TutorNegotiationController {
 
     private void startSessionWithTutor(Tutor tutor) {
         this.selectedTutor = tutor;
-        int hours = parseHours();
+        this.session = findActiveSession(student.userId, tutor.userId);
 
-        // Create a new Session using your 5-argument constructor
-        String sessionId = String.format("SES%03d", sessionCount + 1);
-        this.session = new Session(sessionId, student, selectedTutor, selectedTutor.hourlyRate, hours);
-
-        negotiator.startNegotiation(student, selectedTutor, session);
+        if (this.session == null) {
+            String sessionId = String.format("SES%03d", sessionCount + 1);
+            this.session = new Session(sessionId, student, selectedTutor, selectedTutor.hourlyRate, parseHours());
+            this.session.status = "NEGOTIATING:3";
+        }
 
         tutorInfoLabel.setText("Tutor: " + selectedTutor.name + " | Asking Rate: RM" + selectedTutor.hourlyRate + "/hr");
-        statusLabel.setText("Status: " + session.status);
-        roundsLeftLabel.setText("Rounds Left: " + negotiator.getRoundsLeft());
-        counterOfferLabel.setText("Tutor Counter-Offer: None yet");
+        hoursTextField.setText(String.valueOf(session.hours));
+        roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
 
-        offerTextField.setDisable(false);
-        makeOfferBtn.setDisable(false);
-        acceptCounterBtn.setDisable(true);
+        if (session.isPendingTutor()) {
+            statusLabel.setText("Status: Waiting for Tutor's reply...");
+            counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", session.agreedPrice) + "/hr");
+            disableNegotiationUI();
+        } else if (session.isPendingStudent()) {
+            latestCounter = session.agreedPrice;
+            statusLabel.setText("Status: Tutor Countered (Your Turn)");
+            counterOfferLabel.setText("Tutor Counter-Offer: RM" + String.format("%.2f", latestCounter) + "/hr");
+            offerTextField.setDisable(false);
+            makeOfferBtn.setDisable(false);
+            acceptCounterBtn.setDisable(false);
+        } else {
+            statusLabel.setText("Status: Ready to Make Offer");
+            counterOfferLabel.setText("Tutor Counter-Offer: None yet");
+            offerTextField.setDisable(false);
+            makeOfferBtn.setDisable(false);
+            acceptCounterBtn.setDisable(true);
+        }
+    }
+
+    private Session findActiveSession(String studentId, String tutorId) {
+        for (int i = 0; i < sessionCount; i++) {
+            Session s = sessions[i];
+            if (s != null && s.student != null && s.tutor != null
+                    && s.student.userId.equals(studentId)
+                    && s.tutor.userId.equals(tutorId)
+                    && (s.isPendingTutor() || s.isPendingStudent())) {
+                return s;
+            }
+        }
+        return null;
     }
 
     @FXML
     public void handleMakeOffer(ActionEvent event) {
         try {
-            session.hours = parseHours();
+            int hrs = parseHours();
             double offer = Double.parseDouble(offerTextField.getText().trim());
 
-            double result = negotiator.makeOffer(student, selectedTutor, offer, session);
-
-            if (session.status.equals("ACCEPTED")) {
-                statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
-                counterOfferLabel.setText("Deal locked at RM" + result + "/hr!");
-                disableNegotiationUI();
-                saveNewSession();
-            } else {
-                latestCounter = result;
-                counterOfferLabel.setText("Tutor Counter-Offer: RM" + String.format("%.2f", latestCounter) + "/hr");
-                roundsLeftLabel.setText("Rounds Left: " + negotiator.getRoundsLeft());
-                acceptCounterBtn.setDisable(false);
+            if (offer <= 0) {
+                showAlert("Invalid Offer", "Offer must be greater than RM0.");
+                return;
             }
+            if (offer > selectedTutor.getMaxAllowedRate()) {
+                showAlert("Cap Exceeded", "Offer cannot exceed tutor's cap RM" + selectedTutor.getMaxAllowedRate() + "/hr.");
+                return;
+            }
+            if (offer > student.budget) {
+                showAlert("Over Budget", "Offer cannot exceed your budget RM" + student.budget + "/hr.");
+                return;
+            }
+
+            int roundsLeft = session.getRoundsLeft();
+            session.sendOfferToTutor(offer, hrs, roundsLeft);
+
+            statusLabel.setText("Status: Sent to Tutor (Waiting for reply)");
+            counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", offer) + "/hr");
+            disableNegotiationUI();
+            saveOrUpdateSession();
 
         } catch (NumberFormatException e) {
             showAlert("Invalid Input", "Please enter valid numbers for hours and offer.");
-        } catch (BudgetTooLowException e) {
-            showAlert("Budget / Cap Issue", e.getMessage());
-        } catch (NegotiationFailedException e) {
-            statusLabel.setText("Status: CANCELLED");
-            counterOfferLabel.setText(e.getMessage());
-            roundsLeftLabel.setText("Rounds Left: 0");
-            disableNegotiationUI();
-            saveNewSession();
         }
     }
 
     @FXML
     public void handleAcceptCounter(ActionEvent event) {
-        try {
-            session.hours = parseHours();
-            double agreedRate = negotiator.acceptCounter(student, selectedTutor, latestCounter, session);
-
-            statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
-            counterOfferLabel.setText("Counter-offer accepted at RM" + String.format("%.2f", agreedRate) + "/hr!");
-            disableNegotiationUI();
-            saveNewSession();
-        } catch (BudgetTooLowException e) {
-            showAlert("Over Budget", e.getMessage());
+        if (latestCounter > student.budget) {
+            showAlert("Over Budget", "Counter RM" + latestCounter + "/hr exceeds your budget RM" + student.budget + "/hr.");
+            return;
         }
+        session.acceptSession(latestCounter, parseHours());
+        statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
+        counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", latestCounter) + "/hr!");
+        disableNegotiationUI();
+        saveOrUpdateSession();
     }
 
     private int parseHours() {
@@ -155,12 +183,22 @@ public class TutorNegotiationController {
         }
     }
 
-    private void saveNewSession() {
-        if (fileManager != null && sessions != null && sessionCount < sessions.length) {
+    private void saveOrUpdateSession() {
+        if (fileManager == null || sessions == null) return;
+
+        boolean exists = false;
+        for (int i = 0; i < sessionCount; i++) {
+            if (sessions[i].sessionId.equals(session.sessionId)) {
+                sessions[i] = session;
+                exists = true;
+                break;
+            }
+        }
+        if (!exists && sessionCount < sessions.length) {
             sessions[sessionCount] = session;
             sessionCount++;
-            fileManager.saveSessions(sessions, sessionCount);
         }
+        fileManager.saveSessions(sessions, sessionCount);
     }
 
     private void disableNegotiationUI() {
@@ -177,4 +215,3 @@ public class TutorNegotiationController {
         alert.showAndWait();
     }
 }
-

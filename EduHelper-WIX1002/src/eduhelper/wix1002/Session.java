@@ -101,4 +101,39 @@ public class Session {
         return sessionId + "|" + sId + "|" + tId + "|" + agreedPrice + "|"
              + hours + "|" + test1Score + "|" + test2Score + "|" + rating + "|" + status;
     }
+    
+    
+    public int getRoundsLeft() {
+        if (status != null && status.contains(":")) {
+            try {
+                return Integer.parseInt(status.split(":")[1]);
+            } catch (NumberFormatException e) {
+                return 3;
+            }
+        }
+        return 3;
+    }
+
+    public boolean isPendingTutor() {
+        return status != null && status.startsWith("PENDING_TUTOR");
+    }
+
+    public boolean isPendingStudent() {
+        return status != null && status.startsWith("PENDING_STUDENT");
+    }
+
+    public void sendOfferToTutor(double offer, int sessionHours, int roundsLeft) {
+        this.agreedPrice = offer;
+        this.hours = sessionHours;
+        this.status = "PENDING_TUTOR:" + roundsLeft;
+    }
+
+    public void sendCounterToStudent(double counterOffer, int roundsLeft) {
+        if (roundsLeft <= 0) {
+            cancelSession();
+        } else {
+            this.agreedPrice = counterOffer;
+            this.status = "PENDING_STUDENT:" + roundsLeft;
+        }
+    }
 }

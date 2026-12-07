@@ -80,43 +80,42 @@ public class LoginController {
     }
 }
     //handles login when button is pressed, if info is valid, transitions to next scenes, if not, popup error
-    public void login(ActionEvent event) throws IOException{
+    public void login(ActionEvent event) throws IOException {
         userCount = fileManager.loadUsers(users);
-        String username = nameTextField.getText();
-        String password = passwordTextField.getText();
-        
+        String username = nameTextField.getText().trim();
+        String password = passwordTextField.getText().trim();
+        String selectedRole = roleChoiceBox.getValue();
+
         User loggedinUser = null;
-        
-        for(User u: users){
-            if(u != null && u.name.equals(username) && u.password.equals(password)){
-            loggedinUser = u;
-            break;
+
+        for (User u : users) {
+            if (u != null && u.name.equals(username) && u.password.equals(password)) {
+                boolean isStudentMatch = selectedRole.equals("Student") && (u instanceof Student);
+                boolean isTutorMatch = selectedRole.equals("Tutor") && (u instanceof Tutor);
+
+                if (isStudentMatch || isTutorMatch) {
+                    loggedinUser = u;
+                    break;
+                }
             }
         }
-            
-        if(loggedinUser != null){    
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
-        root = loader.load();
-        
-        MainMenuController MainMenuController = loader.getController();
-        MainMenuController.setLoggedInUser(loggedinUser);
-        
-        //root = FXMLLoader.load(getClass().getResource("mainmenu.fxml"));
-        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+
+        if (loggedinUser != null) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
+            root = loader.load();
+
+            MainMenuController mainMenuController = loader.getController();
+            mainMenuController.setLoggedInUser(loggedinUser);
+
+            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Login Failed", "Invalid Name, Password, or Role selected.");
         }
-        else{
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Login Failed");
-            alert.setHeaderText(null);
-            alert.setContentText("Invalid Name or Password.");
-            alert.showAndWait();
-        }
-        
-        
     }
+
     @FXML
     //handles registration
     public void register(ActionEvent event){
