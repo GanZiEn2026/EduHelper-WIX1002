@@ -191,22 +191,28 @@ public class MainMenuController {
             userCount = fileManager.loadUsers(users);
             sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("TutorNegotiation.fxml"));
-            Parent root = loader.load();
+            FXMLLoader loader;
+            Parent root;
 
-            TutorNegotiationController negController = loader.getController();
+            if (currentUser instanceof Tutor) {
+                // Tutor logged in -> show incoming student requests & offers
+                loader = new FXMLLoader(getClass().getResource("TutorRequestsView.fxml"));
+                root = loader.load();
 
-            if (currentUser instanceof Student) {
-                // STUDENT view: pick a tutor and negotiate.
+                TutorRequestsController reqController = loader.getController();
+                reqController.initData((Tutor) currentUser, fileManager, sessions, sessionCount);
+                contentArea.getChildren().setAll(root);
+
+            } else if (currentUser instanceof Student) {
+                // Student logged in -> show tutor matching & negotiation
+                loader = new FXMLLoader(getClass().getResource("TutorNegotiation.fxml"));
+                root = loader.load();
+
+                TutorNegotiationController negController = loader.getController();
                 negController.initData((Student) currentUser, users, userCount,
                         fileManager, sessions, sessionCount);
                 contentArea.getChildren().setAll(root);
-            } else if (currentUser instanceof Tutor) {
-                // TUTOR view: matched students, their AI weakness summary,
-                // their offers, and contacts after acceptance.
-                negController.initDataForTutor((Tutor) currentUser, users, userCount,
-                        fileManager, sessions, sessionCount);
-                contentArea.getChildren().setAll(root);
+
             } else {
                 showAlert("No User", "Please login first.");
             }

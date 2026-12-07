@@ -8,71 +8,53 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-// Tutor Matching & Rate Negotiation - works for BOTH roles:
+// Tutor Matching & Rate Negotiation - STUDENT side (partner's async design).
 //
-// STUDENT view: pick a matched tutor, make offers, accept counter-offers.
-// TUTOR view:   matched students appear in the combo box together with
-//               the student's AI weakness summary and their latest offer;
-//               the tutor accepts or counters. When both sides accept,
-//               BOTH contacts are shown on screen (step 7 of the flow).
+// The negotiation is now ASYNCHRONOUS and saved in sessions.txt:
+//   1. Student picks a matched tutor and sends an offer
+//      -> session status becomes "PENDING_TUTOR:3" (tutor must reply)
+//   2. Tutor sees the request on their "Incoming Requests" page
+//      (TutorRequestsView) and accepts, counters, or declines
+//   3. If countered, status becomes "PENDING_STUDENT:2" and the student
+//      comes back here to accept the counter or offer again
+//   4. Accept on either side locks the deal (status ACCEPTED)
+// Rounds left is stored inside the status string, e.g. "PENDING_TUTOR:2".
 public class TutorNegotiationController {
 
     @FXML private ComboBox<String> tutorComboBox;
-    @FXML private Label pageTitleLabel;
-    @FXML private Label comboBoxCaption;
-    @FXML private Label partnerInfoLabel;
-    @FXML private Label weaknessTitleLabel;
-    @FXML private Label weaknessSummaryLabel;
+    @FXML private Label tutorInfoLabel;
     @FXML private Label counterOfferLabel;
     @FXML private Label roundsLeftLabel;
     @FXML private Label statusLabel;
-    @FXML private Label offerCaption;
     @FXML private TextField hoursTextField;
     @FXML private TextField offerTextField;
     @FXML private Button makeOfferBtn;
     @FXML private Button acceptCounterBtn;
-    @FXML private Label contactTitleLabel;
-    @FXML private Label contactLabel;
 
     private Matcher matcher = new Matcher();
-    private Negotiator negotiator = new Negotiator();
 
-    // Role state: exactly one of these is set.
-    private Student student;          // student view
-    private Tutor tutor;              // tutor view
-    private Student[] matchedStudents;  // tutor view: students matched to this tutor
-    private int matchedStudentCount = 0;
-
-    // Student view state
+    private Student student;
     private Tutor[] matchedTutors;
     private Tutor selectedTutor;
-
-    // Shared state
     private Session session;
     private double latestCounter = 0;
-    private boolean isTutorView = false;
 
     private FileManager fileManager;
     private Session[] sessions;
     private int sessionCount;
 
-    // ==================== STUDENT VIEW ====================
-
-    public void initData(Student s, User[] users, int userCount, FileManager fm,
-                         Session[] allSessions, int count) {
-        isTutorView = false;
+    public void initData(Student s, User[] users, int userCount, FileManager fm, Session[] allSessions, int count) {
         this.student = s;
         this.fileManager = fm;
         this.sessions = allSessions;
         this.sessionCount = count;
 
-        pageTitleLabel.setText("Match & Negotiate (Student)");
-        comboBoxCaption.setText("Select Matched Tutor:");
-        offerCaption.setText("Hourly Offer (RM):");
-        weaknessTitleLabel.setText("");
-        weaknessSummaryLabel.setText("");
+        // Reload latest sessions from file so student sees any new tutor counter-offers
+        if (this.fileManager != null && this.sessions != null) {
+            this.sessionCount = this.fileManager.loadSessions(this.sessions, users, userCount);
+        }
 
-        // Extract all Tutor objects from users[] into a Tutor[] array for Matcher.
+        // 1. Extract all Tutor objects from users[] into a Tutor[] array for Matcher
         Tutor[] allTutors = new Tutor[userCount];
         int tutorCount = 0;
         for (int i = 0; i < userCount; i++) {
@@ -82,24 +64,23 @@ public class TutorNegotiationController {
             }
         }
 
-        // Run Matcher to find and rank eligible tutors.
+        // 2. Run Matcher to find and rank eligible tutors
         try {
-            matchedTutors = matcher.findMatchingTutors(s, allTutors, tutorCount);
+            matchedTutors = matcher.findMatchingTutors(student, allTutors, tutorCount);
 
             tutorComboBox.getItems().clear();
             for (Tutor t : matchedTutors) {
                 tutorComboBox.getItems().add(
-                    t.userId + " - " + t.name + " (RM" + t.hourlyRate + "/hr | Rating: "
-                    + String.format("%.1f", t.getAverageRating()) + "/5)"
+                    t.userId + " - " + t.name + " (RM" + t.hourlyRate + "/hr | Score: " + t.diagnosticScore + ")"
                 );
             }
 
-            // Auto-select the #1 best-ranked tutor.
+            // Auto-select the #1 best-ranked tutor
             tutorComboBox.getSelectionModel().selectFirst();
             startSessionWithTutor(matchedTutors[0]);
 
         } catch (NoTutorFound e) {
-            partnerInfoLabel.setText(e.getMessage());
+            tutorInfoLabel.setText(e.getMessage());
             disableNegotiationUI();
         }
     }
@@ -107,181 +88,101 @@ public class TutorNegotiationController {
     @FXML
     public void handleTutorSelected(ActionEvent event) {
         int index = tutorComboBox.getSelectionModel().getSelectedIndex();
-        if (isTutorView) {
-            handleStudentSelected(index);
-        } else if (matchedTutors != null && index >= 0 && index < matchedTutors.length) {
+        if (matchedTutors != null && index >= 0 && index < matchedTutors.length) {
             startSessionWithTutor(matchedTutors[index]);
         }
     }
 
-    private void startSessionWithTutor(Tutor t) {
-        this.selectedTutor = t;
-        int hours = parseHours();
+    private void startSessionWithTutor(Tutor tutor) {
+        this.selectedTutor = tutor;
+        this.session = findActiveSession(student.userId, tutor.userId);
 
-        // Create a new Session in the NEGOTIATING stage.
-        String sessionId = String.format("SES%03d", sessionCount + 1);
-        this.session = new Session(sessionId, student, t, t.hourlyRate, hours);
+        if (this.session == null) {
+            String sessionId = String.format("SES%03d", sessionCount + 1);
+            this.session = new Session(sessionId, student, selectedTutor, selectedTutor.hourlyRate, parseHours());
+            this.session.status = "NEGOTIATING:3";
+        }
 
-        negotiator.startNegotiation(student, t, session);
+        tutorInfoLabel.setText("Tutor: " + selectedTutor.name + " | Asking Rate: RM" + selectedTutor.hourlyRate + "/hr");
+        hoursTextField.setText(String.valueOf(session.hours));
+        roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
 
-        partnerInfoLabel.setText("Tutor: " + t.name + " | Asking Rate: RM" + t.hourlyRate + "/hr");
-        statusLabel.setText("Status: " + session.status);
-        roundsLeftLabel.setText("Rounds Left: " + negotiator.getRoundsLeft());
-        counterOfferLabel.setText("Tutor Counter-Offer: None yet");
-        contactTitleLabel.setText("");
-        contactLabel.setText("");
+        if (session.isPendingTutor()) {
+            statusLabel.setText("Status: Waiting for Tutor's reply...");
+            counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", session.agreedPrice) + "/hr");
+            disableNegotiationUI();
+        } else if (session.isPendingStudent()) {
+            latestCounter = session.agreedPrice;
+            statusLabel.setText("Status: Tutor Countered (Your Turn)");
+            counterOfferLabel.setText("Tutor Counter-Offer: RM" + String.format("%.2f", latestCounter) + "/hr");
+            offerTextField.setDisable(false);
+            makeOfferBtn.setDisable(false);
+            acceptCounterBtn.setDisable(false);
+        } else {
+            statusLabel.setText("Status: Ready to Make Offer");
+            counterOfferLabel.setText("Tutor Counter-Offer: None yet");
+            offerTextField.setDisable(false);
+            makeOfferBtn.setDisable(false);
+            acceptCounterBtn.setDisable(true);
+        }
+    }
 
-        offerTextField.setDisable(false);
-        makeOfferBtn.setDisable(false);
-        acceptCounterBtn.setDisable(true);
+    private Session findActiveSession(String studentId, String tutorId) {
+        for (int i = 0; i < sessionCount; i++) {
+            Session s = sessions[i];
+            if (s != null && s.student != null && s.tutor != null
+                    && s.student.userId.equals(studentId)
+                    && s.tutor.userId.equals(tutorId)
+                    && (s.isPendingTutor() || s.isPendingStudent())) {
+                return s;
+            }
+        }
+        return null;
     }
 
     @FXML
     public void handleMakeOffer(ActionEvent event) {
         try {
-            session.hours = parseHours();
+            int hrs = parseHours();
             double offer = Double.parseDouble(offerTextField.getText().trim());
 
-            double result = negotiator.makeOffer(student, selectedTutor, offer, session);
-
-            if (session.status.equals("ACCEPTED")) {
-                statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
-                counterOfferLabel.setText("Deal locked at RM" + result + "/hr!");
-                showContacts();                 // step 7: contacts after matching
-                disableNegotiationUI();
-                saveNewSession();
-            } else {
-                latestCounter = result;
-                counterOfferLabel.setText("Tutor Counter-Offer: RM" + String.format("%.2f", latestCounter) + "/hr");
-                roundsLeftLabel.setText("Rounds Left: " + negotiator.getRoundsLeft());
-                acceptCounterBtn.setDisable(false);
+            if (offer <= 0) {
+                showAlert("Invalid Offer", "Offer must be greater than RM0.");
+                return;
             }
+            if (offer > selectedTutor.getMaxAllowedRate()) {
+                showAlert("Cap Exceeded", "Offer cannot exceed tutor's cap RM" + selectedTutor.getMaxAllowedRate() + "/hr.");
+                return;
+            }
+            if (offer > student.budget) {
+                showAlert("Over Budget", "Offer cannot exceed your budget RM" + student.budget + "/hr.");
+                return;
+            }
+
+            int roundsLeft = session.getRoundsLeft();
+            session.sendOfferToTutor(offer, hrs, roundsLeft);
+
+            statusLabel.setText("Status: Sent to Tutor (Waiting for reply)");
+            counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", offer) + "/hr");
+            disableNegotiationUI();
+            saveOrUpdateSession();
 
         } catch (NumberFormatException e) {
             showAlert("Invalid Input", "Please enter valid numbers for hours and offer.");
-        } catch (BudgetTooLowException e) {
-            showAlert("Budget / Cap Issue", e.getMessage());
-        } catch (NegotiationFailedException e) {
-            statusLabel.setText("Status: CANCELLED");
-            counterOfferLabel.setText(e.getMessage());
-            roundsLeftLabel.setText("Rounds Left: 0");
-            disableNegotiationUI();
-            saveNewSession();
         }
     }
 
     @FXML
     public void handleAcceptCounter(ActionEvent event) {
-        try {
-            session.hours = parseHours();
-            double agreedRate = negotiator.acceptCounter(student, selectedTutor, latestCounter, session);
-
-            statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
-            counterOfferLabel.setText("Counter-offer accepted at RM" + String.format("%.2f", agreedRate) + "/hr!");
-            showContacts();                     // step 7: contacts after matching
-            disableNegotiationUI();
-            saveNewSession();
-        } catch (BudgetTooLowException e) {
-            showAlert("Over Budget", e.getMessage());
-        }
-    }
-
-    // ==================== TUTOR VIEW ====================
-
-    public void initDataForTutor(Tutor t, User[] users, int userCount, FileManager fm,
-                                 Session[] allSessions, int count) {
-        isTutorView = true;
-        this.tutor = t;
-        this.fileManager = fm;
-        this.sessions = allSessions;
-        this.sessionCount = count;
-
-        pageTitleLabel.setText("Match & Negotiate (Tutor)");
-        comboBoxCaption.setText("Matched Students:");
-        offerCaption.setText("Student Offer (RM/hr):");
-        makeOfferBtn.setText("Accept Offer");
-        acceptCounterBtn.setText("Counter-Offer");
-
-        // Find all students whose course matches this tutor's course.
-        matchedStudents = new Student[userCount];
-        matchedStudentCount = 0;
-
-        tutorComboBox.getItems().clear();
-        for (int i = 0; i < userCount; i++) {
-            User u = users[i];
-            if (u instanceof Student && u.courseCode.equalsIgnoreCase(t.courseCode)) {
-                Student s = (Student) u;
-                matchedStudents[matchedStudentCount] = s;
-                matchedStudentCount++;
-                tutorComboBox.getItems().add(
-                    s.userId + " - " + s.name + " (Budget: RM" + s.budget
-                    + "/hr | Test1: " + s.test1score + "/5)"
-                );
-            }
-        }
-
-        if (matchedStudentCount == 0) {
-            partnerInfoLabel.setText("No students matched for course " + t.courseCode + " yet.");
-            disableNegotiationUI();
+        if (latestCounter > student.budget) {
+            showAlert("Over Budget", "Counter RM" + latestCounter + "/hr exceeds your budget RM" + student.budget + "/hr.");
             return;
         }
-
-        tutorComboBox.getSelectionModel().selectFirst();
-        startSessionWithStudent(matchedStudents[0]);
-    }
-
-    // Tutor picked a student: show the AI weakness summary and the
-    // student's latest offer (the tutor's asking rate is the default offer).
-    private void startSessionWithStudent(Student s) {
-        this.student = s;
-        int hours = parseHours();
-
-        String sessionId = String.format("SES%03d", sessionCount + 1);
-        this.session = new Session(sessionId, s, tutor, tutor.hourlyRate, hours);
-        negotiator.startNegotiation(s, tutor, session);
-
-        partnerInfoLabel.setText("Student: " + s.name + " | Budget: RM" + s.budget
-                + "/hr | Topic: " + (s.topic.isEmpty() ? "General" : s.topic));
-
-        // The AI weakness summary generated after the student's Test 1.
-        weaknessTitleLabel.setText("AI Weakness Summary (from Test 1):");
-        if (s.userId.equals(AppContext.lastWeaknessStudentId)
-                && !AppContext.lastWeaknessSummary.isEmpty()) {
-            weaknessSummaryLabel.setText(AppContext.lastWeaknessSummary);
-        } else {
-            weaknessSummaryLabel.setText("No AI summary yet for this student - "
-                    + "it appears here after they finish Test 1 (see ai_log.txt for older records).");
-        }
-
-        statusLabel.setText("Status: " + session.status);
-        roundsLeftLabel.setText("Rounds Left: " + negotiator.getRoundsLeft());
-        counterOfferLabel.setText("Student Offer: enter the student's offer below, or wait for one.");
-        contactTitleLabel.setText("");
-        contactLabel.setText("");
-
-        offerTextField.setDisable(false);
-        makeOfferBtn.setDisable(false);
-        acceptCounterBtn.setDisable(true);
-    }
-
-    private void handleStudentSelected(int index) {
-        if (matchedStudents != null && index >= 0 && index < matchedStudentCount) {
-            startSessionWithStudent(matchedStudents[index]);
-        }
-    }
-
-    // ==================== SHARED ====================
-
-    private void showContacts() {
-        // Step 7: once the deal is accepted, both contacts appear.
-        if (session != null && session.status.equals("ACCEPTED")
-                && session.student != null && session.tutor != null) {
-            contactTitleLabel.setText("Contacts (deal accepted - arrange your class):");
-            contactLabel.setText("Student  " + session.student.name + " (" + session.student.userId
-                    + "): " + session.student.contact
-                    + "\nTutor    " + session.tutor.name + " (" + session.tutor.userId
-                    + "): " + session.tutor.contact);
-        }
+        session.acceptSession(latestCounter, parseHours());
+        statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
+        counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", latestCounter) + "/hr!");
+        disableNegotiationUI();
+        saveOrUpdateSession();
     }
 
     private int parseHours() {
@@ -293,12 +194,22 @@ public class TutorNegotiationController {
         }
     }
 
-    private void saveNewSession() {
-        if (fileManager != null && sessions != null && sessionCount < sessions.length) {
+    private void saveOrUpdateSession() {
+        if (fileManager == null || sessions == null) return;
+
+        boolean exists = false;
+        for (int i = 0; i < sessionCount; i++) {
+            if (sessions[i].sessionId.equals(session.sessionId)) {
+                sessions[i] = session;
+                exists = true;
+                break;
+            }
+        }
+        if (!exists && sessionCount < sessions.length) {
             sessions[sessionCount] = session;
             sessionCount++;
-            fileManager.saveSessions(sessions, sessionCount);
         }
+        fileManager.saveSessions(sessions, sessionCount);
     }
 
     private void disableNegotiationUI() {

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER_LEFT" prefHeight="460.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="eduhelper.wix1002.TutorRequestsController">
+   <padding>
+      <Insets bottom="25.0" left="35.0" right="35.0" top="25.0" />
+   </padding>
+   <children>
+      <Label text="Incoming Student Requests &amp; Offers">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Separator prefWidth="200.0" />
+
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label text="Select Request:" />
+            <ComboBox fx:id="requestComboBox" onAction="#handleRequestSelected" prefWidth="360.0" promptText="Select a student request..." />
+         </children>
+      </HBox>
+
+      <Label fx:id="studentInfoLabel" text="Student: - | Course: -">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="offerDetailsLabel" text="Current Offer: RM0.00/hr | Hours: 0 | Rounds Left: 0" textFill="#1a73e8">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Label>
+      <Label fx:id="statusLabel" text="Status: -">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+
+      <Separator prefWidth="200.0" />
+
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label text="Your Counter-Offer (RM/hr):" />
+            <TextField fx:id="counterOfferField" prefHeight="35.0" prefWidth="120.0" promptText="e.g. 18.00" />
+            <Button fx:id="sendCounterBtn" onAction="#handleSendCounter" prefHeight="35.0" text="Send Counter-Offer" />
+         </children>
+      </HBox>
+
+      <HBox alignment="CENTER_LEFT" spacing="12.0">
+         <children>
+            <Button fx:id="acceptOfferBtn" onAction="#handleAcceptOffer" prefHeight="35.0" prefWidth="140.0" text="Accept Offer" />
+            <Button fx:id="rejectOfferBtn" onAction="#handleRejectOffer" prefHeight="35.0" prefWidth="140.0" text="Decline Request" />
+         </children>
+      </HBox>
+
+      <!-- Contact exchange (shown after the deal is ACCEPTED, step 7) -->
+      <Separator prefWidth="200.0" />
+      <Label fx:id="contactTitleLabel" text="">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="contactLabel" text="" wrapText="true" />
+   </children>
+</VBox>

@@ -21,7 +21,10 @@ import javafx.stage.Stage;
 /**
  * Login + Registration.
  * Student: account created immediately (course is chosen on the test page).
- * Tutor:   account created AFTER passing the 20-question diagnostic (16+).
+ * Tutor:   account created immediately as PENDING (score 0) - it only unlocks
+ *          after passing the 20-question diagnostic (16+).
+ * Login:   the role chosen in the ChoiceBox must match the account type,
+ *          so a student cannot login on the tutor side by mistake.
  * @author Alex Ting
  */
 public class LoginController {
@@ -61,61 +64,46 @@ public class LoginController {
     }
 
     //handles login when button is pressed, if info is valid, transitions to next scenes, if not, popup error
-    public void login(ActionEvent event) throws IOException{
+    public void login(ActionEvent event) throws IOException {
         userCount = fileManager.loadUsers(users);
         String username = nameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
+        String selectedRole = roleChoiceBox.getValue();
 
         User loggedinUser = null;
 
-        for(User u: users){
-            if(u != null && u.name.equalsIgnoreCase(username) && u.password.equals(password)){
-            loggedinUser = u;
-            break;
+        for (User u : users) {
+            if (u != null && u.name.equalsIgnoreCase(username) && u.password.equals(password)) {
+                // The role in the ChoiceBox must match the account type.
+                boolean isStudentMatch = selectedRole.equals("Student") && (u instanceof Student);
+                boolean isTutorMatch = selectedRole.equals("Tutor") && (u instanceof Tutor);
+
+                if (isStudentMatch || isTutorMatch) {
+                    loggedinUser = u;
+                    break;
+                }
             }
         }
 
-        if(loggedinUser != null){
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
-        root = loader.load();
+        if (loggedinUser != null) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("MainMenu.fxml"));
+            root = loader.load();
 
-        MainMenuController MainMenuController = loader.getController();
-        MainMenuController.setLoggedInUser(loggedinUser);
+            MainMenuController mainMenuController = loader.getController();
+            mainMenuController.setLoggedInUser(loggedinUser);
 
-        //root = FXMLLoader.load(getClass().getResource("mainmenu.fxml"));
-        stage = (Stage)((Node)event.getSource()).getScene().getWindow();
-        scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
-        }
-        else{
+            stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } else {
             // Inline message (faster than building a modal Alert dialog).
-            showMessage("Invalid Name or Password.", false);
+            showMessage("Invalid Name, Password, or Role selected.", false);
         }
-
-
-    }
-
-    // Shows a message on the login page itself - no popup needed.
-    // Green = success, red = error. This avoids the slow Alert dialog
-    // rendering on the JavaFX thread.
-    private void showMessage(String msg, boolean ok) {
-        errorLabel.getStyleClass().removeAll("message-ok", "message-error");
-        errorLabel.getStyleClass().add(ok ? "message-ok" : "message-error");
-        errorLabel.setText(msg);
-    }
-
-    // Simple warning helper kept for genuine blocking errors only.
-    private void showAlert(Alert.AlertType type, String title, String msg) {
-    Alert alert = new Alert(type);
-    alert.setTitle(title);
-    alert.setHeaderText(null);
-    alert.setContentText(msg);
-    alert.showAndWait();
     }
 
     @FXML
-    //handles registration: students instantly, tutors after the test
+    //handles registration: students instantly, tutors as pending accounts
     public void register(ActionEvent event){
     errorLabel.setText("");
     String username = nameTextField.getText().trim();
@@ -123,7 +111,7 @@ public class LoginController {
     String contact = contactTextField.getText().trim();
     String selectedRole = roleChoiceBox.getValue();
 
-    // All checks use the fast inline label - popups only for final success.
+    // All checks use the fast inline label - no slow popups.
     if (username.isEmpty() || password.isEmpty()) {
         showMessage("Please enter both Name and Password.", false);
         return;
@@ -159,7 +147,7 @@ public class LoginController {
             fileManager.saveUsers(users, userCount);
 
             showMessage("Student registered! Your ID is " + id
-               , true);
+               + ". Go to 'Test' to choose your course and take Test 1.", true);
 
         } else if (selectedRole.equals("Tutor")) {
             // Tutor account is created RIGHT AWAY, but it is "pending
@@ -185,6 +173,15 @@ public class LoginController {
         passwordTextField.clear();
         contactTextField.clear();
 
+    }
+
+    // Shows a message on the login page itself - no popup needed.
+    // Green = success, red = error. This avoids the slow Alert dialog
+    // rendering on the JavaFX thread.
+    private void showMessage(String msg, boolean ok) {
+        errorLabel.getStyleClass().removeAll("message-ok", "message-error");
+        errorLabel.getStyleClass().add(ok ? "message-ok" : "message-error");
+        errorLabel.setText(msg);
     }
 
     public void switchtoScene1(ActionEvent e) throws IOException{

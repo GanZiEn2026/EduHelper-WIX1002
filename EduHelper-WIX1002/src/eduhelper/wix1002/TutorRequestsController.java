@@ -1,0 +1,174 @@
+package eduhelper.wix1002;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+public class TutorRequestsController {
+
+    @FXML private ComboBox<String> requestComboBox;
+    @FXML private Label studentInfoLabel;
+    @FXML private Label offerDetailsLabel;
+    @FXML private Label statusLabel;
+    @FXML private TextField counterOfferField;
+    @FXML private Button sendCounterBtn;
+    @FXML private Button acceptOfferBtn;
+    @FXML private Button rejectOfferBtn;
+    @FXML private javafx.scene.control.Label contactTitleLabel;
+    @FXML private javafx.scene.control.Label contactLabel;
+
+    private Tutor tutor;
+    private FileManager fileManager;
+    private Session[] sessions;
+    private int sessionCount;
+
+    private Session[] tutorRequests;
+    private int requestCount = 0;
+    private Session selectedSession;
+
+    public void initData(Tutor t, FileManager fm, Session[] allSessions, int count) {
+        this.tutor = t;
+        this.fileManager = fm;
+        this.sessions = allSessions;
+        this.sessionCount = count;
+
+        refreshRequestList();
+    }
+
+    private void refreshRequestList() {
+        tutorRequests = new Session[sessionCount];
+        requestCount = 0;
+        requestComboBox.getItems().clear();
+
+        for (int i = 0; i < sessionCount; i++) {
+            Session s = sessions[i];
+            if (s.tutor != null && s.tutor.userId.equals(tutor.userId)
+                    && (s.isPendingTutor() || s.isPendingStudent())) {
+                tutorRequests[requestCount] = s;
+                requestCount++;
+
+                String turnTag = s.isPendingTutor() ? "[Action Needed]" : "[Waiting on Student]";
+                requestComboBox.getItems().add(
+                    turnTag + " " + s.sessionId + " - " + s.student.name + " (RM" + s.agreedPrice + "/hr)"
+                );
+            }
+        }
+
+        if (requestCount > 0) {
+            requestComboBox.getSelectionModel().selectFirst();
+            displaySession(tutorRequests[0]);
+        } else {
+            studentInfoLabel.setText("No active student requests right now.");
+            offerDetailsLabel.setText("-");
+            statusLabel.setText("Status: IDLE");
+            disableButtons();
+        }
+    }
+
+    @FXML
+    public void handleRequestSelected(ActionEvent event) {
+        int index = requestComboBox.getSelectionModel().getSelectedIndex();
+        if (index >= 0 && index < requestCount) {
+            displaySession(tutorRequests[index]);
+        }
+    }
+
+    private void displaySession(Session s) {
+        this.selectedSession = s;
+        Student st = s.student;
+
+        studentInfoLabel.setText("Student: " + st.name + " (" + st.userId + ") | Course: " + st.courseCode + " - " + st.topic);
+        offerDetailsLabel.setText("Current Offer: RM" + String.format("%.2f", s.agreedPrice) + "/hr | Hours: " + s.hours + " | Rounds Left: " + s.getRoundsLeft());
+
+        // Step 7: once the deal is ACCEPTED, both contacts appear here.
+        if (s.status.equals("ACCEPTED")) {
+            contactTitleLabel.setText("Contacts (deal accepted - arrange your class):");
+            contactLabel.setText("Student  " + st.name + " (" + st.userId + "): " + st.contact
+                    + "\nYou      " + tutor.name + " (" + tutor.userId + "): " + tutor.contact);
+        } else {
+            contactTitleLabel.setText("");
+            contactLabel.setText("");
+        }
+
+        if (s.isPendingTutor()) {
+            statusLabel.setText("Status: Student made an offer (Your Turn)");
+            counterOfferField.setDisable(false);
+            sendCounterBtn.setDisable(false);
+            acceptOfferBtn.setDisable(false);
+            rejectOfferBtn.setDisable(false);
+        } else {
+            statusLabel.setText("Status: Waiting for Student to respond to your RM" + String.format("%.2f", s.agreedPrice) + "/hr counter");
+            disableButtons();
+        }
+    }
+
+    @FXML
+    public void handleAcceptOffer(ActionEvent event) {
+        if (selectedSession == null) return;
+        selectedSession.acceptSession(selectedSession.agreedPrice, selectedSession.hours);
+        fileManager.saveSessions(sessions, sessionCount);
+
+        showAlert(Alert.AlertType.INFORMATION, "Deal Accepted",
+                "Session " + selectedSession.sessionId + " confirmed at RM" + selectedSession.agreedPrice + "/hr!");
+        // Step 7: show both contacts right after accepting.
+        displaySession(selectedSession);
+    }
+
+    @FXML
+    public void handleSendCounter(ActionEvent event) {
+        if (selectedSession == null) return;
+        try {
+            double counter = Double.parseDouble(counterOfferField.getText().trim());
+            if (counter <= 0 || counter > tutor.getMaxAllowedRate()) {
+                showAlert(Alert.AlertType.WARNING, "Invalid Rate",
+                        "Counter-offer must be between RM1 and your max rate RM" + tutor.getMaxAllowedRate() + "/hr.");
+                return;
+            }
+
+            int nextRoundsLeft = selectedSession.getRoundsLeft() - 1;
+            selectedSession.sendCounterToStudent(counter, nextRoundsLeft);
+            fileManager.saveSessions(sessions, sessionCount);
+
+            if (selectedSession.status.equals("CANCELLED")) {
+                showAlert(Alert.AlertType.INFORMATION, "Negotiation Ended", "Max rounds reached. Session cancelled.");
+            } else {
+                showAlert(Alert.AlertType.INFORMATION, "Counter Sent", "Sent counter-offer of RM" + counter + "/hr to student.");
+            }
+            counterOfferField.clear();
+            refreshRequestList();
+
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.WARNING, "Invalid Input", "Please enter a valid number for your counter-offer.");
+        }
+    }
+
+    @FXML
+    public void handleRejectOffer(ActionEvent event) {
+        if (selectedSession == null) return;
+        selectedSession.cancelSession();
+        fileManager.saveSessions(sessions, sessionCount);
+
+        showAlert(Alert.AlertType.INFORMATION, "Request Declined", "Session " + selectedSession.sessionId + " has been cancelled.");
+        refreshRequestList();
+    }
+
+    private void disableButtons() {
+        counterOfferField.setDisable(true);
+        sendCounterBtn.setDisable(true);
+        acceptOfferBtn.setDisable(true);
+        rejectOfferBtn.setDisable(true);
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String msg) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(msg);
+        alert.showAndWait();
+    }
+}
+
