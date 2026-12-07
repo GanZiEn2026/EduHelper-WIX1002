@@ -28,7 +28,12 @@ public class App extends Application {
         stage.setScene(scene);
         
         stage.setMaximized(false);
+        stage.setMinWidth(1000);
+        stage.setMinHeight(640);        
+        stage.centerOnScreen();
         stage.show();
+        
+        
     } catch (Exception e){
     e.printStackTrace();
     }

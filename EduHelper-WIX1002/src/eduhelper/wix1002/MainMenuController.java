@@ -9,6 +9,13 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+<<<<<<< Updated upstream
+=======
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+>>>>>>> Stashed changes
 import javafx.scene.layout.StackPane;
 
 /**
@@ -35,7 +42,14 @@ public class MainMenuController {
 
     public void setLoggedInUser(User user) {
         this.currentUser = user;
+<<<<<<< Updated upstream
         displayName(user.name);
+=======
+        displayName(user.name + " (" + user.userId + ")");
+        refreshData();
+        updateSidebarForRole();
+        openDashboardHome();
+>>>>>>> Stashed changes
     }
 
     // Matches the On Action name for Button 1
@@ -56,7 +70,25 @@ public class MainMenuController {
             e.printStackTrace();
         }
     }
+    public void openDashboardHome() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("DashboardHome.fxml"));
+            Parent root = loader.load();
 
+            DashboardHomeController dashController = loader.getController();
+            dashController.initData(this, currentUser, sessionCount);
+
+            contentArea.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    @FXML
+    void goHome(MouseEvent event) {
+        refreshData();
+        openDashboardHome();
+    }
     @FXML
     void openProfile(ActionEvent event) {
         try {
