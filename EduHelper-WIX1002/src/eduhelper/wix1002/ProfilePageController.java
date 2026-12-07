@@ -4,42 +4,58 @@
  */
 package eduhelper.wix1002;
 
+import java.io.IOException;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 
 /**
- * Controller for Profile.fxml.
- * Everyone:  name, contact number, password
- * Student:   course code, subject, topic, budget (pre/post test shown read-only)
- * Tutor:     hourly rate (checked against Gold/Standard maximum);
- *            qualified course, rating and diagnostic score are read-only,
- *            because a tutor must pass the diagnostic test to teach a course.
- * The page only reads inputs, calls the model and FileManager, and shows messages.
+ * Controller for ProfilePage.fxml (students and tutors).
+ * Everyone: name, contact number, password, log out
+ * Student:  maximum budget = the highest hourly fee the student accepts from a tutor
+ * Tutor:    hourly rate (checked against the Gold/Standard maximum)
+ * Course code, subject and topic are NOT edited here (they belong to the diagnostic test).
  */
 public class ProfilePageController {
-    
+
+    // Change this if your login page file has a different name
+    private static final String LOGIN_FXML = "Login.fxml";
+
     @FXML private Label initialsLabel, nameLabel, roleBadge, idLabel;
     @FXML private Label stat1Value, stat1Caption, stat2Value, stat2Caption;
-    @FXML private Label courseLabel, subjectLabel, topicLabel, budgetLabel, rateLabel, rateHint, messageLabel;
-    @FXML private TextField nameField, contactField, courseField, subjectField, topicField, budgetField, rateField;
+    @FXML private Label budgetLabel, budgetHint, rateLabel, rateHint;
+    @FXML private Label detailsMessageLabel, passwordMessageLabel;
+    @FXML private TextField nameField, contactField, budgetField, rateField;
+    @FXML private Node budgetBox, rateBox;     // the VBoxes that hold each field and its hint
     @FXML private PasswordField currentPasswordField, newPasswordField, confirmPasswordField;
-    @FXML private Button saveButton, passwordButton;
 
     private User user;               // the logged-in user (the object inside users[])
     private User[] users;
     private int userCount;
     private FileManager fileManager;
 
-    /** Called by MainMenuController right after loading Profile.fxml. */
-    public void initData(User user, User[] users, int userCount, FileManager fileManager) {
-        this.user = user;
+    /** Called by MainMenuController right after loading ProfilePage.fxml. */
+    public void initData(User loggedIn, User[] users, int userCount, FileManager fileManager) {
         this.users = users;
         this.userCount = userCount;
         this.fileManager = fileManager;
+
+        // Always edit the object that is INSIDE users[], because saveUsers() writes the array
+        this.user = loggedIn;
+        for (int i = 0; i < userCount; i++) {
+            if (users[i].userId.equals(loggedIn.userId)) {
+                this.user = users[i];
+            }
+        }
         loadProfile();
     }
 
@@ -47,32 +63,20 @@ public class ProfilePageController {
     private void loadProfile() {
         nameField.setText(user.name);
         contactField.setText(user.contact);
-        courseField.setText(user.courseCode);
         nameLabel.setText(user.name);
         idLabel.setText("ID: " + user.userId);
         initialsLabel.setText(initialsOf(user.name));
 
         boolean isStudent = user instanceof Student;
         boolean isTutor = user instanceof Tutor;
-        setShown(isStudent, subjectLabel, subjectField, topicLabel, topicField, budgetLabel, budgetField);
-        setShown(isTutor, rateLabel, rateField, rateHint);
-
-        // Tutors cannot change their course here (they qualified for it by the diagnostic test)
-        courseField.setEditable(isStudent);
-        courseField.getStyleClass().remove("locked");
-        if (isStudent) {
-            courseLabel.setText("Course code");
-        } else {
-            courseLabel.setText("Qualified course");
-            courseField.getStyleClass().add("locked");
-        }
+        setShown(isStudent, budgetLabel, budgetBox);
+        setShown(isTutor, rateLabel, rateBox);
 
         if (isStudent) {
             Student s = (Student) user;
             roleBadge.setText("Student");
-            subjectField.setText(s.subject);
-            topicField.setText(s.topic);
             budgetField.setText(String.valueOf(s.budget));
+            budgetHint.setText("The highest hourly fee you will accept from a tutor");
             stat1Value.setText(s.test1score + "/5");
             stat1Caption.setText("Pre-test");
             stat2Value.setText(s.test2score + "/5");
@@ -89,61 +93,76 @@ public class ProfilePageController {
         }
     }
 
-    /** Validate everything first; change the user only if every check passes. */
+    /**
+     * Save name, contact and budget (student) or hourly rate (tutor).
+     * Each field is only checked if the user actually changed it, so an old value
+     * that does not meet today's rules can never block saving the other fields.
+     * Everything is checked first; the user is changed only if all checks pass.
+     */
     @FXML
     private void onSaveProfile() {
         try {
             String newName = nameField.getText().trim();
-            String newContact = contactField.getText().trim();
+            // spaces and dashes are allowed when typing (012-345 6789) but only digits are saved
+            String newContact = contactField.getText().trim().replace(" ", "").replace("-", "");
 
             if (newName.isEmpty()) {
                 throw new InvalidInputException("Name cannot be empty.");
             }
-            checkNoSeparator(newName, "Name");
-            // Login uses the name, so two users must never share one
-            if (nameTakenByAnotherUser(newName)) {
-                throw new InvalidInputException("That name is already used by another account.");
+            if (!newName.equals(user.name)) {
+                checkNoSeparator(newName, "Name");
+                // Login uses the name, so two users must never share one
+                if (nameTakenByAnotherUser(newName)) {
+                    throw new InvalidInputException("That name is already used by another account.");
+                }
             }
-            if (!newContact.matches("\\d{9,12}")) {
-                throw new InvalidInputException("Contact number must be 9 to 12 digits, numbers only.");
+            if (!newContact.equalsIgnoreCase("NoContact") && !newContact.matches("\\+?\\d{9,13}")) {
+                throw new InvalidInputException("Contact number must be 9 to 13 digits, e.g. 0123456789.");
             }
+
+            // ----- role specific checks (nothing is changed yet) -----
+            double newBudget = 0;
+            boolean budgetChanged = false;
+            double newRate = 0;
+            boolean rateChanged = false;
 
             if (user instanceof Student) {
-                String course = courseField.getText().trim().toUpperCase();
-                String subject = subjectField.getText().trim();
-                String topic = topicField.getText().trim();
-                checkNoSeparator(course, "Course code");
-                checkNoSeparator(subject, "Subject");
-                checkNoSeparator(topic, "Topic");
-                if (course.length() > 10) {
-                    throw new InvalidInputException("Course code is too long (maximum 10 characters).");
-                }
-
-                double budget = parsePositive(budgetField.getText(), "Budget");
-                if (budget > 1000) {
-                    throw new InvalidInputException("Budget cannot be more than RM1000 per hour.");
-                }
-
                 Student s = (Student) user;
-                s.setCourseCode(course);
-                s.setSubject(subject);
-                s.setTopic(topic);
-                s.setBudget(budget);
+                String budgetText = budgetField.getText().trim();
+                budgetChanged = !budgetText.equals(String.valueOf(s.budget));
+                if (budgetChanged) {
+                    newBudget = parsePositive(budgetText, "Maximum budget");
+                    if (newBudget > 1000) {
+                        throw new InvalidInputException("Maximum budget cannot be more than RM1000 per hour.");
+                    }
+                }
             } else if (user instanceof Tutor) {
-                double rate = parsePositive(rateField.getText(), "Hourly rate");
-                // Throws InvalidInputException above the Gold/Standard maximum,
-                // before anything else is changed
-                ((Tutor) user).setCourseRate(rate);
+                Tutor t = (Tutor) user;
+                String rateText = rateField.getText().trim();
+                rateChanged = !rateText.equals(String.valueOf(t.hourlyRate));
+                if (rateChanged) {
+                    newRate = parsePositive(rateText, "Hourly rate");
+                    t.setCourseRate(newRate);   // throws if above the Gold/Standard maximum
+                }
             }
 
+            // ----- all checks passed: apply the changes -----
+            if (budgetChanged) {
+                ((Student) user).setBudget(newBudget);
+            }
             user.name = newName;
             user.contact = newContact;
             fileManager.saveUsers(users, userCount);
 
             loadProfile();
-            showMessage("Profile saved.", true);
+            showMessage(detailsMessageLabel, "Profile saved.", true);
         } catch (InvalidInputException e) {
-            showMessage(e.getMessage(), false);
+            showMessage(detailsMessageLabel, e.getMessage(), false);
+        } catch (Exception e) {
+            // Shows any unexpected problem (for example a field missing from the FXML)
+            // instead of failing silently
+            e.printStackTrace();
+            showMessage(detailsMessageLabel, "Unexpected error: " + e, false);
         }
     }
 
@@ -172,9 +191,32 @@ public class ProfilePageController {
             currentPasswordField.clear();
             newPasswordField.clear();
             confirmPasswordField.clear();
-            showMessage("Password updated.", true);
+            showMessage(passwordMessageLabel, "Password updated. Use it next time you log in.", true);
         } catch (InvalidInputException e) {
-            showMessage(e.getMessage(), false);
+            showMessage(passwordMessageLabel, e.getMessage(), false);
+        } catch (Exception e) {
+            e.printStackTrace();
+            showMessage(passwordMessageLabel, "Unexpected error: " + e, false);
+        }
+    }
+
+    /** Ask for confirmation, then replace the whole window with the login page. */
+    @FXML
+    private void onLogout(ActionEvent event) {
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to log out?", ButtonType.OK, ButtonType.CANCEL);
+        confirm.setTitle("Log out");
+        confirm.setHeaderText(null);
+        if (confirm.showAndWait().get() != ButtonType.OK) {
+            return;
+        }
+
+        try {
+            Parent loginRoot = FXMLLoader.load(getClass().getResource(LOGIN_FXML));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(loginRoot));
+            stage.show();
+        } catch (IOException e) {
+            showMessage(detailsMessageLabel, "Could not open the login page: " + e.getMessage(), false);
         }
     }
 
@@ -183,7 +225,7 @@ public class ProfilePageController {
     /** True if a DIFFERENT user already has this name (ignoring upper/lower case). */
     private boolean nameTakenByAnotherUser(String name) {
         for (int i = 0; i < userCount; i++) {
-            if (users[i] != user && users[i].name.equalsIgnoreCase(name)) {
+            if (!users[i].userId.equals(user.userId) && users[i].name.equalsIgnoreCase(name)) {
                 return true;
             }
         }
@@ -210,10 +252,11 @@ public class ProfilePageController {
         }
     }
 
-    private void showMessage(String text, boolean ok) {
-        messageLabel.setText(text);
-        messageLabel.getStyleClass().removeAll("message-ok", "message-error");
-        messageLabel.getStyleClass().add(ok ? "message-ok" : "message-error");
+    /** Shows a green (ok) or red (error) message in the given label. */
+    private void showMessage(Label target, String text, boolean ok) {
+        target.setText(text);
+        target.getStyleClass().removeAll("message-ok", "message-error");
+        target.getStyleClass().add(ok ? "message-ok" : "message-error");
     }
 
     /** Show or hide controls, and remove hidden ones from the layout. */
@@ -232,5 +275,4 @@ public class ProfilePageController {
             result += parts[parts.length - 1].substring(0, 1);
         }
         return result.toUpperCase();
-}
-}
+    }}
