@@ -110,4 +110,17 @@ public abstract class Tutor extends User {
                 t.setDiagnosticResult(score);
                 return t;
             }
+    
+    // Creates a tutor account RIGHT AFTER registration, before the test.
+    // The score starts at 0 = "pending verification": the tutor can login
+    // and browse, but Match & Negotiate and Reviews stay locked until they
+    // pass the diagnostic test (Tutor.createTutor with 16+).
+    // A StandardTutor object is a placeholder - the real tier is decided
+    // by createTutor(...) after the test.
+    public static Tutor createPendingTutor(String id, String userName, String pw,
+            String contactInfo) throws InvalidInputException{
+                Tutor t = new StandardTutor(id, userName, pw, contactInfo);
+                t.diagnosticScore = 0;
+                return t;
+            }
 }

@@ -1,3 +1,8 @@
-STUDENT|S001|Mariah|5678|No Contact|WIX1002|Computer Science|General|10.0|0|0
-STUDENT|S002|Test|123|No Contact|WIX1002|Computer Science|General|0.0|0|0
-TUTOR|T001|Tutor|123|No Contact|WIX1002|15|10.0|0.0|0
+STUDENT|S001|Mariah|5678|No Contact||||10.0|0|0
+STUDENT|S002|Test|123|No Contact||||0.0|0|0
+TUTOR|T001|Tutor|123|No Contact||16|10.0|0.0|0
+TUTOR|T002|Minions|1234|No Contact||16|10.0|0.0|0
+STUDENT|S003|SEE|1234|No Contact||||0.0|0|0
+TUTOR|T003|SEE|5678|No Contact|||10.0|0.0|0
+STUDENT|S004|Nihao|Nihao|0181234567||||0.0|0|0
+TUTOR|T004|Buhao|Buhao|01987654321||0|0.0|0.0|0
