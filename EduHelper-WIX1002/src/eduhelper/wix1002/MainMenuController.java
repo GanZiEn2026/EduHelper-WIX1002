@@ -42,22 +42,14 @@ public class MainMenuController {
     @FXML
     void openDiagnosisTest(ActionEvent event) {
         try {
-            if (userCount == 0) {
-                userCount = fileManager.loadUsers(users);
-            }
+            userCount = fileManager.loadUsers(users);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("DiagnosisTest.fxml"));
             Parent root = loader.load();
 
             DiagnosisTestController testController = loader.getController();
-
-            Student student = (currentUser instanceof Student)
-                    ? (Student) currentUser
-                    : findFirstAvailableStudent();
-
-            if (student != null) {
-                testController.setStudent(student);
-            }
+            User activeUser = (currentUser != null) ? currentUser : findFirstAvailableStudent();
+            testController.initData(activeUser, users, userCount, fileManager);
 
             contentArea.getChildren().setAll(root);
         } catch (IOException e) {
@@ -67,7 +59,20 @@ public class MainMenuController {
 
     @FXML
     void openProfile(ActionEvent event) {
-        loadPage("ProfilePage.fxml");
+        try {
+            userCount = fileManager.loadUsers(users);
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
+            Parent root = loader.load();
+
+            ProfilePageController profileController = loader.getController();
+            User activeUser = (currentUser != null) ? currentUser : findFirstAvailableStudent();
+            profileController.initData(activeUser, users, userCount, fileManager);
+
+            contentArea.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -96,7 +101,7 @@ public class MainMenuController {
             e.printStackTrace();
         }
     }
-
+    
     private Student findFirstAvailableStudent() {
         for (int i = 0; i < userCount; i++) {
             if (users[i] instanceof Student) {
