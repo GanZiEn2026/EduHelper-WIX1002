@@ -82,18 +82,31 @@ public class MainMenuController {
             userCount = fileManager.loadUsers(users);
             sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("TutorNegotiation.fxml"));
-            Parent root = loader.load();
+            FXMLLoader loader;
+            Parent root;
 
-            TutorNegotiationController negController = loader.getController();
+            if (currentUser instanceof Tutor) {
+                // Tutor logged in -> show incoming student requests
+                loader = new FXMLLoader(getClass().getResource("TutorRequestsView.fxml"));
+                root = loader.load();
 
-            // Get logged-in Student (or fallback to first Student in users.txt)
-            Student student = (currentUser instanceof Student)
-                    ? (Student) currentUser
-                    : findFirstAvailableStudent();
+                TutorRequestsController reqController = loader.getController();
+                reqController.initData((Tutor) currentUser, fileManager, sessions, sessionCount);
 
-            if (student != null) {
-                negController.initData(student, users, userCount, fileManager, sessions, sessionCount);
+            } else {
+                // Student logged in -> show tutor matching & negotiation
+                loader = new FXMLLoader(getClass().getResource("TutorNegotiation.fxml"));
+                root = loader.load();
+
+                TutorNegotiationController negController = loader.getController();
+
+                Student student = (currentUser instanceof Student)
+                        ? (Student) currentUser
+                        : findFirstAvailableStudent();
+
+                if (student != null) {
+                    negController.initData(student, users, userCount, fileManager, sessions, sessionCount);
+                }
             }
 
             contentArea.getChildren().setAll(root);
@@ -101,6 +114,7 @@ public class MainMenuController {
             e.printStackTrace();
         }
     }
+
     
     private Student findFirstAvailableStudent() {
         for (int i = 0; i < userCount; i++) {
