@@ -164,3 +164,60 @@ Q20 [HARD]: Given: Animal a = new Dog(); where Dog extends Animal and both defin
 
 ==================================================
 
+==================================================
+STUDENT: Mariah (S001)
+SUBJECT: Computer Science | TOPIC: General
+SCORE: 1 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Summary: Mariah — Topic: General (Java Fundamentals)
+
+**1. Entry point / program structure misunderstanding.**
+Mariah answered incorrectly on the required signature of a standalone Java application's entry point. She likely doesn't fully grasp that the JVM specifically looks for `public static void main(String[] args)` — and why each keyword (public, static, void) and the `String[]` parameter matters. The tutor should start here, since this concept anchors how Java programs start and how the JVM interacts with a class.
+
+**2. Compilation vs. execution (the "compile once, run anywhere" pipeline).**
+Two of the four misses (the `.class` bytecode file extension and how Java achieves platform independence) point to a weak mental model of the two-step process: `javac` compiles `.java` source into platform-neutral bytecode (`.class`), which the JVM then interprets/JIT-compiles. Mariah appears to conflate source files, bytecode, and machine code, and may not understand the JVM's role as the platform-specific layer that makes bytecode portable. This should be the tutor's second priority.
+
+**3. Basic syntax: comment styles.**
+Mariah mixed up single-line (`//`) and multi-line (`/* ... */`) comment syntax. This is the lowest-stakes gap, but worth a quick correction since it signals limited hands-on exposure to reading/writing actual Java code. A few minutes of live coding — with shebang and documentation (`/** */`) comments mentioned for completeness — should resolve it.
+
+**Suggested tutoring order:** entry point signature → compilation/JVM pipeline → comment syntax. Pairing the first two topics works well, since demonstrating a full `javac` → `java` run naturally shows both the entry point in use and the bytecode file being produced.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following is the correct entry point signature for every standalone Java application?
+   A. public static void main(String[] args)
+   B. public void main(String args)
+   C. static public Main(String[] args)
+   D. public static start(String[] args)
+   Student Answer: C | Correct Answer: A (WRONG)
+
+Q2 [EASY]: What is the file extension of the bytecode produced after compiling a Java source file with javac?
+   A. .java
+   B. .class
+   C. .bytecode
+   D. .jvm
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q3 [MEDIUM]: Which statement best describes how Java achieves platform independence?
+   A. The Java compiler translates source code directly into native machine code for each OS
+   B. The JVM executes compiled bytecode, so the same bytecode runs on any platform with a JVM
+   C. Java source files are interpreted line-by-line without compilation
+   D. Java programs can only run on the machine where they were written
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [MEDIUM]: In Java, a single-line comment and a multi-line comment respectively begin with which of the following?
+   A. # and ##
+   B. <!-- and -->
+   C. // and /* ... */
+   D. ** and ##
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q5 [MEDIUM]: Which of the following correctly describes statements and code blocks in Java?
+   A. Statements end with a colon and code blocks are enclosed in square brackets
+   B. Statements end with a semicolon and code blocks are enclosed in curly braces
+   C. Statements end with a period and code blocks are enclosed in parentheses
+   D. Statements require no terminator and code blocks are enclosed in angle brackets
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
