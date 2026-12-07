@@ -93,9 +93,7 @@ public class LoginController {
             mainMenuController.setLoggedInUser(loggedinUser);
 
             stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            scene = new Scene(root);
-            stage.setScene(scene);
-            stage.show();
+            stage.getScene().setRoot(root);
         } else {
             // Inline message (faster than building a modal Alert dialog).
             showMessage("Invalid Name, Password, or Role selected.", false);

@@ -4,6 +4,7 @@ import javafx.application.*;
 import javafx.stage.*;
 import javafx.scene.*;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.image.Image;
 
 
 /**
@@ -22,11 +23,14 @@ public class App extends Application {
         Application.setUserAgentStylesheet(
         getClass().getResource("nord-dark.css").toExternalForm()
     );
-        try{
+        try{            
         Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         Scene scene = new Scene(root);
-        stage.setScene(scene);
         
+        stage.setTitle("Eduhelper");
+        stage.setScene(scene);
+        Image logo = new Image(getClass().getResourceAsStream("logo.jpg"));
+        stage.getIcons().add(logo);
         stage.setMaximized(false);
         stage.show();
     } catch (Exception e){
