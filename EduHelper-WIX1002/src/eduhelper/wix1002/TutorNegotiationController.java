@@ -8,6 +8,17 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
+// Tutor Matching & Rate Negotiation - STUDENT side (partner's async design).
+//
+// The negotiation is now ASYNCHRONOUS and saved in sessions.txt:
+//   1. Student picks a matched tutor and sends an offer
+//      -> session status becomes "PENDING_TUTOR:3" (tutor must reply)
+//   2. Tutor sees the request on their "Incoming Requests" page
+//      (TutorRequestsView) and accepts, counters, or declines
+//   3. If countered, status becomes "PENDING_STUDENT:2" and the student
+//      comes back here to accept the counter or offer again
+//   4. Accept on either side locks the deal (status ACCEPTED)
+// Rounds left is stored inside the status string, e.g. "PENDING_TUTOR:2".
 public class TutorNegotiationController {
 
     @FXML private ComboBox<String> tutorComboBox;

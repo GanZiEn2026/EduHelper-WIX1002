@@ -15,7 +15,7 @@
 
 <StackPane prefHeight="520.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.LoginController">
    <children>
-      <BorderPane maxHeight="440.0" maxWidth="460.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
+      <BorderPane maxHeight="540.0" maxWidth="460.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
          <padding>
             <Insets bottom="32.0" left="36.0" right="36.0" top="24.0" />
          </padding>
@@ -56,6 +56,13 @@
                         <PasswordField fx:id="passwordTextField" promptText="Enter your password" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
                      </children>
                   </VBox>
+                  <VBox spacing="6.0">
+                     <children>
+                        <Label styleClass="caption, text-bold" text="Contact number (registration)" />
+                        <TextField fx:id="contactTextField" promptText="9-12 digits, shared after matching" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
+                     </children>
+                  </VBox>
+                  <Label fx:id="errorLabel" styleClass="caption" style="-fx-text-fill: #ff6b6b; -fx-font-weight: bold;" text="" wrapText="true" />
                </children>
             </VBox>
          </center>

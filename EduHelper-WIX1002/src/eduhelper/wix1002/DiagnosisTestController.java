@@ -17,6 +17,11 @@ import javafx.scene.layout.Region;
 
 public class DiagnosisTestController {
 
+    // Available courses - both roles must choose one before the test.
+    private static final String[] AVAILABLE_COURSES = {"WIX1002"};
+
+    @FXML private javafx.scene.control.ChoiceBox<String> courseChoiceBox;
+    @FXML private javafx.scene.control.Label courseErrorLabel;
     @FXML private BorderPane startPane;
     @FXML private BorderPane quizPane;
 
@@ -42,6 +47,7 @@ public class DiagnosisTestController {
     private User[] users;
     private int userCount;
     private FileManager fileManager;
+    private MainMenuController mainMenu;
 
     private Question[] quizQuestions;
     private char[] userAnswers;
@@ -53,13 +59,15 @@ public class DiagnosisTestController {
     private int currentIndex = 0;
     private int score = 0;
 
-    public void initData(User user, User[] users, int userCount, FileManager fileManager) {
+    public void initData(User user, User[] users, int userCount, FileManager fileManager,
+                         MainMenuController menu) {
         if (user != null) {
             this.currentUser = user;
         }
         this.users = users;
         this.userCount = userCount;
         this.fileManager = fileManager;
+        this.mainMenu = menu;
         configureForRole();
     }
 
@@ -96,6 +104,15 @@ public class DiagnosisTestController {
             weaknessLabel.setMinHeight(Region.USE_PREF_SIZE);
         }
 
+        // Fill the course ChoiceBox (step 3 of the flow: choose course BEFORE the test).
+        if (courseChoiceBox != null) {
+            courseChoiceBox.getItems().addAll(AVAILABLE_COURSES);
+            courseChoiceBox.getSelectionModel().selectFirst();
+        }
+        if (courseErrorLabel != null) {
+            courseErrorLabel.setText("");
+        }
+
         configureForRole();
     }
 
@@ -105,8 +122,31 @@ public class DiagnosisTestController {
             if (titleLabel != null) {
                 titleLabel.setText("Tutor Qualification Test (20 Questions)");
             }
-            historyLabel.setText("Current Diagnostic Score: " + t.diagnosticScore + " / 20 (Pass Mark: 16/20)");
-            weaknessLabel.setText("Score 16–17 for Standard Tutor (max RM10/hr) or 18–20 for Gold Tutor (max RM15/hr).");
+            // Full rules for becoming a tutor, shown before the test starts.
+            historyLabel.setText(
+                "RULES FOR BECOMING A TUTOR\n"
+                + "The diagnostic test has 20 questions (16 BASIC + 4 HARD).\n"
+                + "  - 16-17 correct: STANDARD TUTOR - charge up to RM10/hr\n"
+                + "  - 18-20 correct: GOLD TUTOR     - charge up to RM15/hr\n"
+                + "  - Below 16: not qualified (you cannot teach yet)\n\n"
+                + "REDO POLICY: you may retake this test as many times as you want -\n"
+                + "  - to try again after failing,\n"
+                + "  - or to improve your score and upgrade from Standard to Gold Tutor.\n"
+                + "Your newest score replaces the old one.");
+            String status;
+            if (t.diagnosticScore == 0) {
+                status = "Status: NOT VERIFIED YET (score 0/20). Pass with 16+ to unlock Match & Negotiate and Reviews.";
+            } else if (t.diagnosticScore >= 18) {
+                status = "Current status: GOLD TUTOR (" + t.diagnosticScore + "/20). "
+                        + "Retake anytime to try for a higher score.";
+            } else if (t.diagnosticScore >= Tutor.passMark) {
+                status = "Current status: STANDARD TUTOR (" + t.diagnosticScore + "/20). "
+                        + "Retake anytime - 18+ upgrades you to Gold Tutor (RM15/hr).";
+            } else {
+                status = "Current status: NOT QUALIFIED (score " + t.diagnosticScore
+                        + "/20). You may retake the test as many times as you want.";
+            }
+            weaknessLabel.setText(status);
         } else if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
             boolean takingPostTest = s.test1score > 0;
@@ -121,6 +161,25 @@ public class DiagnosisTestController {
 
     @FXML
     void startQuiz(ActionEvent event) {
+        // Course MUST be chosen before the questions (both roles).
+        if (courseChoiceBox == null
+                || courseChoiceBox.getValue() == null
+                || courseChoiceBox.getValue().trim().isEmpty()) {
+            courseErrorLabel.setText("Please choose a course code first.");
+            return;
+        }
+        courseErrorLabel.setText("");
+
+        // Save the chosen course on the user right away.
+        String chosenCourse = courseChoiceBox.getValue().trim().toUpperCase();
+        currentUser.setCourseCode(chosenCourse);
+        if (currentUser instanceof Student) {
+            Student s = (Student) currentUser;
+            if (s.subject == null || s.subject.isEmpty()) {
+                s.setSubject(chosenCourse);
+            }
+        }
+
         startButton.setDisable(true);
         startButton.setText("Generating Questions...");
 
@@ -193,13 +252,13 @@ public class DiagnosisTestController {
     private void handleTutorCompletion() {
         Tutor oldTutor = (Tutor) currentUser;
         try {
-            // Re-evaluate tier (GoldTutor >= 18, StandardTutor >= 16)
+            // Re-evaluate tier (16-17 Standard, 18-20 Gold)
             Tutor updatedTutor = Tutor.createTutor(
                     oldTutor.userId, oldTutor.name, oldTutor.password, oldTutor.contact, score);
             updatedTutor.setCourseCode(oldTutor.courseCode);
             updatedTutor.setRatingData(oldTutor.ratingSum, oldTutor.ratingCount);
 
-            // Cap existing hourly rate if tier changed
+            // Cap existing hourly rate if tier changed (e.g. Gold -> Standard retake)
             double safeRate = Math.min(oldTutor.hourlyRate, updatedTutor.getMaxAllowedRate());
             updatedTutor.setCourseRate(safeRate);
 
@@ -217,12 +276,31 @@ public class DiagnosisTestController {
 
             String tier = (updatedTutor instanceof GoldTutor) ? "Gold Tutor" : "Standard Tutor";
             historyLabel.setText("Diagnostic Score: " + score + " / " + quizQuestions.length + " (" + tier + ")");
-            weaknessLabel.setText("Congratulations! You qualified as a " + tier
-                    + " (Max hourly rate: RM" + updatedTutor.getMaxAllowedRate() + "/hr).");
+            boolean wasVerified = oldTutor.diagnosticScore >= Tutor.passMark;
+            weaknessLabel.setText("Congratulations! You are now a " + tier
+                    + " (Max hourly rate: RM" + updatedTutor.getMaxAllowedRate() + "/hr)."
+                    + "\nMatch & Negotiate is now UNLOCKED - you can teach students."
+                    + "\nYou can retake the test anytime to upgrade to Gold Tutor.");
+            // Refresh the sidebar (diagnostic passed -> negotiation unlocked).
+            if (mainMenu != null) {
+                mainMenu.onTestFinished();
+            }
 
         } catch (InvalidInputException e) {
-            historyLabel.setText("Diagnostic Score: " + score + " / " + quizQuestions.length + " (NOT QUALIFIED)");
-            weaknessLabel.setText(e.getMessage() + "\nPlease review the lecture notes and retake the test.");
+            // Retake failed (below 16). The account is kept with its best
+            // previous score - the tutor simply stays unverified and can retry.
+            historyLabel.setText("Diagnostic Score: " + score + " / " + quizQuestions.length
+                    + " (BELOW PASS MARK)");
+            String keepNote;
+            if (oldTutor.diagnosticScore >= Tutor.passMark) {
+                keepNote = "Your previous score (" + oldTutor.diagnosticScore
+                        + "/20) is kept - you are still verified and nothing was taken away.";
+            } else {
+                keepNote = "Your account is still pending verification (score 0/20).";
+            }
+            weaknessLabel.setText(e.getMessage()
+                    + "\n" + keepNote
+                    + "\nYou may retake the test as many times as you want.");
         }
     }
 
@@ -259,12 +337,24 @@ public class DiagnosisTestController {
             if (weaknessLabel != null) {
                 weaknessLabel.setText(summary);
             }
+            // Remember the summary so the tutor can read it during negotiation.
+            AppContext.lastWeaknessStudentId = s.userId;
+            AppContext.lastWeaknessSummary = summary;
             saveCompleteDiagnosisRecord("ai_log.txt", s, quizQuestions, userAnswers, score, summary);
+            // Refresh the sidebar (Test 1 done -> negotiation unlocked).
+            if (mainMenu != null) {
+                mainMenu.onTestFinished();
+            }
             });
             analysisTask.setOnFailed(e -> {
             Throwable err = analysisTask.getException();
             if (weaknessLabel != null) {
-            weaknessLabel.setText("Could not generate AI analysis: " + err.getMessage());
+            weaknessLabel.setText("Could not generate AI analysis: " + err.getMessage()
+                    + "\n(Your test score was still saved.)");
+            }
+            // Even if the AI is offline, the score counts - unlock negotiation.
+            if (mainMenu != null) {
+                mainMenu.onTestFinished();
             }
             });
             new Thread(analysisTask).start();
@@ -350,4 +440,3 @@ public class DiagnosisTestController {
         }
         }
     }
-

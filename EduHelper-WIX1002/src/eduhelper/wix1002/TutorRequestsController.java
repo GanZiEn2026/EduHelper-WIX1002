@@ -18,6 +18,8 @@ public class TutorRequestsController {
     @FXML private Button sendCounterBtn;
     @FXML private Button acceptOfferBtn;
     @FXML private Button rejectOfferBtn;
+    @FXML private javafx.scene.control.Label contactTitleLabel;
+    @FXML private javafx.scene.control.Label contactLabel;
 
     private Tutor tutor;
     private FileManager fileManager;
@@ -82,6 +84,16 @@ public class TutorRequestsController {
         studentInfoLabel.setText("Student: " + st.name + " (" + st.userId + ") | Course: " + st.courseCode + " - " + st.topic);
         offerDetailsLabel.setText("Current Offer: RM" + String.format("%.2f", s.agreedPrice) + "/hr | Hours: " + s.hours + " | Rounds Left: " + s.getRoundsLeft());
 
+        // Step 7: once the deal is ACCEPTED, both contacts appear here.
+        if (s.status.equals("ACCEPTED")) {
+            contactTitleLabel.setText("Contacts (deal accepted - arrange your class):");
+            contactLabel.setText("Student  " + st.name + " (" + st.userId + "): " + st.contact
+                    + "\nYou      " + tutor.name + " (" + tutor.userId + "): " + tutor.contact);
+        } else {
+            contactTitleLabel.setText("");
+            contactLabel.setText("");
+        }
+
         if (s.isPendingTutor()) {
             statusLabel.setText("Status: Student made an offer (Your Turn)");
             counterOfferField.setDisable(false);
@@ -102,7 +114,8 @@ public class TutorRequestsController {
 
         showAlert(Alert.AlertType.INFORMATION, "Deal Accepted",
                 "Session " + selectedSession.sessionId + " confirmed at RM" + selectedSession.agreedPrice + "/hr!");
-        refreshRequestList();
+        // Step 7: show both contacts right after accepting.
+        displaySession(selectedSession);
     }
 
     @FXML

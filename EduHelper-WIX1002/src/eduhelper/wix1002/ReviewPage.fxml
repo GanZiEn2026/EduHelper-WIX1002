@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.ReviewPageController" fitToWidth="true">
+   <content>
+      <BorderPane prefHeight="600.0" prefWidth="860.0" styleClass="root-pane">
+         <top>
+            <HBox alignment="CENTER_LEFT" styleClass="top-bar">
+               <padding>
+                  <Insets bottom="14.0" left="24.0" right="24.0" top="14.0" />
+               </padding>
+               <children>
+                  <Label fx:id="pageTitleLabel" styleClass="page-title" text="Sessions &amp; Reviews" />
+               </children>
+            </HBox>
+         </top>
+         <center>
+            <VBox spacing="18.0" styleClass="content-area">
+               <padding>
+                  <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
+               </padding>
+               <children>
+
+                  <!-- Instruction banner -->
+                  <Label fx:id="instructionLabel" styleClass="text-muted" text="" wrapText="true" />
+
+                  <!-- Section: pick a session -->
+                  <VBox spacing="10.0" styleClass="section">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label fx:id="comboBoxCaption" styleClass="section-title" text="Session:" prefWidth="170.0" />
+                              <ComboBox fx:id="sessionComboBox" onAction="#handleSessionSelected" prefWidth="440.0" promptText="Choose a session..." />
+                           </children>
+                        </HBox>
+                        <Label fx:id="sessionDetailLabel" styleClass="muted" text="Session details appear here." wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <!-- Section: student rating -->
+                  <VBox fx:id="ratingSection" spacing="10.0" styleClass="section">
+                     <children>
+                        <Label fx:id="ratingTitleLabel" styleClass="section-title" text="Rate your tutor (1-5 stars):" />
+                        <HBox fx:id="ratingBox" alignment="CENTER_LEFT" spacing="14.0" visible="false" managed="false">
+                           <children>
+                              <ComboBox fx:id="ratingComboBox" prefWidth="140.0" promptText="Stars..." />
+                              <Button fx:id="completeBtn" disable="true" mnemonicParsing="false" onAction="#handleCompleteSession" styleClass="primary-button" text="Complete Session" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="reviewCaption" text="Written review (optional):" visible="false" managed="false" />
+                        <TextField fx:id="reviewField" promptText="e.g. Explained loops clearly and patiently" visible="false" managed="false" maxWidth="440.0" />
+                        <Label fx:id="resultLabel" styleClass="message-label" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+
+                  <!-- Section: tutor reviews -->
+                  <VBox fx:id="reviewsSection" spacing="10.0" styleClass="section">
+                     <children>
+                        <Label fx:id="reviewsTitleLabel" styleClass="section-title" text="" />
+                        <TextArea fx:id="reviewsArea" editable="false" prefHeight="180.0" wrapText="true" visible="false" managed="false" style="-fx-border-color: -color-border-muted;" />
+                     </children>
+                  </VBox>
+
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+   </content>
+</ScrollPane>

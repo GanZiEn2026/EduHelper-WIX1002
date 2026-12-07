@@ -51,17 +51,28 @@ public class FileManager {
                 else if(parts[0].equals("TUTOR") && parts.length >=10){
                     int score = Integer.parseInt(parts[6]);
                     double rate = Double.parseDouble(parts[7]);
-                
-                    //Tutor is Gold or Standard
+
                     try{
-                        Tutor t = Tutor.createTutor(parts[1], parts[2], parts[3], parts[4], score);
+                        Tutor t;
+                        if (score == 0) {
+                            // Score 0 = pending verification tutor (registered
+                            // but has not passed the test yet). They load as a
+                            // normal account so they can login and take the test.
+                            t = Tutor.createPendingTutor(parts[1], parts[2], parts[3], parts[4]);
+                        } else {
+                            // Score 16-17 -> StandardTutor, 18-20 -> GoldTutor
+                            t = Tutor.createTutor(parts[1], parts[2], parts[3], parts[4], score);
+                        }
                         t.setCourseCode(parts[5]);
-                        t.setCourseRate(rate);
-                        //pulled saved rating back 
+                        if (rate > 0) {
+                            t.setCourseRate(rate);
+                        }
+                        //pulled saved rating back
                         t.setRatingData(Double.parseDouble(parts[8]), Integer.parseInt(parts[9]));
                         users[count] =t;
                         count++;
-                    }catch(InvalidInputException e){ //!!!!!!!!!! here have problem
+                    }catch(InvalidInputException e){
+                        // truly broken line - skip it
                         System.out.println("Skipped bad tutor line in users.txt: "+e.getMessage());
                     }
                 }
@@ -260,6 +271,101 @@ public class FileManager {
             System.out.println("Could not write report.txt: " + e.getMessage());
         }
     }
+    // ---------- SESSION RECEIPT ----------
+    // Writes one session's full record into a receipt file that BOTH the
+    // student and the tutor can "download" (save) and look through later.
+    // The receipt contains: session id, tutor, student, agreed price,
+    // hours, total, test1, test2, improvement and the rating.
+    // Returns the file name so the GUI can tell the user where it went.
+    public String exportSessionReceipt(Session se) {
+        String fileName = "receipt_" + se.sessionId + ".txt";
+        try {
+            java.io.PrintWriter writer = new java.io.PrintWriter(fileName);
+
+            writer.println("==========================================");
+            writer.println("        EDUHELPER SESSION RECEIPT         ");
+            writer.println("==========================================");
+            writer.println("Session ID   : " + se.sessionId);
+            writer.println("Status       : " + se.status);
+            writer.println("");
+            writer.println("--- People ---");
+            if (se.student != null) {
+                writer.println("Student      : " + se.student.name + " (" + se.student.userId + ")");
+                writer.println("Contact      : " + se.student.contact);
+            } else {
+                writer.println("Student      : Unknown");
+            }
+            if (se.tutor != null) {
+                writer.println("Tutor        : " + se.tutor.name + " (" + se.tutor.userId + ")");
+                writer.println("Contact      : " + se.tutor.contact);
+            } else {
+                writer.println("Tutor        : Unknown");
+            }
+            writer.println("");
+            writer.println("--- Payment ---");
+            writer.println("Agreed rate  : RM" + se.agreedPrice + "/hr");
+            writer.println("Hours        : " + se.hours);
+            writer.println("TOTAL        : RM" + se.getTotalCost());
+            writer.println("");
+            writer.println("--- Learning Record ---");
+            writer.println("Pre-Test 1   : " + se.test1Score + "/5");
+            writer.println("Post-Test 2  : " + se.test2Score + "/5");
+            writer.println("Improvement  : " + se.getScoreImprovement() + " point(s)");
+            writer.println("");
+            writer.println("--- Review ---");
+            if (se.rating > 0) {
+                writer.println("Rating       : " + se.rating + "/5 stars");
+            } else {
+                writer.println("Rating       : Not rated yet");
+            }
+            writer.println("==========================================");
+            writer.println("Thank you for using EduHelper!");
+            writer.close();
+
+            System.out.println("Receipt saved to " + fileName);
+        } catch (java.io.IOException e) {
+            System.out.println("Could not write receipt: " + e.getMessage());
+            fileName = null;
+        }
+        return fileName;
+    }
+
+    // Builds the receipt text WITHOUT writing a file (used to preview
+    // the receipt inside the GUI before downloading).
+    public String buildReceiptText(Session se) {
+        String nl = "\n";
+        String text = "==========================================" + nl
+                + "        EDUHELPER SESSION RECEIPT         " + nl
+                + "==========================================" + nl
+                + "Session ID   : " + se.sessionId + nl
+                + "Status       : " + se.status + nl
+                + nl
+                + "--- People ---" + nl;
+        if (se.student != null) {
+            text = text + "Student      : " + se.student.name + " (" + se.student.userId + ")" + nl
+                    + "Contact      : " + se.student.contact + nl;
+        }
+        if (se.tutor != null) {
+            text = text + "Tutor        : " + se.tutor.name + " (" + se.tutor.userId + ")" + nl
+                    + "Contact      : " + se.tutor.contact + nl;
+        }
+        text = text + nl
+                + "--- Payment ---" + nl
+                + "Agreed rate  : RM" + se.agreedPrice + "/hr" + nl
+                + "Hours        : " + se.hours + nl
+                + "TOTAL        : RM" + se.getTotalCost() + nl
+                + nl
+                + "--- Learning Record ---" + nl
+                + "Pre-Test 1   : " + se.test1Score + "/5" + nl
+                + "Post-Test 2  : " + se.test2Score + "/5" + nl
+                + "Improvement  : " + se.getScoreImprovement() + " point(s)" + nl
+                + nl
+                + "--- Review ---" + nl
+                + (se.rating > 0 ? "Rating       : " + se.rating + "/5 stars" : "Rating       : Not rated yet") + nl
+                + "==========================================";
+        return text;
+    }
      
     
 }
+

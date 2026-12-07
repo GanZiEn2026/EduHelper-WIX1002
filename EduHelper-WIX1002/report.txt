@@ -3,12 +3,15 @@
 --- Students ---
 Mariah (S001) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
 Test (S002) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
+SEE (S003) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
 
 --- Tutors ---
 Tutor (T001) : Average rating 0.0/5 from 0 rating(s)
+Minions (T002) : Average rating 0.0/5 from 0 rating(s)
+SEE (T003) : Average rating 0.0/5 from 0 rating(s)
 
 --- Sessions ---
-SES001 : ACCEPTED | Total cost RM10.0 | Score improvement 0
+SES001 : COMPLETED | Total cost RM10.0 | Score improvement 0
 SES002 : ACCEPTED | Total cost RM10.0 | Score improvement 0
 SES003 : ACCEPTED | Total cost RM10.0 | Score improvement 0
 SES004 : ACCEPTED | Total cost RM8.0 | Score improvement 0

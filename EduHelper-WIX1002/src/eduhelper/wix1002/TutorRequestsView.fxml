@@ -61,5 +61,14 @@
             <Button fx:id="rejectOfferBtn" onAction="#handleRejectOffer" prefHeight="35.0" prefWidth="140.0" text="Decline Request" />
          </children>
       </HBox>
+
+      <!-- Contact exchange (shown after the deal is ACCEPTED, step 7) -->
+      <Separator prefWidth="200.0" />
+      <Label fx:id="contactTitleLabel" text="">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="contactLabel" text="" wrapText="true" />
    </children>
 </VBox>
