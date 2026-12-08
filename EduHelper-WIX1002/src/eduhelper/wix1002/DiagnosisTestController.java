@@ -183,19 +183,24 @@ public class DiagnosisTestController {
 
         Task<Question[]> fetchTask = new Task<>() {
             @Override
-            protected Question[] call() throws Exception {
-                String notes = aiHelper.readLectureNotes("lecture_notes.txt");
+            protected Question[] call() {
+                String notes = "";
+                try {
+                    notes = aiHelper.readLectureNotes("lecture_notes.txt");
+                } catch (AIServiceException ignored) {
+                    // Proceed with empty notes so fallback questions can still load
+                }
                 String course = (currentUser.courseCode == null || currentUser.courseCode.isEmpty())
                         ? "WIX1002" : currentUser.courseCode;
 
                 if (currentUser instanceof Tutor) {
-                    // 20-question qualification test for tutors
-                    return aiHelper.generateTutorDiagnosticTest(notes, course);
+                    // 20-question qualification test with offline fallback
+                    return aiHelper.generateTutorDiagnosticTestWithFallback(notes, course);
                 } else {
-                    // 5-question topic test for students (Pre-Test 1 / Post-Test 2)
+                    // 5-question topic test with offline fallback
                     Student s = (Student) currentUser;
                     String topic = (s.topic == null || s.topic.isEmpty()) ? "General Java" : s.topic;
-                    return aiHelper.generateStudentTopicTest(notes, course, topic, 5);
+                    return aiHelper.generateStudentTopicTestWithFallback(notes, course, topic, 5);
                 }
             }
         };
@@ -326,7 +331,11 @@ public class DiagnosisTestController {
         Task<String> analysisTask = new Task<>() {
             @Override
             protected String call() throws Exception {
-                return aiHelper.generateWeaknessSummary(s, quizQuestions, userAnswers);
+                String summary = aiHelper.generateWeaknessSummary(s, quizQuestions, userAnswers);
+                String course = (s.courseCode == null || s.courseCode.isEmpty()) ? "WIX1002" : s.courseCode;
+                String topic = (s.topic == null || s.topic.isEmpty()) ? "General Java" : s.topic;
+                String prepExercises = aiHelper.generateSessionPrep(course, topic, summary);
+                return summary + "\n\nAI Session Prep (For Tutor):\n" + prepExercises;
             }
         };
 

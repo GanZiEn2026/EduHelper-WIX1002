@@ -82,6 +82,16 @@ public class AIHelper {
         return parseQuestions(rawResponse, courseCode, "All Topics", 20);
     }
 
+    // Safe wrapper for Tutor Diagnostic Test with offline WIX1002 fallback
+    public Question[] generateTutorDiagnosticTestWithFallback(String lectureNotes, String courseCode) {
+        try {
+            return generateTutorDiagnosticTest(lectureNotes, courseCode);
+        } catch (AIServiceException e) {
+            System.out.println("AI fallback triggered for Tutor Diagnostic Test: " + e.getMessage());
+            return getFallbackQuestions(courseCode, "All Topics", 5);
+        }
+    }
+
     // Generates topic-specific questions for Student Test 1 or Test 2
     public Question[] generateStudentTopicTest(String lectureNotes, String courseCode,
                                                String topic, int numQuestions)
@@ -95,6 +105,17 @@ public class AIHelper {
 
         String rawResponse = callILMU(prompt);
         return parseQuestions(rawResponse, courseCode, topic, numQuestions);
+    }
+
+    // Safe wrapper for Student Topic Test with offline WIX1002 fallback
+    public Question[] generateStudentTopicTestWithFallback(String lectureNotes, String courseCode,
+                                                           String topic, int numQuestions) {
+        try {
+            return generateStudentTopicTest(lectureNotes, courseCode, topic, numQuestions);
+        } catch (AIServiceException e) {
+            System.out.println("AI fallback triggered for Student Topic Test: " + e.getMessage());
+            return getFallbackQuestions(courseCode, topic, numQuestions);
+        }
     }
 
     // Generates a weakness summary for the tutor based on Student Test 1 answers
@@ -123,7 +144,117 @@ public class AIHelper {
                 + "and missed the following questions:\n" + wrongList
                 + "\nWrite a clear 3-bullet summary of the student's specific conceptual weaknesses and what the tutor should focus on first.";
 
-        return callILMU(prompt);
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            return "• Focus Area (" + student.topic + "): " + student.name + " missed " + wrongCount
+                 + " out of " + questions.length + " diagnostic question(s).\n"
+                 + "• Priority Concept: Walk through code tracing and edge cases on the missed items first.\n"
+                 + "• Recommended Action: Start with a guided example before assigning Test 2.";
+        }
+    }
+
+    // NEW: Computes a match percentage + 1-sentence AI rationale for recommended tutors
+    public String evaluateTutorMatch(String studentWeakTopic, boolean topicMatched,
+                                     boolean scheduleMatched, String tutorName,
+                                     double tutorRating, boolean isGoldTutor) {
+        int score = 0;
+        if (topicMatched) score += 50;
+        if (scheduleMatched) score += 25;
+        score += (int) Math.round((Math.min(tutorRating, 5.0) / 5.0) * 20);
+        if (isGoldTutor) score += 5;
+
+        String prompt = String.format(
+            "In 1 concise sentence (max 18 words), explain why tutor %s (Rating: %.1f/5, Gold Tutor: %b) "
+            + "is a %d%% match for a Java student needing help with '%s'.",
+            tutorName, tutorRating, isGoldTutor, score, studentWeakTopic
+        );
+        
+        try {                                                                  // Line 164
+            return score + "% Match — " + callILMU(prompt).trim();             // Line 165
+        } catch (AIServiceException e) {                                       // Line 167
+            return String.format("%d%% Match — Strong fit for %s (%.1f★%s).",  // Line 168
+                    score, studentWeakTopic, tutorRating, isGoldTutor ? ", Gold Tutor" : ""); // Line 169
+        }                                                                      // Line 170
+    }                                                                          // Line 171
+
+    // PASTE HERE (Line 172): Overloaded version taking Student & Tutor objects directly
+    public String evaluateTutorMatch(Student student, Tutor tutor,
+                                     boolean topicMatched, boolean scheduleMatched) {
+        int score = 0;
+        boolean withinBudget = tutor.hourlyRate <= student.budget;
+        boolean isGold = tutor instanceof GoldTutor;
+
+        if (topicMatched) score += 40;
+        if (withinBudget) score += 25;
+        if (scheduleMatched) score += 15;
+        score += (int) Math.round((Math.min(tutor.getAverageRating(), 5.0) / 5.0) * 15);
+        if (isGold) score += 5;
+
+        String prompt = String.format(
+            "In 1 concise sentence (max 18 words), explain why tutor %s (RM%.2f/hr, Rating: %.1f/5, Gold Tutor: %b) "
+            + "is a %d%% match for student %s (Budget: RM%.2f/hr, Pre-Test: %d/5) studying '%s'.",
+            tutor.name, tutor.hourlyRate, tutor.getAverageRating(), isGold,
+            score, student.name, student.budget, student.test1score, student.topic
+        );
+
+        try {
+            return score + "% Match — " + callILMU(prompt).trim();
+        } catch (AIServiceException e) {
+            return String.format("%d%% Match — RM%.2f/hr | %.1f★%s",
+                    score, tutor.hourlyRate, tutor.getAverageRating(), isGold ? " | Gold Tutor" : "");
+        }
+    }
+
+    // NEW: Generates 3 targeted practice exercises for the tutor before a session starts
+    public String generateSessionPrep(String courseCode, String topic, String weaknessSummary) {
+        String prompt = "You are a Java " + courseCode + " teaching assistant. "
+                + "Based on this student weakness report for topic '" + topic + "':\n"
+                + weaknessSummary + "\n"
+                + "Generate 3 short hands-on coding exercises (with a 1-line hint each, no full answers) "
+                + "for the peer tutor to use during their 1-on-1 session.";
+
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            return "1. Trace a loop over an array and predict the final output (Hint: track index bounds).\n"
+                 + "2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).\n"
+                 + "3. Write a small helper method solving a core " + topic + " problem (Hint: test edge cases first).";
+        }
+    }
+
+    // NEW: Converts raw tutor notes into a clean student recap after a session
+    public String generateSessionRecap(String topic, String rawTutorNotes) {
+        if (rawTutorNotes == null || rawTutorNotes.isBlank()) {
+            return "Session completed for " + topic + ". Review your diagnostic weak areas and attempt Test 2 when ready.";
+        }
+
+        String prompt = "Rewrite these rough peer-tutoring notes on '" + topic + "' into a clean, encouraging "
+                + "student summary with 3 short bullet points (Concepts Covered, Key Fixes, Next Steps):\n"
+                + rawTutorNotes;
+
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            return "Session Recap (" + topic + "):\n" + rawTutorNotes;
+        }
+    }
+
+    private Question[] getFallbackQuestions(String courseCode, String topic, int count) {
+        String[] bank = {
+            "BASIC|What is the default value of an uninitialized int element in a Java array?|0|null|-1|1|A",
+            "BASIC|Which keyword is used to prevent a variable from being reassigned in Java?|static|final|const|private|B",
+            "BASIC|What is the output of System.out.println(7 / 2) in Java?|3.5|3|4|3.0|B",
+            "BASIC|Which loop checks its condition after executing the loop body at least once?|for|while|do-while|enhanced for|C",
+            "HARD|What happens when accessing index arr.length in a standard Java array?|Returns last element|Returns 0|Throws ArrayIndexOutOfBoundsException|Compilation error|C"
+        };
+
+        int size = Math.min(count, bank.length);
+        Question[] fallback = new Question[size];
+        for (int i = 0; i < size; i++) {
+            fallback[i] = Question.fromAILine("FB" + (i + 1), courseCode, topic, bank[i]);
+        }
+        return fallback;
     }
 
     private Question[] parseQuestions(String rawText, String courseCode, String topic, int expectedCount)
@@ -226,10 +357,18 @@ public class AIHelper {
 
     private String extractAssistantContent(String json) throws AIServiceException {
         String marker = "\"content\":";
-        int idx = json.indexOf(marker);
+        int idx = 0;
+        while ((idx = json.indexOf(marker, idx)) != -1) {
+            // Skip keys like "reasoning_content":
+            if (idx == 0 || json.charAt(idx - 1) != '_') {
+                break;
+            }
+            idx += marker.length();
+        }
         if (idx == -1) {
             throw new AIServiceException("Unexpected ILMU response format: " + json);
         }
+
         int startQuote = json.indexOf("\"", idx + marker.length());
         if (startQuote == -1) {
             throw new AIServiceException("Missing content string in ILMU response.");
