@@ -1,5 +1,6 @@
 package eduhelper.wix1002;
 
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -8,17 +9,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-// Tutor Matching & Rate Negotiation - STUDENT side (partner's async design).
-//
-// The negotiation is now ASYNCHRONOUS and saved in sessions.txt:
-//   1. Student picks a matched tutor and sends an offer
-//      -> session status becomes "PENDING_TUTOR:3" (tutor must reply)
-//   2. Tutor sees the request on their "Incoming Requests" page
-//      (TutorRequestsView) and accepts, counters, or declines
-//   3. If countered, status becomes "PENDING_STUDENT:2" and the student
-//      comes back here to accept the counter or offer again
-//   4. Accept on either side locks the deal (status ACCEPTED)
-// Rounds left is stored inside the status string, e.g. "PENDING_TUTOR:2".
 public class TutorNegotiationController {
 
     @FXML private ComboBox<String> tutorComboBox;
@@ -31,7 +21,8 @@ public class TutorNegotiationController {
     @FXML private Button makeOfferBtn;
     @FXML private Button acceptCounterBtn;
 
-    private Matcher matcher = new Matcher();
+    private final Matcher matcher = new Matcher();
+    private final AIHelper aiHelper = new AIHelper();
 
     private Student student;
     private Tutor[] matchedTutors;
@@ -49,12 +40,14 @@ public class TutorNegotiationController {
         this.sessions = allSessions;
         this.sessionCount = count;
 
-        // Reload latest sessions from file so student sees any new tutor counter-offers
+        if (tutorInfoLabel != null) {
+            tutorInfoLabel.setWrapText(true);
+        }
+
         if (this.fileManager != null && this.sessions != null) {
             this.sessionCount = this.fileManager.loadSessions(this.sessions, users, userCount);
         }
 
-        // 1. Extract all Tutor objects from users[] into a Tutor[] array for Matcher
         Tutor[] allTutors = new Tutor[userCount];
         int tutorCount = 0;
         for (int i = 0; i < userCount; i++) {
@@ -64,7 +57,6 @@ public class TutorNegotiationController {
             }
         }
 
-        // 2. Run Matcher to find and rank eligible tutors
         try {
             matchedTutors = matcher.findMatchingTutors(student, allTutors, tutorCount);
 
@@ -75,7 +67,6 @@ public class TutorNegotiationController {
                 );
             }
 
-            // Auto-select the #1 best-ranked tutor
             tutorComboBox.getSelectionModel().selectFirst();
             startSessionWithTutor(matchedTutors[0]);
 
@@ -103,7 +94,25 @@ public class TutorNegotiationController {
             this.session.status = "NEGOTIATING:3";
         }
 
-        tutorInfoLabel.setText("Tutor: " + selectedTutor.name + " | Asking Rate: RM" + selectedTutor.hourlyRate + "/hr");
+        String baseInfo = "Tutor: " + tutor.name + " | Asking Rate: RM" + String.format("%.2f", tutor.hourlyRate) + "/hr";
+        tutorInfoLabel.setText(baseInfo + "\nAI Match: Evaluating compatibility...");
+
+        boolean topicMatched = tutor.courseCode != null
+                && tutor.courseCode.equalsIgnoreCase(student.courseCode);
+
+        Task<String> matchTask = new Task<>() {
+            @Override
+            protected String call() {
+                return aiHelper.evaluateTutorMatch(student, tutor, topicMatched, true);
+            }
+        };
+        matchTask.setOnSucceeded(e -> {
+            if (this.selectedTutor == tutor) {
+                tutorInfoLabel.setText(baseInfo + "\nAI Match: " + matchTask.getValue());
+            }
+        });
+        new Thread(matchTask).start();
+
         hoursTextField.setText(String.valueOf(session.hours));
         roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
 

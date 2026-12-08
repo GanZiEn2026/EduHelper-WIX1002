@@ -1,5 +1,6 @@
 package eduhelper.wix1002;
 
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -21,6 +22,8 @@ public class TutorRequestsController {
     @FXML private javafx.scene.control.Label contactTitleLabel;
     @FXML private javafx.scene.control.Label contactLabel;
 
+    private final AIHelper aiHelper = new AIHelper();
+
     private Tutor tutor;
     private FileManager fileManager;
     private Session[] sessions;
@@ -35,6 +38,10 @@ public class TutorRequestsController {
         this.fileManager = fm;
         this.sessions = allSessions;
         this.sessionCount = count;
+
+        if (studentInfoLabel != null) {
+            studentInfoLabel.setWrapText(true);
+        }
 
         refreshRequestList();
     }
@@ -81,7 +88,32 @@ public class TutorRequestsController {
         this.selectedSession = s;
         Student st = s.student;
 
-        studentInfoLabel.setText("Student: " + st.name + " (" + st.userId + ") | Course: " + st.courseCode + " - " + st.topic);
+        String baseStudentInfo = "Student: " + st.name + " (" + st.userId + ") | Course: "
+                + st.courseCode + " - " + st.topic + " | Pre-Test: " + st.test1score + "/5";
+
+        if (AppContext.lastWeaknessSummary != null
+                && st.userId.equals(AppContext.lastWeaknessStudentId)) {
+            studentInfoLabel.setText(baseStudentInfo + "\n\n" + AppContext.lastWeaknessSummary);
+        } else {
+            studentInfoLabel.setText(baseStudentInfo + "\n\nGenerating AI session prep...");
+            String course = (st.courseCode == null || st.courseCode.isEmpty()) ? "WIX1002" : st.courseCode;
+            String topic = (st.topic == null || st.topic.isEmpty()) ? "General Java" : st.topic;
+
+            Task<String> prepTask = new Task<>() {
+                @Override
+                protected String call() {
+                    return aiHelper.generateSessionPrep(
+                            course, topic, "Student scored " + st.test1score + "/5 on Pre-Test 1.");
+                }
+            };
+            prepTask.setOnSucceeded(e -> {
+                if (this.selectedSession == s) {
+                    studentInfoLabel.setText(baseStudentInfo + "\n\nAI Session Prep:\n" + prepTask.getValue());
+                }
+            });
+            new Thread(prepTask).start();
+        }
+
         offerDetailsLabel.setText("Current Offer: RM" + String.format("%.2f", s.agreedPrice) + "/hr | Hours: " + s.hours + " | Rounds Left: " + s.getRoundsLeft());
 
         // Step 7: once the deal is ACCEPTED, both contacts appear here.
@@ -171,4 +203,3 @@ public class TutorRequestsController {
         alert.showAndWait();
     }
 }
-
