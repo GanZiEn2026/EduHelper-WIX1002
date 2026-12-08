@@ -35,6 +35,13 @@
             <Font size="15.0" />
          </font>
       </Label>
+      
+      
+      <!-- Tutor profile (feature: student checks the tutor before offering) -->
+      <Button fx:id="viewProfileBtn" mnemonicParsing="false" onAction="#handleViewProfile" text="View Tutor Profile" />
+      <Label fx:id="profileTitleLabel" styleClass="text-bold" text="" />
+      <Label fx:id="profileLabel" styleClass="text-muted" text="" wrapText="true" />
+      
       <Label fx:id="statusLabel" text="Status: NEGOTIATING">
          <font>
             <Font name="System Bold" size="14.0" />

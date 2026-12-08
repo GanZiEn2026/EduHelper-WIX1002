@@ -15,6 +15,7 @@ public class Student extends User {
     double budget;
     int test1score;
     int test2score;
+    boolean test1Done;   // true once Test 1 has been TAKEN (even with 0/5)
     
     //Registration
     public Student(String id, String userName, String pw, String contactInfo){
@@ -24,6 +25,7 @@ public class Student extends User {
         budget = 0; //chosen later
         test1score =0;
         test2score =0;
+        test1Done = false;
            
     }
     
@@ -58,7 +60,15 @@ public class Student extends User {
         test2score = t2;
     }
     
-    
+    // Marks that Test 1 has been TAKEN. This unlocks Match & Negotiate
+    // even when the score is 0/5 (all answers wrong still counts as done).
+    public void markTest1Done(){
+        test1Done = true;
+    }
+
+    public boolean isTest1Done(){
+        return test1Done || test1score > 0;
+    }
     
     
 }

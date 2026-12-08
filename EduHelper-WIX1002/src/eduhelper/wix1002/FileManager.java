@@ -36,14 +36,21 @@ public class FileManager {
                 String[] parts = line.split("\\|");
                 
                 //parts[0] tells STUDENT or TUTOR
-                //Student
-                if(parts[0].equals("STUDENT")&& parts.length >= 11){
+                 //Student (12 fields = new format with test1Done flag,
+                //         11 fields = old format without it - both load)
+                if(parts[0].equals("STUDENT") && parts.length >= 11){
                     Student s = new Student(parts[1],parts[2],parts[3],parts[4]);
                     s.setCourseCode(parts[5]);
                     s.setSubject(parts[6]);
                     s.setTopic(parts[7]);
                     s.setBudget(Double.parseDouble(parts[8]));
                     s.setTestScores(Integer.parseInt(parts[9]), Integer.parseInt(parts[10]));
+                    // "1" in column 11 means Test 1 was taken (even with score 0).
+                    // Old lines without this column keep working (score>0
+                    // still implies done via isTest1Done()).
+                    if (parts.length >= 12 && parts[11].equals("1")) {
+                        s.markTest1Done();
+                    }
                     users[count]=s;
                     count ++;
                 }
@@ -96,7 +103,8 @@ public class FileManager {
                     writer.println("STUDENT|" + s.userId + "|" + s.name + "|" + s.password
                             + "|" + s.contact + "|" + s.courseCode + "|" + s.subject
                             + "|" + s.topic + "|" + s.budget
-                            + "|" + s.test1score + "|" + s.test2score);
+                            + "|" + s.test1score + "|" + s.test2score
+                            + "|" + (s.isTest1Done() ? "1" : "0"));
                 } else if (u instanceof Tutor) {
                     Tutor t = (Tutor) u;
                     writer.println("TUTOR|" + t.userId + "|" + t.name + "|" + t.password
