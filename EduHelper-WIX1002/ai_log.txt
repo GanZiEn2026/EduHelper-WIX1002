@@ -333,3 +333,176 @@ Q5 [MEDIUM]: What does the phrase "Write Once, Run Anywhere" refer to in Java?
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Quiz Report — Student Zi
+
+**Topic: Java Compilation Basics**
+
+**Missed Question:** "What does the Java compiler (javac) produce when compiling a .java source file?" — Student answered A; correct answer was B.
+
+---
+
+## Summary of Conceptual Weaknesses & Tutoring Priorities
+
+- **Confusion about the output of compilation vs. execution.** Zi likely conflated what `javac` produces (platform-independent **bytecode**, i.e., a `.class` file) with either source-to-machine-code compilation or the final program output. Start tutoring by drawing the full Java pipeline: `.java` → *javac* → `.class` (bytecode) → *JVM* → executed program, and highlight which stage produces which artifact.
+
+- **Weak grasp of the "write once, run anywhere" model.** The missed answer suggests Zi may not understand *why* Java uses an intermediate bytecode layer — namely, that the JVM interprets/JIT-compiles bytecode, making Java architecture-neutral rather than producing native machine code directly. A short comparison to languages like C/C++ (which do compile directly to machine code) will make the distinction concrete.
+
+- **Possible vocabulary/process mix-ups in the toolchain.** Check whether Zi can correctly name the roles of `javac` (compiler) versus `java` (launcher/JVM) and distinguish compiler errors from runtime errors. A quick hands-on exercise — compiling and running a small program, then locating the `.class` file — would reinforce this immediately.
+
+**Recommended first focus:** The compilation pipeline diagram and hands-on compile/run exercise, since these two items address the root misconception behind the missed question.
+
+AI Session Prep (For Tutor):
+# Peer Tutoring Exercises — Java Compilation Basics (for Student Zi)
+
+These exercises target the core misconception: what `javac` actually produces and how the toolchain fits together.
+
+---
+
+## Exercise 1: "Find the .class File"
+
+Create a file called `Hello.java` containing a simple `main` method that prints your name. Run `javac Hello.java` in the terminal, then list the contents of the folder.
+
+**Task:** Before running anything, write down what files you *expect* to see before and after compiling. Then compile and check. Identify the file that was created — what is inside it, and can you read it?
+
+> **Hint:** The compiler's job ends before the program ever runs — look for a new file whose name matches your class, not your source file.
+
+---
+
+## Exercise 2: "Break the Pipeline on Purpose"
+
+Take your working `Hello.java` and introduce a syntax error (e.g., remove a semicolon or a closing brace). Compile it again. Then fix the error, compile, and run it with `java Hello` (note: no `.java` or `.class` extension).
+
+**Task:** Record *which stage* caught the problem (compilation or execution) and what the error message tells you about which tool produced it.
+
+> **Hint:** One of the two commands refuses to even create a `.class` file when there's a problem — figure out which, and why running `java Hello.java` vs `java Hello` might behave differently.
+
+---
+
+## Exercise 3: "Bytecode Detective"
+
+Using your `.class` file from Exercise 1, open it with a text editor and run `javap -c Hello` in the terminal.
+
+**Task:** Compare the two views. The editor shows garbled text, while `javap` shows readable instructions like `getstatic` and `invokevirtual`. Explain in one sentence what this "half-readable" stuff is, and who (or what) is responsible for turning it into actions your CPU actually performs.
+
+> **Hint:** Ask yourself: could this same file run unchanged on a Windows laptop and a Linux server — and what piece of software makes that possible?
+
+---
+
+**Suggested session flow:** Do Exercise 1 first with the pipeline diagram (`.java` → `javac` → `.class` → `JVM` → output) drawn beside it, so Zi can label each artifact as it appears in real time.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What does the Java compiler (javac) produce when compiling a .java source file?
+   A. Machine code executed directly by the CPU
+   B. Bytecode stored in a .class file
+   C. Assembly code
+   D. An executable .exe file
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q2 [EASY]: Which of the following is the correct entry point for a standalone Java application?
+   A. public void main(String[] args)
+   B. public static void start(String[] args)
+   C. public static void main(String[] args)
+   D. static void main(int[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: Which statement about Java comments is TRUE?
+   A. Single-line comments start with #
+   B. Multi-line comments are enclosed in { }
+   C. Single-line comments start with // and multi-line comments use /* ... */
+   D. All comments must end with a semicolon
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: What is the result of evaluating the expression 7 / 2 in Java, where both operands are int?
+   A. 3.5
+   B. 4
+   C. 3.0
+   D. 3
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q5 [HARD]: Which of the following correctly describes the default values assigned to instance/array elements when they are instantiated with new?
+   A. int defaults to 0, boolean defaults to false, and a String reference defaults to null
+   B. int defaults to 1, boolean defaults to false, and a String reference defaults to ""
+   C. int defaults to 0, boolean defaults to true, and a String reference defaults to null
+   D. All numeric types default to -1 and references default to null
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Great — Zi has mastered the fundamentals, so these exercises push into algorithmic thinking and Java-specific problem-solving rather than basic syntax.
+
+## Exercise 1: Word Frequency Analyzer
+**Task:** Given a sentence entered by the user, print each unique word (case-insensitive) with its count, sorted by count in descending order (ties broken alphabetically). Use a `Map` and sorting.
+
+**Hint:** Consider grouping into a `List<Map.Entry<String,Integer>>` so you can use `Collections.sort()` with a custom `Comparator`.
+
+---
+
+## Exercise 2: Recursive Digit Machine
+**Task:** Write a recursive method `digitSum(int n)` that sums the digits of a positive integer, then extend it: repeatedly apply `digitSum` until a single digit remains (digital root), and explain the O(1) math trick that skips all the recursion.
+
+**Hint:** The digital root of `n` relates to modulo 9 — test edge cases like 0 and multiples of 9.
+
+---
+
+## Exercise 3: Custom ArrayList Deep Dive
+**Task:** Implement your own generic `MyArrayList<T>` class with `add()`, `get()`, `remove()`, and automatic capacity doubling — then verify correctness by replacing a `ArrayList<String>` in an existing program with your class.
+
+**Hint:** `remove()` needs a loop shifting every element after the index left by one; watch for `IndexOutOfBoundsException` behavior when the list is empty.
+
+---
+
+**Tutor note:** Have Zi estimate time/space complexity for each solution and defend their design choices — this builds the exam-level reasoning they'll need as the material gets harder.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of the bytecode produced when Java source code is compiled?
+   A. .java
+   B. .class
+   C. .bytecode
+   D. .jvm
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct signature of the entry point (main method) of a standalone Java application?
+   A. void main(String args)
+   B. public static void main(String[] args)
+   C. static public main(String[] args)
+   D. public void static main(String[] args)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: Which of the following statements about the Java Virtual Machine (JVM) is TRUE?
+   A. The JVM compiles .java source files directly into machine code
+   B. The JVM executes bytecode, enabling Java programs to run on any platform with a JVM
+   C. The JVM converts bytecode into .java files
+   D. The JVM is required to compile Java programs but not to run them
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: What is the result of evaluating the expression 7 / 2 in Java, where both operands are integers?
+   A. 3.5
+   B. 4
+   C. 3
+   D. 0
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Which of the following statements about Java data types is FALSE?
+   A. A char occupies 16 bits and stores a Unicode character
+   B. The default value of a boolean instance variable is false
+   C. A float literal requires the suffix L, such as 3.14L
+   D. The final keyword is used to declare a constant
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+
