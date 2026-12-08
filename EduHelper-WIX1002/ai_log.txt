@@ -1025,3 +1025,215 @@ Q5 [HARD]: Which of the following statements about Java data types is FALSE?
    Student Answer: C | Correct Answer: C (CORRECT)
 
 
+==================================================
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 1 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Nihao missed 4 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: C | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: D | Correct Answer: C (WRONG)
+
+==================================================
+
+==================================================
+STUDENT: Martin (S005)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 2 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Martin missed 3 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: B | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: B | Correct Answer: C (WRONG)
+
+==================================================
+
+==================================================
+STUDENT: Martin (S005)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 2 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Martin missed 3 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Martin (S005)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 1 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Martin missed 4 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: B | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: D | Correct Answer: B (WRONG)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: D | Correct Answer: C (WRONG)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: B | Correct Answer: C (WRONG)
+
+==================================================
+

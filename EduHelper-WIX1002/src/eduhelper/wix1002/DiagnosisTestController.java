@@ -59,6 +59,9 @@ public class DiagnosisTestController {
     private RadioButton[] optionButtons;
     private int currentIndex = 0;
     private int score = 0;
+    // True once this page session has graded one attempt (used to stop
+    // students from retaking Test 1).
+    private boolean sTest1Finished = false;
     
     // Per-question countdown (tutor diagnostic only). 30s for BASIC,
     // 45s for HARD questions. When it hits 0 the question is answered
@@ -170,6 +173,32 @@ public class DiagnosisTestController {
 
     @FXML
     void startQuiz(ActionEvent event) {
+        // NEW RULE for students: Test 1 (Pre-Test) can only be taken ONCE.
+        // A student who already completed it moves on to Post-Test 2, and
+        // after both tests are done there are no more attempts.
+        if (currentUser instanceof Student) {
+            Student s = (Student) currentUser;
+            if (s.isTest1Done() && s.test1score == 0 && !sTest1Finished) {
+                // Edge case: flag set but score 0 - treat as Test 1 done via flag.
+            }
+            if (s.test1score > 0 && s.test2score > 0) {
+                Alert done = new Alert(Alert.AlertType.INFORMATION,
+                        "You have completed both Pre-Test 1 (" + s.test1score + "/5) "
+                        + "and Post-Test 2 (" + s.test2score + "/5).\n"
+                        + "Check 'Transaction History' for receipts, and ask EduBuddy "
+                        + "on the history page whether you are exam-ready!");
+                done.showAndWait();
+                return;
+            }
+            if (s.isTest1Done() && s.test1score > 0 && s.test2score == 0) {
+                // Good - this attempt will be Post-Test 2. Confirm to the user.
+                if (weaknessLabel != null) {
+                    weaknessLabel.setText("Post-Test 2 mode: this attempt records your "
+                            + "Post-Lesson score (Pre-Test was " + s.test1score + "/5).");
+                }
+            }
+        }
+
         String chosenCourse = "WIX1002";
         if (courseChoiceBox != null && courseChoiceBox.getValue() != null && !courseChoiceBox.getValue().trim().isEmpty()) {
             chosenCourse = courseChoiceBox.getValue().trim().toUpperCase();
@@ -254,12 +283,27 @@ public class DiagnosisTestController {
 
         quizPane.setVisible(false);
         startPane.setVisible(true);
-        startButton.setText("Retake Assessment");
+        //startButton.setText("Retake Assessment");
 
         if (currentUser instanceof Tutor) {
             handleTutorCompletion();
+            startButton.setText("Retake Assessment");   // tutors may retake anytime
         } else if (currentUser instanceof Student) {
             handleStudentCompletion();
+            // NEW RULE: Test 1 cannot be retaken. The next attempt is Test 2
+            // (taken after a completed session). Block retaking the Pre-Test.
+            if (!sTest1Finished) {
+                sTest1Finished = true;   // this attempt WAS Test 1 (or Test 2)
+            }
+            Student s = (Student) currentUser;
+            if (s.test2score > 0) {
+                // Both tests done - no more attempts.
+                startButton.setText("All Tests Completed");
+                startButton.setDisable(true);
+            } else {
+                startButton.setText("Take Post-Test 2 (after your session)");
+            }
+
         }
     }
 

@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.scene.control.TextArea;
 
 // Transaction History page - works for BOTH roles.
@@ -41,6 +42,11 @@ public class ReportPageController {
     // The filtered subset currently shown, in combo-box order.
     private java.util.ArrayList<Session> shownSessions = new java.util.ArrayList<>();
     private Session selectedHistorySession;
+    
+    // EduBuddy mascot - offers the AI Growth Advisor for students.
+    private final AIHelper aiHelper = new AIHelper();
+    private EduBuddy buddy;
+
 
     public void initData(User u, User[] allUsers, int uCount, FileManager fm,
                          Session[] allSessions, int count, MainMenuController menu) {
@@ -61,6 +67,24 @@ public class ReportPageController {
                 "PENDING (negotiating)", "CANCELLED");
         statusFilterBox.getSelectionModel().selectFirst();
 
+        
+        // EduBuddy mascot: students get the AI Growth & Next-Step Advisor.
+        if (statusFilterBox.getParent() != null && buddy == null) {
+            javafx.scene.Parent page = statusFilterBox.getParent().getParent();
+            if (page instanceof VBox) {
+                buddy = new EduBuddy("Hi! I'm EduBuddy ( ^_^ )/ Review your transactions below.");
+                if (isStudent) {
+                    Student s = (Student) u;
+                    if (s.test2score > 0) {
+                        buddy.setAction("Ask EduBuddy: Am I exam-ready?", () ->
+                                aiHelper.generateGrowthAdvice(s));
+                    } else {
+                        buddy.say("Take Post-Test 2 first, then I'll tell you if you're exam-ready!");
+                    }
+                }
+                ((VBox) page).getChildren().add(buddy);
+            }
+        }
         loadMySessions();
         applyFilter();
     }

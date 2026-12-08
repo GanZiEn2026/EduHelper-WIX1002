@@ -72,27 +72,43 @@ public class MainMenuController {
             return;
         }
         refreshData();
+        syncCurrentUser();
+        updateSidebarForRole();
+    }
+
+    // THE UNLOCK BUG FIX: after every loadUsers() the array holds FRESH
+    // object copies, but currentUser still pointed to the OLD object -
+    // so test scores were saved from a copy that was not in the array,
+    // and the file kept score 0 / flag 0 (that is why negotiation stayed
+    // locked). This re-points currentUser at the fresh copy inside the
+    // array, so updates made on any page are saved correctly.
+    private void syncCurrentUser() {
+        if (currentUser == null) {
+            return;
+        }
         for (int i = 0; i < userCount; i++) {
             // Match by userId only - the tutor's subclass may have changed
             // (e.g. pending StandardTutor -> GoldTutor after the test).
             if (users[i].userId.equals(currentUser.userId)
                     && users[i] instanceof Tutor == currentUser instanceof Tutor) {
                 currentUser = users[i];
-                break;
+                //break;
+                return;
             }
         }
-        updateSidebarForRole();
+        //updateSidebarForRole();
     }
 
     // Disables Match & Negotiate until the role's requirement is met,
     // and shows a hint explaining what is still missing.
     private void updateSidebarForRole() {
-        boolean unlocked;
+        //boolean unlocked;
         if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
-            // isTest1Done() is true when the test was TAKEN, even with 0/5.
+            /*// isTest1Done() is true when the test was TAKEN, even with 0/5.
             unlocked = s.isTest1Done();
-            if (unlocked) {
+            if (unlocked) {*/
+            if (s.isTest1Done()) {
                 unlockHintLabel.setText("Negotiation unlocked (Test 1 done: "
                         + s.test1score + "/5).");
             } else {
@@ -100,8 +116,9 @@ public class MainMenuController {
             }
         } else if (currentUser instanceof Tutor) {
             Tutor t = (Tutor) currentUser;
-            unlocked = t.diagnosticScore >= Tutor.passMark;
-            if (unlocked) {
+            //unlocked = t.diagnosticScore >= Tutor.passMark;
+            //if (unlocked) {
+            if (t.diagnosticScore >= Tutor.passMark) {
                 unlockHintLabel.setText("Verified tutor (" + t.diagnosticScore
                         + "/20). Negotiation and Reviews unlocked.\n"
                         + "Retake the test anytime to upgrade to Gold Tutor.");
@@ -111,17 +128,20 @@ public class MainMenuController {
                         + "Match & Negotiate and Reviews.");
             }
         } else {
-            unlocked = false;
+            //unlocked = false;
             unlockHintLabel.setText("Unknown user role.");
         }
-        // Students: button disabled until Test 1 (they get no separate dialog).
+        /*// Students: button disabled until Test 1 (they get no separate dialog).
         // Tutors: button stays clickable so the friendly reminder dialog
         // tells them to take the test first.
         if (currentUser instanceof Student) {
             tutorButton.setDisable(!unlocked);
         } else {
             tutorButton.setDisable(false);
-        }
+        }*/
+        // The button is clickable for EVERYONE now - the popup handles
+        // the "not ready yet" case.
+        tutorButton.setDisable(false);
     }
 
     // Friendly reminder shown when an unverified tutor clicks a locked page.
@@ -138,6 +158,7 @@ public class MainMenuController {
     void openDiagnosisTest(ActionEvent event) {
         try {
             userCount = fileManager.loadUsers(users);
+            syncCurrentUser();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("DiagnosisTest.fxml"));
             Parent root = loader.load();
@@ -156,6 +177,7 @@ public class MainMenuController {
     void openProfile(ActionEvent event) {
         try {
             userCount = fileManager.loadUsers(users);
+            syncCurrentUser();
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ProfilePage.fxml"));
             Parent root = loader.load();
@@ -171,13 +193,34 @@ public class MainMenuController {
 
     @FXML
     void openTutorNegotiation(ActionEvent event) {
-        // Guard: unverified users get a reminder instead of the page.
+        /*// Guard: unverified users get a reminder instead of the page.
         // isTest1Done() is true even when the score is 0/5 (all wrong).
         if (currentUser instanceof Student && !((Student) currentUser).isTest1Done()) {
             showAlert("Test Required",
                     "Please take Test 1 (5 questions) in 'Test / Diagnostic' first.\n"
                     + "It unlocks tutor matching and records your Pre-Test score.");
-            return;
+            return;*/
+        
+        // FIX: sync FIRST, then guard. Previously the guard checked a stale
+        // currentUser; now it always sees the newest data from users.txt.
+        refreshData();
+        syncCurrentUser();
+
+        if (currentUser instanceof Student) {
+            Student s = (Student) currentUser;
+            /*System.out.println("[UNLOCK DEBUG] student=" + s.name
+                    + " test1score=" + s.test1score
+                    + " test1Done=" + s.test1Done
+                    + " -> isTest1Done()=" + s.isTest1Done());*/
+            
+            if (!s.isTest1Done()) {
+                showAlert("Test Required",
+                        "Please take Test 1 (5 questions) in 'Test / Diagnostic' first.\n"
+                        + "It unlocks tutor matching and records your Pre-Test score.\n\n"
+                        + "(Debug: file says test1Done=" + s.test1Done
+                        + ", test1score=" + s.test1score + ")");
+                return;
+            }
         }
         if (currentUser instanceof Tutor && !tutorVerified()) {
             showAlert("Verification Required",
@@ -190,7 +233,7 @@ public class MainMenuController {
             return;
         }
         try {
-            userCount = fileManager.loadUsers(users);
+            //userCount = fileManager.loadUsers(users);
             sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
             FXMLLoader loader;
@@ -225,6 +268,9 @@ public class MainMenuController {
 
     @FXML
     void openReviewPage(ActionEvent event) {
+        // Sync first so the verification check sees fresh data.
+        refreshData();
+        syncCurrentUser();
         // Unverified tutors get a reminder - they have no sessions to review yet.
         if (currentUser instanceof Tutor && !tutorVerified()) {
             showAlert("Verification Required",
@@ -235,7 +281,7 @@ public class MainMenuController {
             return;
         }
         try {
-            userCount = fileManager.loadUsers(users);
+            //userCount = fileManager.loadUsers(users);
             sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ReviewPage.fxml"));
