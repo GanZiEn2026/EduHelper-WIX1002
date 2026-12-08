@@ -54,11 +54,18 @@ public class TutorRequestsController {
         for (int i = 0; i < sessionCount; i++) {
             Session s = sessions[i];
             if (s.tutor != null && s.tutor.userId.equals(tutor.userId)
-                    && (s.isPendingTutor() || s.isPendingStudent())) {
+                    && (s.isPendingTutor() || s.isPendingStudent() || s.status.equals("ACCEPTED"))) {
                 tutorRequests[requestCount] = s;
                 requestCount++;
 
-                String turnTag = s.isPendingTutor() ? "[Action Needed]" : "[Waiting on Student]";
+                String turnTag;
+                if (s.status.equals("ACCEPTED")) {
+                    turnTag = "[ACCEPTED]";
+                } else if (s.isPendingTutor()) {
+                    turnTag = "[Action Needed]";
+                } else {
+                    turnTag = "[Waiting on Student]";
+                }
                 requestComboBox.getItems().add(
                     turnTag + " " + s.sessionId + " - " + s.student.name + " (RM" + s.agreedPrice + "/hr)"
                 );
@@ -87,9 +94,11 @@ public class TutorRequestsController {
     private void displaySession(Session s) {
         this.selectedSession = s;
         Student st = s.student;
+        String studentMode = (st.teachingMode == null || st.teachingMode.isEmpty()) ? "Online" : st.teachingMode;
 
         String baseStudentInfo = "Student: " + st.name + " (" + st.userId + ") | Course: "
-                + st.courseCode + " - " + st.topic + " | Pre-Test: " + st.test1score + "/5";
+                + st.courseCode + " - " + st.topic + " | Mode: " + studentMode
+                + " | Pre-Test: " + st.test1score + "/5";
 
         if (AppContext.lastWeaknessSummary != null
                 && st.userId.equals(AppContext.lastWeaknessStudentId)) {
@@ -103,7 +112,7 @@ public class TutorRequestsController {
                 @Override
                 protected String call() {
                     return aiHelper.generateSessionPrep(
-                            course, topic, "Student scored " + st.test1score + "/5 on Pre-Test 1.");
+                            course, topic, "Preferred mode: " + studentMode + ". Student scored " + st.test1score + "/5 on Pre-Test 1.");
                 }
             };
             prepTask.setOnSucceeded(e -> {
@@ -116,17 +125,21 @@ public class TutorRequestsController {
 
         offerDetailsLabel.setText("Current Offer: RM" + String.format("%.2f", s.agreedPrice) + "/hr | Hours: " + s.hours + " | Rounds Left: " + s.getRoundsLeft());
 
-        // Step 7: once the deal is ACCEPTED, both contacts appear here.
+        // Step 7: once the deal is ACCEPTED, both contacts and preferred modes appear here.
         if (s.status.equals("ACCEPTED")) {
-            contactTitleLabel.setText("Contacts (deal accepted - arrange your class):");
-            contactLabel.setText("Student  " + st.name + " (" + st.userId + "): " + st.contact
-                    + "\nYou      " + tutor.name + " (" + tutor.userId + "): " + tutor.contact);
+            String tutorMode = (tutor.teachingMode == null || tutor.teachingMode.isEmpty()) ? "Online" : tutor.teachingMode;
+            contactTitleLabel.setText("Contacts (deal accepted - arrange your " + studentMode + " class):");
+            contactLabel.setText("Student  " + st.name + " (" + st.userId + "): " + st.contact + " [" + studentMode + "]"
+                    + "\nYou      " + tutor.name + " (" + tutor.userId + "): " + tutor.contact + " [" + tutorMode + "]");
         } else {
             contactTitleLabel.setText("");
             contactLabel.setText("");
         }
 
-        if (s.isPendingTutor()) {
+        if (s.status.equals("ACCEPTED")) {
+            statusLabel.setText("Status: Deal Accepted");
+            disableButtons();
+        } else if (s.isPendingTutor()) {
             statusLabel.setText("Status: Student made an offer (Your Turn)");
             counterOfferField.setDisable(false);
             sendCounterBtn.setDisable(false);
@@ -146,8 +159,7 @@ public class TutorRequestsController {
 
         showAlert(Alert.AlertType.INFORMATION, "Deal Accepted",
                 "Session " + selectedSession.sessionId + " confirmed at RM" + selectedSession.agreedPrice + "/hr!");
-        // Step 7: show both contacts right after accepting.
-        displaySession(selectedSession);
+        refreshRequestList();
     }
 
     @FXML

@@ -43,6 +43,9 @@ public class TutorNegotiationController {
         if (tutorInfoLabel != null) {
             tutorInfoLabel.setWrapText(true);
         }
+        if (counterOfferLabel != null) {
+            counterOfferLabel.setWrapText(true);
+        }
 
         if (this.fileManager != null && this.sessions != null) {
             this.sessionCount = this.fileManager.loadSessions(this.sessions, users, userCount);
@@ -62,8 +65,9 @@ public class TutorNegotiationController {
 
             tutorComboBox.getItems().clear();
             for (Tutor t : matchedTutors) {
+                String tMode = (t.teachingMode == null || t.teachingMode.isEmpty()) ? "Online" : t.teachingMode;
                 tutorComboBox.getItems().add(
-                    t.userId + " - " + t.name + " (RM" + t.hourlyRate + "/hr | Score: " + t.diagnosticScore + ")"
+                    t.userId + " - " + t.name + " (RM" + t.hourlyRate + "/hr | " + tMode + " | Score: " + t.diagnosticScore + ")"
                 );
             }
 
@@ -94,16 +98,23 @@ public class TutorNegotiationController {
             this.session.status = "NEGOTIATING:3";
         }
 
-        String baseInfo = "Tutor: " + tutor.name + " | Asking Rate: RM" + String.format("%.2f", tutor.hourlyRate) + "/hr";
+        String tutorMode = (tutor.teachingMode == null || tutor.teachingMode.isEmpty()) ? "Online" : tutor.teachingMode;
+        String studentMode = (student.teachingMode == null || student.teachingMode.isEmpty()) ? "Online" : student.teachingMode;
+
+        String baseInfo = "Tutor: " + tutor.name + " | Rate: RM" + String.format("%.2f", tutor.hourlyRate)
+                + "/hr | Mode: " + tutorMode + " (Your pref: " + studentMode + ")";
         tutorInfoLabel.setText(baseInfo + "\nAI Match: Evaluating compatibility...");
 
         boolean topicMatched = tutor.courseCode != null
                 && tutor.courseCode.equalsIgnoreCase(student.courseCode);
+        boolean modeMatched = tutorMode.equalsIgnoreCase("Either")
+                || studentMode.equalsIgnoreCase("Either")
+                || tutorMode.equalsIgnoreCase(studentMode);
 
         Task<String> matchTask = new Task<>() {
             @Override
             protected String call() {
-                return aiHelper.evaluateTutorMatch(student, tutor, topicMatched, true);
+                return aiHelper.evaluateTutorMatch(student, tutor, topicMatched, modeMatched);
             }
         };
         matchTask.setOnSucceeded(e -> {
@@ -116,7 +127,12 @@ public class TutorNegotiationController {
         hoursTextField.setText(String.valueOf(session.hours));
         roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
 
-        if (session.isPendingTutor()) {
+        if (session.status.equals("ACCEPTED")) {
+            statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
+            counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", session.agreedPrice) + "/hr!"
+                    + "\nTutor Contact (" + tutor.name + "): " + tutor.contact + " [" + tutorMode + "]");
+            disableNegotiationUI();
+        } else if (session.isPendingTutor()) {
             statusLabel.setText("Status: Waiting for Tutor's reply...");
             counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", session.agreedPrice) + "/hr");
             disableNegotiationUI();
@@ -142,7 +158,7 @@ public class TutorNegotiationController {
             if (s != null && s.student != null && s.tutor != null
                     && s.student.userId.equals(studentId)
                     && s.tutor.userId.equals(tutorId)
-                    && (s.isPendingTutor() || s.isPendingStudent())) {
+                    && (s.isPendingTutor() || s.isPendingStudent() || s.status.equals("ACCEPTED"))) {
                 return s;
             }
         }
@@ -188,8 +204,11 @@ public class TutorNegotiationController {
             return;
         }
         session.acceptSession(latestCounter, parseHours());
+        String tutorMode = (selectedTutor.teachingMode == null || selectedTutor.teachingMode.isEmpty())
+                ? "Online" : selectedTutor.teachingMode;
         statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
-        counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", latestCounter) + "/hr!");
+        counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", latestCounter) + "/hr!"
+                + "\nTutor Contact (" + selectedTutor.name + "): " + selectedTutor.contact + " [" + tutorMode + "]");
         disableNegotiationUI();
         saveOrUpdateSession();
     }
