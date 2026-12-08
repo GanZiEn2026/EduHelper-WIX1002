@@ -5,4 +5,7 @@ STUDENT|S004|Nihao|Nihao|0181234567||||0.0|0|0|0
 TUTOR|T004|Buhao|Buhao|01987654321||0|0.0|0.0|0|Online
 STUDENT|S004|Zi|Zien729$|011-11149698||||0.0|0|0|0
 TUTOR|T003|Gan Zi En|Zien729$|01111149698|WIX1002|18|10.0|0.0|0|Online
+<<<<<<< Updated upstream
 STUDENT|S005|Martin|Martin|01122334455|WIX1002|WIX1002||0.0|1|0|1
+=======
+>>>>>>> Stashed changes

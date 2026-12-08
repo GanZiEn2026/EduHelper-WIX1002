@@ -1026,6 +1026,7 @@ Q5 [HARD]: Which of the following statements about Java data types is FALSE?
 
 
 ==================================================
+<<<<<<< Updated upstream
 STUDENT: Nihao (S004)
 SUBJECT: WIX1002 | TOPIC: 
 SCORE: 1 / 5
@@ -1215,12 +1216,112 @@ Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in
    Student Answer: D | Correct Answer: B (WRONG)
 
 Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+=======
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Tutor Report: Student Zi — Diagnostic Results (Java Basics)
+
+**Missed Questions:**
+1. Identifying Java's eight primitive data types (missed)
+2. Explicit casting behavior for `double` → `int` (missed)
+
+## Summary of Conceptual Weaknesses
+
+- **Primitive vs. non-primitive types (weak):** Zi missed the question on Java's eight primitives (`byte`, `short`, `int`, `long`, `float`, `double`, `char`, `boolean`), suggesting confusion between true primitives and common non-primitive/reference types (e.g., `String`, arrays, or wrapper classes like `Integer`). This is a foundational gap — if `String` was the answer option Zi chose, it's the classic error of treating it as a primitive because it feels "built-in."
+
+- **Type casting semantics (weak):** Zi answered incorrectly on `int i = (int) d;` where `d = 9.99`. The correct answer is that `i` becomes **9** (the decimal portion is truncated, **not rounded** to 10), and this is **explicit/narrowing casting** (manual conversion from a larger type to a smaller one). Zi's wrong answer likely reflects one of two misconceptions: (a) believing the value rounds to 10 rather than truncates, or (b) confusing narrowing (manual) casting with implicit/widening casting.
+
+- **Recommended tutoring focus — start with casting, then reinforce primitives:** Begin with a short hands-on demo of casting behavior (truncation vs. rounding, e.g., `Math.round(9.99)` vs. `(int) 9.99`), since it's the more immediately fixable misconception. Then consolidate the primitive-types question with a memorization aid (e.g., the acronym ordering and a note that `String` is always a reference type). Both gaps are foundational and will compound in later topics (operator behavior, memory model, autoboxing), so a quick re-quiz after instruction is advised.
+
+**Priority order for the tutor:** 1) truncation behavior in narrowing casts, 2) primitives vs. reference types, 3) verify with a short follow-up quiz.
+
+AI Session Prep (For Tutor):
+# Peer Tutor Session — Hands-On Exercises for Zi (Java Basics)
+
+Designed for a ~15-minute 1-on-1. Exercise 1 targets the priority weakness (truncation in narrowing casts), Exercise 2 targets primitives vs. reference types, and Exercise 3 doubles as the recommended re-quiz.
+
+---
+
+## Exercise 1: "Truncate or Round?" 🔢 *(Priority 1: casting semantics)*
+
+Write a program that declares `double d = 9.99;` and prints the result of **both**:
+
+```java
+int a = (int) d;
+int b = (int) Math.round(d);
+```
+
+**Before running it**, Zi must write down predictions for `a` and `b`, then run and explain *why* the two values differ.
+
+> 💡 **Hint:** Casting to `int` chops off the decimal — it never rounds; rounding is `Math.round`'s job.
+
+---
+
+## Exercise 2: "Primitive or Impostor?" 🕵️ *(Priority 2: primitives vs. reference types)*
+
+Create one Java file that declares a variable for **each** of these types, and for each one write a comment labeling it `PRIMITIVE` or `REFERENCE`:
+
+`int`, `String`, `boolean`, `char`, `double`, `Integer`, `long`
+
+Then add the line `System.out.println(aString == anotherString);` using two `String` variables both set to `"hi"` — Zi predicts the output before running.
+
+> 💡 **Hint:** There are exactly 8 primitives and `String` isn't one of them — and reference types start with a capital letter for a reason.
+
+---
+
+## Exercise 3: "Fix the Casting Bug" 🐛 *(Priority 3: re-quiz / verification)*
+
+This code has **one compilation error and one logic error** (it prints the wrong result). Find and fix both:
+
+```java
+double price = 19.75;
+int dollars = price;                 // ?
+int cents = (int) (price * 100) - (dollars * 100);
+System.out.println(dollars + " dollars and " + cents + " cents");
+```
+
+Zi should explain the expected output after fixing (correct: `19 dollars and 75 cents`).
+
+> 💡 **Hint:** Java won't silently narrow a `double` for you, and the logic error hides in what `(int)` did to `dollars`.
+
+---
+
+**Tutor note:** If Zi gets all three in under 10 minutes, both diagnostic gaps are likely closed — end with a quick verbal recall of the 8 primitives (the classic memory aid: "Be Small In Long Florida, Do Come Back").
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of compiled Java bytecode produced by the Java compiler (javac)?
+   A. .java
+   B. .class
+   C. .jvm
+   D. .bytecode
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which of the following is the correct entry point for every standalone Java application?
+   A. public void main(String args)
+   B. static void Main(String[] args)
+   C. public static void main(String[] args)
+   D. void main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: Which of the following is NOT one of Java's eight primitive data types?
+   A. long
+   B. char
+   C. String
+   D. boolean
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q4 [MEDIUM]: What is the result of evaluating the expression 7 / 2 in Java when both operands are integers?
+>>>>>>> Stashed changes
    A. 3.5
    B. 3
    C. 4
    D. 3.0
    Student Answer: B | Correct Answer: B (CORRECT)
 
+<<<<<<< Updated upstream
 Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
    A. for
    B. while
@@ -1234,6 +1335,14 @@ Q5 [HARD]: What happens when accessing index arr.length in a standard Java array
    C. Throws ArrayIndexOutOfBoundsException
    D. Compilation error
    Student Answer: B | Correct Answer: C (WRONG)
+=======
+Q5 [HARD]: Given double d = 9.99; int i = (int) d; what is the value of i, and what type of casting is this?
+   A. 10, widening
+   B. 10, narrowing
+   C. 9, widening
+   D. 9, narrowing
+   Student Answer: A | Correct Answer: D (WRONG)
+>>>>>>> Stashed changes
 
 ==================================================
 
