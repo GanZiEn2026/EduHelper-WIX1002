@@ -13,6 +13,9 @@ public class TutorNegotiationController {
 
     @FXML private ComboBox<String> tutorComboBox;
     @FXML private Label tutorInfoLabel;
+    @FXML private Button viewProfileBtn;
+    @FXML private Label profileTitleLabel;
+    @FXML private Label profileLabel;
     @FXML private Label counterOfferLabel;
     @FXML private Label roundsLeftLabel;
     @FXML private Label statusLabel;
@@ -45,6 +48,9 @@ public class TutorNegotiationController {
         }
         if (counterOfferLabel != null) {
             counterOfferLabel.setWrapText(true);
+        }
+        if (profileLabel != null) {
+            profileLabel.setWrapText(true);
         }
 
         if (this.fileManager != null && this.sessions != null) {
@@ -127,6 +133,14 @@ public class TutorNegotiationController {
         hoursTextField.setText(String.valueOf(session.hours));
         roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
 
+        // Fresh profile each time a tutor is picked.
+        if (profileTitleLabel != null) {
+            profileTitleLabel.setText("");
+        }
+        if (profileLabel != null) {
+            profileLabel.setText("");
+        }
+
         if (session.status.equals("ACCEPTED")) {
             statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
             counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", session.agreedPrice) + "/hr!"
@@ -163,6 +177,58 @@ public class TutorNegotiationController {
             }
         }
         return null;
+    }
+
+    // ---------- TUTOR PROFILE (feature 3) ----------
+    // The student clicks "View Tutor Profile" to check the tutor's tier,
+    // qualification score, mode, rating and written reviews BEFORE sending an offer.
+
+    @FXML
+    public void handleViewProfile(ActionEvent event) {
+        if (selectedTutor == null) {
+            return;
+        }
+        Tutor t = selectedTutor;
+        String tutorMode = (t.teachingMode == null || t.teachingMode.isEmpty()) ? "Online" : t.teachingMode;
+
+        String tier = (t instanceof GoldTutor) ? "GOLD TUTOR (max RM15/hr)"
+                                             : "STANDARD TUTOR (max RM10/hr)";
+        profileTitleLabel.setText("Tutor Profile: " + t.name + " (" + t.userId + ")");
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Tier           : ").append(tier).append("\n");
+        sb.append("Qualification  : ").append(t.diagnosticScore).append("/20 diagnostic score\n");
+        sb.append("Course         : ").append(t.courseCode).append("\n");
+        sb.append("Teaching mode  : ").append(tutorMode).append("\n");
+        sb.append("Hourly rate    : RM").append(t.hourlyRate).append("/hr\n");
+        sb.append("Rating         : ").append(String.format("%.1f", t.getAverageRating()))
+          .append("/5 from ").append(t.ratingCount).append(" review(s)\n");
+
+        java.io.File f = new java.io.File("reviews.txt");
+        int reviewCount = 0;
+        if (f.exists()) {
+            try {
+                java.util.Scanner sc = new java.util.Scanner(f);
+                while (sc.hasNextLine()) {
+                    String line = sc.nextLine().trim();
+                    if (line.isEmpty()) continue;
+                    String[] parts = line.split("\\|");
+                    if (parts.length >= 5 && parts[1].equals(t.userId)) {
+                        reviewCount++;
+                        sb.append("  \"").append(parts[3]).append("\" (")
+                          .append(parts[2]).append("/5 stars, session ").append(parts[4]).append(")\n");
+                    }
+                }
+                sc.close();
+            } catch (java.io.IOException e) {
+                sb.append("(could not read reviews.txt)").append("\n");
+            }
+        }
+        if (reviewCount == 0) {
+            sb.append("No written reviews yet - be the first to review this tutor!");
+        }
+
+        profileLabel.setText(sb.toString());
     }
 
     @FXML

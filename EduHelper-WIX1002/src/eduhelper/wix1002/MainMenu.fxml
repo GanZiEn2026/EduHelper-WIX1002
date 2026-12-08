@@ -34,7 +34,7 @@
             <Button fx:id="testButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openDiagnosisTest" prefHeight="46.0" text="📝  Test / Diagnostic" textAlignment="CENTER" wrapText="true" />
             <Button fx:id="tutorButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="46.0" text="🤝  Match &amp; Negotiate" textAlignment="CENTER" wrapText="true" />
             <Button fx:id="reviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openReviewPage" prefHeight="46.0" text="⭐  Sessions &amp; Reviews" textAlignment="CENTER" wrapText="true" />
-            <Button fx:id="reportButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#exportReport" prefHeight="46.0" text="📊  Export Report" textAlignment="CENTER" wrapText="true" />
+            <Button fx:id="reportButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#exportReport" prefHeight="46.0" text="🧾  Transaction History" textAlignment="CENTER" wrapText="true" />
             <Region VBox.vgrow="ALWAYS" />
             <Separator />
             <Label fx:id="unlockHintLabel" styleClass="caption, text-muted" text="" wrapText="true" />

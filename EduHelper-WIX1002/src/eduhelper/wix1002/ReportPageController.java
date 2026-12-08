@@ -7,21 +7,22 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 
-// Report page: history + receipts for BOTH roles.
-//   - Overall summary (report.txt): every student's score improvement
-//     and every tutor's average rating. Can be exported and viewed.
-//   - Session records: ALL sessions of the logged-in user, each one
-//     downloadable as a receipt (receipt_XXXX.txt) recording the tutor,
-//     student, price, Test 1, Test 2, improvement and rating.
+// Transaction History page - works for BOTH roles.
+// Shows EVERY session belonging to the logged-in user, in any status:
+//   ACCEPTED / COMPLETED (done deals),
+//   PENDING_TUTOR / PENDING_STUDENT (still negotiating),
+//   CANCELLED (failed negotiations).
+// The user can filter by status, preview a session, and download its
+// receipt as receipt_XXXX.txt. A full summary can also be exported
+// to report.txt.
 public class ReportPageController {
 
-    @FXML private Button exportSummaryBtn;
-    @FXML private Button viewSummaryBtn;
-    @FXML private TextArea summaryArea;
-    @FXML private Label summaryLabel;
-
+    @FXML private ComboBox<String> statusFilterBox;
     @FXML private ComboBox<String> historyComboBox;
     @FXML private Button downloadReceiptBtn;
+    @FXML private Button exportSummaryBtn;
+    @FXML private Label historyHintLabel;
+    @FXML private Label sessionDetailLabel;
     @FXML private Label receiptPreviewTitleLabel;
     @FXML private TextArea receiptPreviewArea;
     @FXML private Label receiptResultLabel;
@@ -35,7 +36,10 @@ public class ReportPageController {
     private MainMenuController mainMenu;
 
     private boolean isStudent;
-    private java.util.ArrayList<Session> historySessions = new java.util.ArrayList<>();
+    // All sessions of this user, in combo-box order (unfiltered master list).
+    private java.util.ArrayList<Session> mySessions = new java.util.ArrayList<>();
+    // The filtered subset currently shown, in combo-box order.
+    private java.util.ArrayList<Session> shownSessions = new java.util.ArrayList<>();
     private Session selectedHistorySession;
 
     public void initData(User u, User[] allUsers, int uCount, FileManager fm,
@@ -49,105 +53,105 @@ public class ReportPageController {
         mainMenu = menu;
         isStudent = (u instanceof Student);
 
-        setupHistorySection();
+        // Filter choices (plain String array, no collections framework classes
+        // beyond ArrayList for ordering - matches the project style).
+        statusFilterBox.getItems().clear();
+        statusFilterBox.getItems().addAll(
+                "All statuses", "COMPLETED", "ACCEPTED",
+                "PENDING (negotiating)", "CANCELLED");
+        statusFilterBox.getSelectionModel().selectFirst();
+
+        loadMySessions();
+        applyFilter();
     }
 
-    // ---------- OVERALL SUMMARY ----------
-
-    @FXML
-    public void handleExportSummary(ActionEvent event) {
-        fileManager.exportReport(users, userCount, sessions, sessionCount);
-        mainMenu.showAlert("Report Exported",
-                "The summary was saved to report.txt:\n"
-                + "students' score improvements and tutors' ratings.");
-        // Show it right away so the user sees what was written.
-        handleViewSummary(event);
-    }
-
-    @FXML
-    public void handleViewSummary(ActionEvent event) {
-        // Read the summary text that exportReport builds (without rewriting).
-        summaryArea.setVisible(true);
-        summaryArea.setManaged(true);
-        summaryArea.setText(buildSummaryText());
-    }
-
-    // Rebuilds the same content exportReport writes, for on-screen viewing.
-    private String buildSummaryText() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("===== EduHelper Summary Report =====\n\n");
-        sb.append("--- Students ---\n");
-        for (int i = 0; i < userCount; i++) {
-            if (users[i] instanceof Student) {
-                Student s = (Student) users[i];
-                sb.append(s.name).append(" (").append(s.userId).append(") : ")
-                  .append("Pre-Test ").append(s.test1score).append("/5, Post-Test ")
-                  .append(s.test2score).append("/5, Improvement ")
-                  .append(s.test2score - s.test1score).append("\n");
-            }
-        }
-        sb.append("\n--- Tutors ---\n");
-        for (int i = 0; i < userCount; i++) {
-            if (users[i] instanceof Tutor) {
-                Tutor t = (Tutor) users[i];
-                sb.append(t.name).append(" (").append(t.userId).append(") : ")
-                  .append("Average rating ").append(t.getAverageRating()).append("/5 from ")
-                  .append(t.ratingCount).append(" rating(s)\n");
-            }
-        }
-        sb.append("\n--- Sessions ---\n");
-        for (int i = 0; i < sessionCount; i++) {
-            Session se = sessions[i];
-            sb.append(se.sessionId).append(" : ").append(se.status)
-              .append(" | Total cost RM").append(se.getTotalCost())
-              .append(" | Score improvement ").append(se.getScoreImprovement()).append("\n");
-        }
-        return sb.toString();
-    }
-
-    // ---------- SESSION HISTORY + RECEIPTS ----------
-
-    // Lists EVERY session of the logged-in user (any status).
-    private void setupHistorySection() {
-        historySessions.clear();
-        historyComboBox.getItems().clear();
-
+    // Collects every session of the logged-in user (any status).
+    private void loadMySessions() {
+        mySessions.clear();
         for (int i = 0; i < sessionCount; i++) {
             Session se = sessions[i];
             boolean mine = (isStudent && se.student == user)
                     || (!isStudent && se.tutor == user);
             if (mine) {
-                historySessions.add(se);
-                String otherSide;
-                if (isStudent && se.tutor != null) {
-                    otherSide = "Tutor: " + se.tutor.name;
-                } else if (se.student != null) {
-                    otherSide = "Student: " + se.student.name;
-                } else {
-                    otherSide = "-";
-                }
-                historyComboBox.getItems().add(se.sessionId + " | " + se.status
-                        + " | " + otherSide
-                        + " | RM" + se.agreedPrice + "/hr x " + se.hours + "h");
+                mySessions.add(se);
+            }
+        }
+    }
+
+    // Applies the status filter and refills the combo box.
+    private void applyFilter() {
+        shownSessions.clear();
+        historyComboBox.getItems().clear();
+
+        String filter = statusFilterBox.getValue();
+        boolean filterPending = filter != null && filter.startsWith("PENDING");
+
+        for (int i = 0; i < mySessions.size(); i++) {
+            Session se = mySessions.get(i);
+            boolean keep;
+            if (filter == null || filter.equals("All statuses")) {
+                keep = true;
+            } else if (filterPending) {
+                keep = se.isPendingTutor() || se.isPendingStudent();
+            } else {
+                keep = se.status.equals(filter);
+            }
+            if (keep) {
+                shownSessions.add(se);
+                historyComboBox.getItems().add(describe(se));
             }
         }
 
         if (historyComboBox.getItems().isEmpty()) {
-            historyComboBox.setPromptText("No sessions yet - negotiate to create one");
+            historyComboBox.setPromptText(filter.equals("All statuses")
+                    ? "No sessions yet - negotiate to create one"
+                    : "No sessions with this status");
             downloadReceiptBtn.setDisable(true);
+            receiptPreviewArea.setVisible(false);
+            receiptPreviewArea.setManaged(false);
+            receiptPreviewTitleLabel.setVisible(false);
+            receiptPreviewTitleLabel.setManaged(false);
+            sessionDetailLabel.setText("");
         }
         receiptResultLabel.setText("");
+    }
+
+    // One-line description of a session for the combo box.
+    private String describe(Session se) {
+        String otherSide;
+        if (isStudent && se.tutor != null) {
+            otherSide = "Tutor: " + se.tutor.name;
+        } else if (se.student != null) {
+            otherSide = "Student: " + se.student.name;
+        } else {
+            otherSide = "-";
+        }
+        // Friendly status text.
+        String status = se.status;
+        if (se.isPendingTutor()) {
+            status = "NEGOTIATING (waiting for tutor)";
+        } else if (se.isPendingStudent()) {
+            status = "NEGOTIATING (waiting for you)";
+        }
+        return se.sessionId + " | " + status + " | " + otherSide
+                + " | RM" + se.agreedPrice + "/hr x " + se.hours + "h";
+    }
+
+    @FXML
+    public void handleFilterChanged(ActionEvent event) {
+        applyFilter();
     }
 
     @FXML
     public void handleHistorySelected(ActionEvent event) {
         int index = historyComboBox.getSelectionModel().getSelectedIndex();
         selectedHistorySession = null;
-        if (index >= 0 && index < historySessions.size()) {
-            selectedHistorySession = historySessions.get(index);
+        if (index >= 0 && index < shownSessions.size()) {
+            selectedHistorySession = shownSessions.get(index);
         }
 
         if (selectedHistorySession != null) {
+            sessionDetailLabel.setText(selectedHistorySession.getSessionSummary());
             receiptPreviewTitleLabel.setVisible(true);
             receiptPreviewTitleLabel.setManaged(true);
             receiptPreviewArea.setVisible(true);
@@ -175,5 +179,13 @@ public class ReportPageController {
         } else {
             mainMenu.showAlert("Error", "Could not write the receipt file.");
         }
+    }
+
+    // Writes the full summary (all users' improvements, ratings, sessions).
+    @FXML
+    public void handleExportSummary(ActionEvent event) {
+        fileManager.exportReport(users, userCount, sessions, sessionCount);
+        mainMenu.showAlert("Summary Exported",
+                "The summary was saved to report.txt.");
     }
 }

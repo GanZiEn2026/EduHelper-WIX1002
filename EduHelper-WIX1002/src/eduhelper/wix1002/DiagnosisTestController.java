@@ -40,6 +40,7 @@ public class DiagnosisTestController {
     @FXML private ToggleGroup optionsGroup;
     @FXML private Button nextButton;
     @FXML private Label progressLabel;
+    @FXML private javafx.scene.control.Label timerLabel;
 
     // Data & Session State
     private final AIHelper aiHelper = new AIHelper();
@@ -58,6 +59,14 @@ public class DiagnosisTestController {
     private RadioButton[] optionButtons;
     private int currentIndex = 0;
     private int score = 0;
+    
+    // Per-question countdown (tutor diagnostic only). 30s for BASIC,
+    // 45s for HARD questions. When it hits 0 the question is answered
+    // with '-' (counts as wrong). Student tests have no timer.
+    private javafx.animation.Timeline countdown;
+    private int secondsLeft = 0;
+    private boolean[] timedOut = new boolean[20];
+    private char[] recordedAnswers = new char[20];
 
     public void initData(User user, User[] users, int userCount, FileManager fileManager,
                          MainMenuController menu) {
@@ -208,6 +217,8 @@ public class DiagnosisTestController {
         fetchTask.setOnSucceeded(e -> {
             quizQuestions = fetchTask.getValue();
             userAnswers = new char[quizQuestions.length];
+            timedOut = new boolean[quizQuestions.length];
+            recordedAnswers = new char[quizQuestions.length];
             currentIndex = 0;
             score = 0;
 
@@ -316,7 +327,18 @@ public class DiagnosisTestController {
         } else {
             s.setTestScores(s.test1score, score);
         }
+        // Mark that Test 1 was TAKEN - this unlocks Match & Negotiate
+        // even when the score is 0/5 (all answers wrong).
+        s.markTest1Done();
         saveUsersToFile();
+        
+        // Previously this only happened after the AI summary returned, which
+        // can take up to 45s (or fail) - leaving Match & Negotiate locked
+        // even though the test was done.
+        if (mainMenu != null) {
+            mainMenu.onTestFinished();
+        }
+
 
         int improvement = s.test2score - s.test1score;
         String improvementText = (s.test2score > 0)
@@ -348,10 +370,10 @@ public class DiagnosisTestController {
             AppContext.lastWeaknessStudentId = s.userId;
             AppContext.lastWeaknessSummary = summary;
             saveCompleteDiagnosisRecord("ai_log.txt", s, quizQuestions, userAnswers, score, summary);
-            // Refresh the sidebar (Test 1 done -> negotiation unlocked).
+            /*// Refresh the sidebar (Test 1 done -> negotiation unlocked).
             if (mainMenu != null) {
                 mainMenu.onTestFinished();
-            }
+            }*/
             });
             analysisTask.setOnFailed(e -> {
             Throwable err = analysisTask.getException();
@@ -360,9 +382,9 @@ public class DiagnosisTestController {
                     + "\n(Your test score was still saved.)");
             }
             // Even if the AI is offline, the score counts - unlock negotiation.
-            if (mainMenu != null) {
+            /*if (mainMenu != null) {
                 mainMenu.onTestFinished();
-            }
+            }*/
             });
             new Thread(analysisTask).start();
 }
@@ -385,7 +407,63 @@ public class DiagnosisTestController {
         } else {
         nextButton.setText("Next Question →");
         }
+        // Start this question's timer (tutor diagnostic only).
+        startTimerIfNeeded(index, q);
         }
+    
+    // ---------- PER-QUESTION TIMER (tutor diagnostic) ----------
+    // 30s for BASIC questions, 45s for HARD. Student tests: no timer.
+
+    private void startTimerIfNeeded(int index, Question q) {
+        stopTimer();
+
+        // Only tutors are timed (the qualification test must be fair).
+        boolean isTutorTest = currentUser instanceof Tutor;
+        if (!isTutorTest) {
+            timerLabel.setText("No time limit");
+            return;
+        }
+
+        secondsLeft = (q.difficulty != null && q.difficulty.equals("HARD")) ? 45 : 30;
+        timerLabel.setText("Time left: " + secondsLeft + "s");
+        if (timerLabel.getStyleClass().contains("text-danger")) {
+            timerLabel.getStyleClass().remove("text-danger");
+        }
+
+        countdown = new javafx.animation.Timeline(new javafx.animation.KeyFrame(
+                javafx.util.Duration.seconds(1), ev -> {
+            secondsLeft--;
+            if (secondsLeft <= 10) {
+                timerLabel.getStyleClass().add("text-danger");
+            }
+            if (secondsLeft <= 0) {
+                stopTimer();
+                timerLabel.setText("TIME UP!");
+                timedOut[index] = true;
+                recordedAnswers[index] = '-';
+                // Record the timeout as a wrong answer and move on.
+                userAnswers[index] = '-';
+                currentIndex = index + 1;
+                if (currentIndex < quizQuestions.length) {
+                    loadQuestion(currentIndex);
+                    progressLabel.setText("Question " + (currentIndex + 1) + " of " + quizQuestions.length);
+                } else {
+                    finishQuiz();
+                }
+            } else {
+                timerLabel.setText("Time left: " + secondsLeft + "s");
+            }
+        }));
+        countdown.setCycleCount(javafx.animation.Animation.INDEFINITE);
+        countdown.play();
+    }
+
+    private void stopTimer() {
+        if (countdown != null) {
+            countdown.stop();
+            countdown = null;
+        }
+    }
     @FXML
     void handleNext(ActionEvent event) {
         RadioButton selected = (RadioButton) optionsGroup.getSelectedToggle();
@@ -393,6 +471,7 @@ public class DiagnosisTestController {
         new Alert(Alert.AlertType.WARNING, "Please select an answer.").showAndWait();
         return;
         }
+        stopTimer();
         char selectedLetter = ' ';
         for (int i = 0; i < optionButtons.length; i++) {
         if (optionButtons[i] == selected) {
@@ -401,6 +480,7 @@ public class DiagnosisTestController {
         }
         }
         userAnswers[currentIndex] = selectedLetter;
+        recordedAnswers[currentIndex] = selectedLetter;
         if (quizQuestions[currentIndex].checkAnswer(selectedLetter)) {
         score++;
         }
