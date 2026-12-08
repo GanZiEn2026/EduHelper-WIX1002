@@ -17,6 +17,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import java.util.Optional;
+import javafx.geometry.Insets;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
+import javafx.scene.layout.GridPane;
 
 /**
  * Login + Registration.
@@ -189,6 +195,94 @@ public class LoginController {
         stage.setScene(scene);
         stage.show();
 
+    }
+    
+    @FXML
+    public void forgotPassword(ActionEvent event) {
+        userCount = fileManager.loadUsers(users);
+        String selectedRole = roleChoiceBox.getValue();
+
+        Dialog<ButtonType> dialog = new Dialog<>();
+        dialog.setTitle("Reset Password");
+        dialog.setHeaderText("Verify your account details (" + selectedRole + ")");
+
+        ButtonType resetButtonType = new ButtonType("Reset Password", ButtonBar.ButtonData.OK_DONE);
+        dialog.getDialogPane().getButtonTypes().addAll(resetButtonType, ButtonType.CANCEL);
+
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(20, 20, 10, 20));
+
+        TextField verifyNameField = new TextField(nameTextField.getText().trim());
+        verifyNameField.setPromptText("Registered name");
+
+        TextField verifyContactField = new TextField(contactTextField.getText().trim());
+        verifyContactField.setPromptText("Registered contact number");
+
+        PasswordField newPassField = new PasswordField();
+        newPassField.setPromptText("Enter new password");
+
+        PasswordField confirmPassField = new PasswordField();
+        confirmPassField.setPromptText("Confirm new password");
+
+        grid.add(new Label("Name:"), 0, 0);
+        grid.add(verifyNameField, 1, 0);
+        grid.add(new Label("Contact No:"), 0, 1);
+        grid.add(verifyContactField, 1, 1);
+        grid.add(new Label("New Password:"), 0, 2);
+        grid.add(newPassField, 1, 2);
+        grid.add(new Label("Confirm Password:"), 0, 3);
+        grid.add(confirmPassField, 1, 3);
+
+        dialog.getDialogPane().setContent(grid);
+
+        Optional<ButtonType> result = dialog.showAndWait();
+        if (result.isEmpty() || result.get() != resetButtonType) {
+            return;
+        }
+
+        String inputName = verifyNameField.getText().trim();
+        String inputContact = verifyContactField.getText().trim();
+        String newPass = newPassField.getText().trim();
+        String confirmPass = confirmPassField.getText().trim();
+
+        if (inputName.isEmpty() || inputContact.isEmpty() || newPass.isEmpty()) {
+            showMessage("Reset failed: all fields are required.", false);
+            return;
+        }
+        if (!newPass.equals(confirmPass)) {
+            showMessage("Reset failed: passwords do not match.", false);
+            return;
+        }
+
+        User matchedUser = null;
+        for (int i = 0; i < userCount; i++) {
+            User u = users[i];
+            if (u != null
+                    && u.name.equalsIgnoreCase(inputName)
+                    && u.contact.equals(inputContact)) {
+                boolean isStudentMatch = selectedRole.equals("Student") && (u instanceof Student);
+                boolean isTutorMatch = selectedRole.equals("Tutor") && (u instanceof Tutor);
+                if (isStudentMatch || isTutorMatch) {
+                    matchedUser = u;
+                    break;
+                }
+            }
+        }
+
+        if (matchedUser == null) {
+            showMessage("No matching " + selectedRole + " account found for that name and contact.", false);
+            return;
+        }
+
+        matchedUser.password = newPass;
+        fileManager.saveUsers(users, userCount);
+
+        nameTextField.setText(matchedUser.name);
+        passwordTextField.clear();
+        contactTextField.clear();
+        showMessage("Password updated for " + matchedUser.name + " (" + matchedUser.userId + "). Please login.", true);
     }
 
 }
