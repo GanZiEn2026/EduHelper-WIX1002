@@ -90,7 +90,8 @@ public class MainMenuController {
         boolean unlocked;
         if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
-            unlocked = s.test1score > 0;
+            // isTest1Done() is true when the test was TAKEN, even with 0/5.
+            unlocked = s.isTest1Done();
             if (unlocked) {
                 unlockHintLabel.setText("Negotiation unlocked (Test 1 done: "
                         + s.test1score + "/5).");
@@ -171,7 +172,8 @@ public class MainMenuController {
     @FXML
     void openTutorNegotiation(ActionEvent event) {
         // Guard: unverified users get a reminder instead of the page.
-        if (currentUser instanceof Student && ((Student) currentUser).test1score == 0) {
+        // isTest1Done() is true even when the score is 0/5 (all wrong).
+        if (currentUser instanceof Student && !((Student) currentUser).isTest1Done()) {
             showAlert("Test Required",
                     "Please take Test 1 (5 questions) in 'Test / Diagnostic' first.\n"
                     + "It unlocks tutor matching and records your Pre-Test score.");

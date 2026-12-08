@@ -1,4 +1,3 @@
-==================================================
 STUDENT: Mariah (S001)
 SUBJECT: Computer Science | TOPIC: General
 SCORE: 3 / 20
@@ -162,9 +161,7 @@ Q20 [HARD]: Given: Animal a = new Dog(); where Dog extends Animal and both defin
    D. Neither, the method must be static
    Student Answer: D | Correct Answer: B (WRONG)
 
-==================================================
 
-==================================================
 STUDENT: Mariah (S001)
 SUBJECT: Computer Science | TOPIC: General
 SCORE: 1 / 5
@@ -219,9 +216,7 @@ Q5 [MEDIUM]: Which of the following correctly describes statements and code bloc
    D. Statements require no terminator and code blocks are enclosed in angle brackets
    Student Answer: B | Correct Answer: B (CORRECT)
 
-==================================================
 
-==================================================
 STUDENT: Zi (S004)
 SUBJECT: WIX1002 | TOPIC: 
 SCORE: 5 / 5
@@ -265,9 +260,7 @@ Q5 [HARD]: Consider: int[] numbers = new int[5]; System.out.println(numbers[5]);
    D. It produces a compilation error since 5 exceeds the array size
    Student Answer: C | Correct Answer: C (CORRECT)
 
-==================================================
 
-==================================================
 STUDENT: Zi (S004)
 SUBJECT: WIX1002 | TOPIC: 
 SCORE: 4 / 5
@@ -331,9 +324,538 @@ Q5 [MEDIUM]: What does the phrase "Write Once, Run Anywhere" refer to in Java?
    D. Java source code must be recompiled for each OS
    Student Answer: C | Correct Answer: B (WRONG)
 
-==================================================
 
-==================================================
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Nihao missed 2 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: B | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Nihao missed 1 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: B | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Nihao missed 1 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: B | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+• Focus Area (): Nihao missed 2 out of 5 diagnostic question(s).
+• Priority Concept: Walk through code tracing and edge cases on the missed items first.
+• Recommended Action: Start with a guided example before assigning Test 2.
+
+AI Session Prep (For Tutor):
+1. Trace a loop over an array and predict the final output (Hint: track index bounds).
+2. Debug a method with a mismatched return type or parameter order (Hint: check method signature).
+3. Write a small helper method solving a core General Java problem (Hint: test edge cases first).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What is the default value of an uninitialized int element in a Java array?
+   A. 0
+   B. null
+   C. -1
+   D. 1
+   Student Answer: C | Correct Answer: A (WRONG)
+
+Q2 [BASIC]: Which keyword is used to prevent a variable from being reassigned in Java?
+   A. static
+   B. final
+   C. const
+   D. private
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [BASIC]: What is the output of System.out.println(7 / 2) in Java?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [BASIC]: Which loop checks its condition after executing the loop body at least once?
+   A. for
+   B. while
+   C. do-while
+   D. enhanced for
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: What happens when accessing index arr.length in a standard Java array?
+   A. Returns last element
+   B. Returns 0
+   C. Throws ArrayIndexOutOfBoundsException
+   D. Compilation error
+   Student Answer: B | Correct Answer: C (WRONG)
+
+
+STUDENT: Mariah (S001)
+SUBJECT: Computer Science | TOPIC: General
+SCORE: 3 / 20
+
+--- AI WEAKNESS ANALYSIS ---
+## Diagnostic Report: Mariah — Java 'General' Topic
+
+Below is a summary of the 17 missed questions, grouped into conceptual patterns rather than isolated facts. The errors cluster into three areas, with a suggested tutoring priority order.
+
+### 🔴 1. Java Fundamentals: Compilation, JVM, and Basic Syntax
+Mariah missed foundational questions about **how Java works as a language**: what `javac` produces (bytecode, not machine code), the meaning of "Write Once, Run Anywhere" (JVM interprets bytecode on any platform), and even how single-line comments (`//`) are written. She also missed the `extends` keyword for inheritance and the `do-while` post-test loop / `continue` behavior. These suggest she may be working from memorized fragments rather than a mental model of Java's **compile → bytecode → JVM execution** pipeline and its core syntax rules. **This should be the first focus area**, since everything else in the course builds on it.
+
+### 🟠 2. Primitive Types, Literals, Defaults, and Operators
+Mariah consistently missed questions about **data type mechanics**: the size/range of `byte`, the `L` suffix for `long` literals, default values for `boolean` (false) and object references (null — e.g., `String` array elements), and **integer division** (`7 / 2 == 3`, not 3.5). Her answer pattern (often choosing the "intuitive" math answer or the wrong default) indicates she hasn't internalized Java's static typing rules and primitive/reference distinction. Drilling with a small reference table (types, sizes, ranges, defaults, literal suffixes) plus hands-on integer-division exercises would close this gap quickly.
+
+### 🟡 3. Runtime Semantics: Arrays, Casting, Reference Passing, and Polymorphism
+Mariah missed the "what actually happens" questions: array out-of-bounds access throwing an `ArrayIndexOutOfBoundsException` (twice — including recognizing that `numbers[5]` on a 5-element array is invalid), truncating cast `(int) 3.9 → 3`, arrays being **passed by reference** so `nums[0]` becomes 99, and **dynamic dispatch** (`Animal a = new Dog()` invokes `Dog`'s overridden `makeSound()`). These point to weak runtime tracing skills — she's not mentally stepping through code line-by-line. Recommend **tracing exercises with diagrams** (draw the array, the stack variable, and what it points to) before covering advanced OOP concepts.
+
+---
+
+**Recommended tutor sequencing:** (1) Fix the compilation/JVM mental model first — it reframes everything else; (2) drill the primitive types/literals/defaults table and integer division; (3) use trace tables and memory diagrams for arrays, casting, reference passing, and polymorphism. Encourage Mariah to run short snippets in an IDE to *observe* the exceptions and values she's predicting — several errors (bounds, division, casting) are quickly self-corrected through experimentation.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [BASIC]: What does the Java compiler (javac) generate from a .java source file?
+   A. Machine code
+   B. Bytecode (.class file)
+   C. HTML file
+   D. Assembly code
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q2 [BASIC]: What is the correct signature of the main method in a standalone Java application?
+   A. public void main(String[] args)
+   B. static void main()
+   C. public static void main(String[] args)
+   D. private static main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [BASIC]: Which statement best describes the "Write Once, Run Anywhere" feature of Java?
+   A. Java code runs only on Windows
+   B. Bytecode can be executed by the JVM on any platform
+   C. Java compiles directly to native hardware code
+   D. Java programs do not need compilation
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [BASIC]: How do you write a single-line comment in Java?
+   A. /* comment */
+   B. // comment
+   C. # comment
+   D. <!-- comment -->
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q5 [BASIC]: What is the size and range of the byte data type?
+   A. 16-bit, -32768 to 32767
+   B. 8-bit, -128 to 127
+   C. 32-bit, 0 to 255
+   D. 8-bit, 0 to 127
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q6 [BASIC]: Which suffix is required when assigning a literal value to a long variable?
+   A. F
+   B. D
+   C. L
+   D. No suffix is ever required
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q7 [BASIC]: What is the default value of a boolean instance or array element?
+   A. true
+   B. 0
+   C. null
+   D. false
+   Student Answer: B | Correct Answer: D (WRONG)
+
+Q8 [BASIC]: What is the default value of an object reference (such as a String) in an array?
+   A. Empty string
+   B. 0
+   C. null
+   D. false
+   Student Answer: D | Correct Answer: C (WRONG)
+
+Q9 [BASIC]: Which keyword is used to declare a constant in Java?
+   A. const
+   B. static
+   C. final
+   D. constant
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q10 [BASIC]: What is the result of the expression 7 / 2 in Java when both operands are int?
+   A. 3.5
+   B. 4
+   C. 3
+   D. 0
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q11 [BASIC]: What does the modulus operator (%) return?
+   A. The quotient
+   B. The remainder
+   C. The average
+   D. The absolute difference
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q12 [BASIC]: Which data types can be used in a switch statement according to the lecture notes?
+   A. Only int and long
+   B. byte, short, int, char, String, and enum
+   C. double, float, int
+   D. Any object type
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q13 [BASIC]: Which loop is a post-test loop that executes its body at least once?
+   A. for loop
+   B. while loop
+   C. do-while loop
+   D. enhanced for loop
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q14 [BASIC]: What does the continue statement do inside a loop?
+   A. Exits the loop immediately
+   B. Skips the current iteration and jumps to the next check
+   C. Restarts the loop from the beginning
+   D. Jumps to the end of the program
+   Student Answer: D | Correct Answer: B (WRONG)
+
+Q15 [BASIC]: What happens at runtime if you access an array index that is out of bounds?
+   A. The program returns null
+   B. A compile-time error
+   C. ArrayIndexOutOfBoundsException is thrown
+   D. The array automatically resizes
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q16 [BASIC]: How is a subclass created to inherit from a superclass in Java?
+   A. using the implements keyword
+   B. using the inherits keyword
+   C. using the extends keyword
+   D. using the super keyword
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q17 [HARD]: Given the code: int[] numbers = new int[5]; numbers[5] = 10; what is the result?
+   A. The array expands to size 6
+   B. The value is stored in the last element
+   C. ArrayIndexOutOfBoundsException is thrown at runtime
+   D. A compile-time error occurs
+   Student Answer: D | Correct Answer: C (WRONG)
+
+Q18 [HARD]: A method contains: double d = 3.9; int i = (int) d; What is the value of i after execution?
+   A. 4
+   B. 3
+   C. 3.9
+   D. A compile error occurs
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q19 [HARD]: A method is defined as: void modify(int[] arr) { arr[0] = 99; } and called with modify(nums); where nums is an int array. What happens to nums[0] after the call?
+   A. It remains unchanged because Java passes by value
+   B. It becomes 99 because a copy of the reference is passed and the element is modified
+   C. It becomes null
+   D. A runtime error occurs
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q20 [HARD]: Given: Animal a = new Dog(); where Dog extends Animal and both define makeSound(), which version of makeSound() is invoked when a.makeSound() is called?
+   A. Animal's version, because the reference type is Animal
+   B. Dog's version, due to polymorphism and method overriding
+   C. A compile error occurs
+   D. Neither, the method must be static
+   Student Answer: D | Correct Answer: B (WRONG)
+
+
+STUDENT: Mariah (S001)
+SUBJECT: Computer Science | TOPIC: General
+SCORE: 1 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Summary: Mariah — Topic: General (Java Fundamentals)
+
+**1. Entry point / program structure misunderstanding.**
+Mariah answered incorrectly on the required signature of a standalone Java application's entry point. She likely doesn't fully grasp that the JVM specifically looks for `public static void main(String[] args)` — and why each keyword (public, static, void) and the `String[]` parameter matters. The tutor should start here, since this concept anchors how Java programs start and how the JVM interacts with a class.
+
+**2. Compilation vs. execution (the "compile once, run anywhere" pipeline).**
+Two of the four misses (the `.class` bytecode file extension and how Java achieves platform independence) point to a weak mental model of the two-step process: `javac` compiles `.java` source into platform-neutral bytecode (`.class`), which the JVM then interprets/JIT-compiles. Mariah appears to conflate source files, bytecode, and machine code, and may not understand the JVM's role as the platform-specific layer that makes bytecode portable. This should be the tutor's second priority.
+
+**3. Basic syntax: comment styles.**
+Mariah mixed up single-line (`//`) and multi-line (`/* ... */`) comment syntax. This is the lowest-stakes gap, but worth a quick correction since it signals limited hands-on exposure to reading/writing actual Java code. A few minutes of live coding — with shebang and documentation (`/** */`) comments mentioned for completeness — should resolve it.
+
+**Suggested tutoring order:** entry point signature → compilation/JVM pipeline → comment syntax. Pairing the first two topics works well, since demonstrating a full `javac` → `java` run naturally shows both the entry point in use and the bytecode file being produced.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following is the correct entry point signature for every standalone Java application?
+   A. public static void main(String[] args)
+   B. public void main(String args)
+   C. static public Main(String[] args)
+   D. public static start(String[] args)
+   Student Answer: C | Correct Answer: A (WRONG)
+
+Q2 [EASY]: What is the file extension of the bytecode produced after compiling a Java source file with javac?
+   A. .java
+   B. .class
+   C. .bytecode
+   D. .jvm
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q3 [MEDIUM]: Which statement best describes how Java achieves platform independence?
+   A. The Java compiler translates source code directly into native machine code for each OS
+   B. The JVM executes compiled bytecode, so the same bytecode runs on any platform with a JVM
+   C. Java source files are interpreted line-by-line without compilation
+   D. Java programs can only run on the machine where they were written
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q4 [MEDIUM]: In Java, a single-line comment and a multi-line comment respectively begin with which of the following?
+   A. # and ##
+   B. <!-- and -->
+   C. // and /* ... */
+   D. ** and ##
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q5 [MEDIUM]: Which of the following correctly describes statements and code blocks in Java?
+   A. Statements end with a colon and code blocks are enclosed in square brackets
+   B. Statements end with a semicolon and code blocks are enclosed in curly braces
+   C. Statements end with a period and code blocks are enclosed in parentheses
+   D. Statements require no terminator and code blocks are enclosed in angle brackets
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which component executes Java bytecode to achieve "Write Once, Run Anywhere"?
+   A. The Java Compiler (javac)
+   B. The Java Virtual Machine (JVM)
+   C. The operating system directly
+   D. The .java source file
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct entry point (main method) of a standalone Java application?
+   A. public void main(String args)
+   B. public static void main(String[] args)
+   C. static private main(String[] args)
+   D. public class main(String[] args)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What is the result of evaluating the expression 7 / 2 and 7 % 2 in Java, respectively?
+   A. 3.5 and 1
+   B. 3 and 1
+   C. 3 and 2
+   D. 3.5 and 0.5
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following statements about type casting in Java is TRUE?
+   A. Widening casting requires an explicit cast operator and may lose data
+   B. Narrowing casting from double to int happens implicitly without data loss
+   C. Widening casting (int to double) is implicit and does not lose data
+   D. Both widening and narrowing casting are always implicit
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Consider: int[] numbers = new int[5]; System.out.println(numbers[5]); What is the outcome when this code runs?
+   A. It prints 0 because array elements are auto-initialized
+   B. It prints null because the index is a reference type
+   C. It compiles but throws ArrayIndexOutOfBoundsException at runtime
+   D. It produces a compilation error since 5 exceeds the array size
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Peer Tutor Brief: Student Zi — Diagnostic Results
+
+**Question missed:** "What does the phrase 'Write Once, Run Anywhere' refer to in Java?" (Student answered C, correct answer B)
+
+---
+
+## Summary of Conceptual Gaps
+
+- **Core Java platform architecture misunderstanding:** Student Zi does not have a firm grasp on Java's defining feature—platform independence through the **Java Virtual Machine (JVM)**. "Write Once, Run Anywhere" means that Java source code is compiled once into bytecode, which can then execute on any system with a JVM. Selecting answer C suggests the student may be confusing this concept with something else (e.g., compiled source code running directly on hardware, or portability achieved by compilation for each target platform, as in C/C++).
+
+- **Likely confusion between bytecode, machine code, and the JVM's role:** The incorrect answer points to a weak mental model of the compilation pipeline in Java—source code → bytecode (via the Java compiler) → interpreted/JIT-compiled by the JVM on any host machine. This is one of the most commonly confused distinctions in intro Java courses, and it underpins many later topics (class loaders, JIT, cross-platform deployment).
+
+- **Vocabulary/concept mapping from lecture material needs reinforcement:** Since this is a definitional-level question (a slogan tied to a specific concept), the miss indicates that key terminology from the readings—platform independence, bytecode, JVM vs. compiler—has not yet been internalized. This is a foundational gap, not an advanced one, and it will affect performance on related quiz questions (e.g., "What does the Java compiler produce?").
+
+---
+
+## Recommended Tutor Focus (in order)
+
+1. **First session — the JVM and bytecode:** Walk through the full "hello world" pipeline: `.java` → compiler → `.class` bytecode → JVM execution. Draw it side-by-side with how C/C++ compiles per-platform to highlight the contrast.
+2. **Then — platform independence vocabulary:** Have Zi explain "Write Once, Run Anywhere" back in their own words and identify the JVM as the component that makes it possible.
+3. **Ongoing — quick check-ins:** Re-quiz similar definitional questions at the start of each session to confirm retention before moving to syntax and logic topics.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct file extension for Java source code before compilation?
+   A. .jav
+   B. .java
+   C. .class
+   D. .bytecode
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which component executes Java bytecode to achieve platform independence?
+   A. Java Compiler (javac)
+   B. JDK
+   C. Java Virtual Machine (JVM)
+   D. IDE
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What is the correct method signature for the entry point of a standalone Java application?
+   A. void main(String args[])
+   B. public void main(String[] args)
+   C. static void main(String[] args)
+   D. public static void main(String[] args)
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is a valid multi-line comment in Java?
+   A. // comment //
+   B. # comment #
+   C. /* comment */
+   D. <!-- comment -->
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [MEDIUM]: What does the phrase "Write Once, Run Anywhere" refer to in Java?
+   A. Java code runs without compilation
+   B. Java bytecode can run on any platform with a JVM
+   C. Java is the only cross-platform language
+   D. Java source code must be recompiled for each OS
+   Student Answer: C | Correct Answer: B (WRONG)
+
+
 STUDENT: Zi (S004)
 SUBJECT: WIX1002 | TOPIC: 
 SCORE: 4 / 5
@@ -432,9 +954,7 @@ Q5 [HARD]: Which of the following correctly describes the default values assigne
    D. All numeric types default to -1 and references default to null
    Student Answer: A | Correct Answer: A (CORRECT)
 
-==================================================
 
-==================================================
 STUDENT: Zi (S004)
 SUBJECT: WIX1002 | TOPIC: 
 SCORE: 5 / 5
@@ -504,5 +1024,4 @@ Q5 [HARD]: Which of the following statements about Java data types is FALSE?
    D. The final keyword is used to declare a constant
    Student Answer: C | Correct Answer: C (CORRECT)
 
-==================================================
 
