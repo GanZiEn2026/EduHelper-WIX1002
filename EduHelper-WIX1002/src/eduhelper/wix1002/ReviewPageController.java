@@ -1,5 +1,6 @@
 package eduhelper.wix1002;
 
+import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,10 +15,9 @@ import javafx.scene.layout.HBox;
 // STUDENT view: pick an ACCEPTED session, take Post-Test 2 first
 //   (the score is saved on the student by the test page), then rate the
 //   tutor 1-5 stars (+ optional written review). The session becomes
-//   COMPLETED and the tutor's average rating is updated.
+//   COMPLETED, the tutor's average rating is updated, and an AI recap is generated.
 // TUTOR view: sees every COMPLETED session with the student's stars
-//   and written reviews, plus the overall average rating - so the tutor
-//   can improve their teaching.
+//   and written reviews, plus the overall average rating.
 public class ReviewPageController {
 
     @FXML private javafx.scene.layout.VBox ratingSection;
@@ -36,6 +36,8 @@ public class ReviewPageController {
     @FXML private Label resultLabel;
     @FXML private Label reviewsTitleLabel;
     @FXML private TextArea reviewsArea;
+
+    private final AIHelper aiHelper = new AIHelper();
 
     private User user;               // the logged-in user
     private User[] users;
@@ -57,6 +59,10 @@ public class ReviewPageController {
         sessions = allSessions;
         sessionCount = count;
         mainMenu = menu;
+
+        if (resultLabel != null) {
+            resultLabel.setWrapText(true);
+        }
 
         ratingComboBox.getItems().addAll("1 star", "2 stars", "3 stars", "4 stars", "5 stars");
 
@@ -163,17 +169,36 @@ public class ReviewPageController {
             // Make sure the session stores the latest test scores.
             selectedSession.recordTestScores(s.test1score, s.test2score);
 
+            String writtenReview = reviewField.getText().trim();
             // Save the written review into reviews.txt (one line per review).
-            saveReviewLine(selectedSession, stars, reviewField.getText().trim());
+            saveReviewLine(selectedSession, stars, writtenReview);
 
             fileManager.saveSessions(sessions, sessionCount);
             fileManager.saveUsers(users, userCount);
 
-            resultLabel.setText("Session " + selectedSession.sessionId + " COMPLETED!\n"
+            String completionHeader = "Session " + selectedSession.sessionId + " COMPLETED!\n"
                     + "You rated " + selectedSession.tutor.name + " " + stars + "/5 stars.\n"
-                    + "Tutor's new average rating: " + selectedSession.tutor.getAverageRating() + "/5\n"
-                    + "Improvement: " + (s.test2score - s.test1score) + " points.");
+                    + "Tutor's new average rating: " + String.format("%.1f", selectedSession.tutor.getAverageRating()) + "/5\n"
+                    + "Improvement: " + (s.test2score - s.test1score) + " points.";
+
+            resultLabel.setText(completionHeader + "\n\nGenerating AI Session Recap...");
             completeBtn.setDisable(true);
+
+            String topic = (s.topic == null || s.topic.isEmpty()) ? "WIX1002" : s.topic;
+            String recapNotes = "Pre-Test 1: " + s.test1score + "/5, Post-Test 2: " + s.test2score + "/5. "
+                    + (writtenReview.isEmpty() ? "Completed 1-on-1 tutoring session." : "Session notes: " + writtenReview);
+
+            Task<String> recapTask = new Task<>() {
+                @Override
+                protected String call() {
+                    return aiHelper.generateSessionRecap(topic, recapNotes);
+                }
+            };
+            recapTask.setOnSucceeded(e ->
+                resultLabel.setText(completionHeader + "\n\nAI Session Recap:\n" + recapTask.getValue())
+            );
+            new Thread(recapTask).start();
+
             mainMenu.showAlert("Done", "The session is COMPLETED. Thank you for reviewing!");
         } catch (InvalidInputException e) {
             mainMenu.showAlert("Invalid Rating", e.getMessage());
