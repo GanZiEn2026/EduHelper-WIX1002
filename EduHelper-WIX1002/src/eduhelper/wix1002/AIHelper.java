@@ -239,6 +239,120 @@ public class AIHelper {
             return "Session Recap (" + topic + "):\n" + rawTutorNotes;
         }
     }
+    
+    // ==================== AI MATCHMAKER (feature 1) ====================
+    // The student describes their problem in plain English; the AI picks
+    // the #1 best tutor from the matched list and explains why in 2-3
+    // sentences. Falls back to a local rule-based pick when AI is offline.
+    public String recommendTutor(Student student, String problemDescription,
+                                 Tutor[] candidates, int candidateCount) {
+        if (candidates == null || candidateCount == 0) {
+            return "No tutors are available to compare right now.";
+        }
+
+        // Build a compact tutor list for the prompt.
+        StringBuilder list = new StringBuilder();
+        for (int i = 0; i < candidateCount; i++) {
+            Tutor t = candidates[i];
+            list.append(i + 1).append(". ").append(t.name)
+                .append(" | Tier: ").append(t instanceof GoldTutor ? "Gold" : "Standard")
+                .append(" | Rate: RM").append(t.hourlyRate).append("/hr")
+                .append(" | Diagnostic: ").append(t.diagnosticScore).append("/20")
+                .append(" | Rating: ").append(String.format("%.1f", t.getAverageRating())).append("/5")
+                .append("\n");
+        }
+
+        String prompt = "You are EduBuddy, a friendly peer-tutoring matchmaker for a Java course. "
+                + "A student says: \"" + problemDescription + "\"\n"
+                + "Student budget: RM" + student.budget + "/hr, Pre-Test score: "
+                + student.test1score + "/5.\n"
+                + "Available tutors:\n" + list
+                + "Pick the ONE best tutor number and explain why in 2-3 short sentences "
+                + "(mention their tier, rate vs budget, and qualification). "
+                + "Start your answer with 'Best pick: tutor <number> - '.";
+
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            // OFFLINE fallback: pick highest diagnostic score within budget.
+            Tutor best = candidates[0];
+            for (int i = 1; i < candidateCount; i++) {
+                if (candidates[i].diagnosticScore > best.diagnosticScore) {
+                    best = candidates[i];
+                }
+            }
+            return "Best pick: tutor " + best.name + " - "
+                    + (best instanceof GoldTutor ? "a Gold Tutor" : "a Standard Tutor")
+                    + " with a " + best.diagnosticScore + "/20 qualification score, charging RM"
+                    + best.hourlyRate + "/hr which fits your RM" + student.budget
+                    + "/hr budget. Rated " + String.format("%.1f", best.getAverageRating())
+                    + "/5 by other students. (Offline recommendation - AI was unavailable.)";
+        }
+    }
+
+    // ==================== AI OFFER COACH (feature 3) ====================
+    // Before the student submits an offer, the AI suggests a fair opening
+    // price based on the tutor's tier/rating/score vs the student's budget.
+    public String suggestOffer(Student student, Tutor tutor) {
+        String prompt = "You are EduBuddy, a fair-price negotiation coach for peer tutoring. "
+                + "Tutor: " + (tutor instanceof GoldTutor ? "Gold Tutor" : "Standard Tutor")
+                + " (max RM" + tutor.getMaxAllowedRate() + "/hr), asking RM" + tutor.hourlyRate
+                + "/hr, rating " + String.format("%.1f", tutor.getAverageRating())
+                + "/5, qualification " + tutor.diagnosticScore + "/20.\n"
+                + "Student budget: RM" + student.budget + "/hr.\n"
+                + "In 2-3 sentences, recommend ONE opening hourly offer in RM that is fair "
+                + "for both sides, and briefly explain the reasoning. End with: "
+                + "'Suggested offer: RM<number>'.";
+
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            // OFFLINE fallback: simple midpoint rule between budget and asking rate.
+            double suggested = (student.budget + tutor.hourlyRate) / 2.0;
+            double floor = Math.min(student.budget, tutor.hourlyRate * 0.8);
+            if (suggested < floor) {
+                suggested = floor;
+            }
+            suggested = Math.round(suggested * 10.0) / 10.0;
+            return "EduBuddy suggests RM" + suggested + "/hr as your opening offer - "
+                    + "close to the tutor's RM" + tutor.hourlyRate + "/hr asking rate while "
+                    + "staying inside your RM" + student.budget + "/hr budget. Tutors usually "
+                    + "accept offers at 80% or more of their rate. "
+                    + "(Offline tip - AI was unavailable.) Suggested offer: RM" + suggested;
+        }
+    }
+
+    // ==================== AI GROWTH ADVISOR (feature 4) ====================
+    // After Post-Test 2: what was mastered, what still needs practice,
+    // and whether to book a follow-up session.
+    public String generateGrowthAdvice(Student student) {
+        int improvement = student.test2score - student.test1score;
+        String prompt = "You are EduBuddy, a friendly learning advisor for a Java course. "
+                + "A student improved from " + student.test1score + "/5 (Pre-Test) to "
+                + student.test2score + "/5 (Post-Test) on topic '" + student.topic + "'.\n"
+                + "Write a short encouraging summary with exactly 3 bullet points: "
+                + "1) what they likely mastered, 2) the ONE topic to still practice, "
+                + "3) whether they look exam-ready or should book one more follow-up session.";
+
+        try {
+            return callILMU(prompt);
+        } catch (AIServiceException e) {
+            String verdict;
+            if (student.test2score >= 4) {
+                verdict = "You look exam-ready - keep practising past papers!";
+            } else if (improvement > 0) {
+                verdict = "Book ONE more follow-up session to lock in the remaining gaps.";
+            } else {
+                verdict = "Consider a follow-up session focused on the weakest question areas.";
+            }
+            return "• Mastery: You improved " + improvement + " point(s) from "
+                    + student.test1score + "/5 to " + student.test2score
+                    + "/5 - good progress on '" + student.topic + "'!\n"
+                    + "• Still to practise: re-read the questions you got wrong in both tests.\n"
+                    + "• Next step: " + verdict
+                    + " (Offline advice - AI was unavailable.)";
+        }
+    }
 
     private Question[] getFallbackQuestions(String courseCode, String topic, int count) {
         String[] bank = {

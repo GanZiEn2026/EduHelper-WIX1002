@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
@@ -26,6 +27,11 @@ public class TutorNegotiationController {
 
     private final Matcher matcher = new Matcher();
     private final AIHelper aiHelper = new AIHelper();
+    
+    // EduBuddy - the little AI mascot with the offer-coach button.
+    private final EduBuddy buddy = new EduBuddy(
+            "Hi! I'm EduBuddy ( ^_^ )/ Pick a tutor, and ask me for a fair-price tip before you offer!");
+
 
     private Student student;
     private Tutor[] matchedTutors;
@@ -49,6 +55,17 @@ public class TutorNegotiationController {
         if (counterOfferLabel != null) {
             counterOfferLabel.setWrapText(true);
         }
+        
+        // Drop the EduBuddy mascot into the page (last child of the VBox).
+        if (tutorComboBox != null && buddy.getParent() == null) {
+            javafx.scene.Parent page = tutorComboBox.getParent();
+            if (page instanceof VBox) {
+                ((VBox) page).getChildren().add(buddy);
+                buddy.setAction("Ask EduBuddy for an Offer Tip", () ->
+                        aiHelper.suggestOffer(student, selectedTutor));
+            }
+        }
+
         if (profileLabel != null) {
             profileLabel.setWrapText(true);
         }
@@ -132,6 +149,14 @@ public class TutorNegotiationController {
 
         hoursTextField.setText(String.valueOf(session.hours));
         roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
+
+        
+        // EduBuddy comments on the new tutor selection.
+        if (buddy != null) {
+            buddy.say("You picked " + tutor.name + " ("
+                    + (tutor instanceof GoldTutor ? "Gold Tutor" : "Standard Tutor")
+                    + ", RM" + tutor.hourlyRate + "/hr). Ask me for a fair-price tip!");
+        }
 
         // Fresh profile each time a tutor is picked.
         if (profileTitleLabel != null) {

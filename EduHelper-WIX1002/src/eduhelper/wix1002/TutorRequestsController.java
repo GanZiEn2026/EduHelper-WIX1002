@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.layout.VBox;
 import javafx.scene.control.TextField;
 
 public class TutorRequestsController {
@@ -28,6 +29,10 @@ public class TutorRequestsController {
     private FileManager fileManager;
     private Session[] sessions;
     private int sessionCount;
+    
+    // EduBuddy mascot - announces each request with a friendly voice.
+    private final EduBuddy buddy = new EduBuddy(
+            "Hi tutor! I'm EduBuddy ( ^_^ )/ Select a request and I'll brief you on the student.");
 
     private Session[] tutorRequests;
     private int requestCount = 0;
@@ -42,6 +47,15 @@ public class TutorRequestsController {
         if (studentInfoLabel != null) {
             studentInfoLabel.setWrapText(true);
         }
+        
+        // Drop EduBuddy into the page (last child of the VBox).
+        if (requestComboBox != null && buddy.getParent() == null) {
+            javafx.scene.Parent page = requestComboBox.getParent();
+            if (page instanceof VBox) {
+                ((VBox) page).getChildren().add(buddy);
+            }
+        }
+
 
         refreshRequestList();
     }
@@ -96,6 +110,20 @@ public class TutorRequestsController {
         Student st = s.student;
         String studentMode = (st.teachingMode == null || st.teachingMode.isEmpty()) ? "Online" : st.teachingMode;
 
+        // EduBuddy announces the request in a friendly voice.
+        if (buddy != null) {
+            if (s.isPendingTutor()) {
+                buddy.mood("(o_o)!");
+                buddy.say(st.name + " needs your help with '" + st.topic
+                        + "' and offered RM" + String.format("%.2f", s.agreedPrice)
+                        + "/hr - your turn to reply!");
+            } else {
+                buddy.mood("( ^_^ )");
+                buddy.say("Waiting on " + st.name + " to answer your RM"
+                        + String.format("%.2f", s.agreedPrice) + "/hr counter-offer.");
+            }
+        }
+        
         String baseStudentInfo = "Student: " + st.name + " (" + st.userId + ") | Course: "
                 + st.courseCode + " - " + st.topic + " | Mode: " + studentMode
                 + " | Pre-Test: " + st.test1score + "/5";

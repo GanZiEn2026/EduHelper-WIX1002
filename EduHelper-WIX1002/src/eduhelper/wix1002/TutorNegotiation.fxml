@@ -75,6 +75,8 @@
             <Button fx:id="makeOfferBtn" mnemonicParsing="false" onAction="#handleMakeOffer" prefHeight="35.0" prefWidth="120.0" text="Make Offer" />
             <Button fx:id="acceptCounterBtn" disable="true" mnemonicParsing="false" onAction="#handleAcceptCounter" prefHeight="35.0" prefWidth="160.0" text="Accept Counter-Offer" />
          </children>
+         
+          <!-- EduBuddy mascot (AI offer coach) is added here by the controller -->
       </HBox>
    </children>
 </VBox>
