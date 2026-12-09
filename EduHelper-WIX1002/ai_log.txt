@@ -1475,3 +1475,91 @@ Q5 [HARD]: Consider the following code snippet: double d = 9.78; int i = (int) d
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Great work from Student Zi — scoring 100% on General Java means they're ready to move beyond fundamentals into problem-solving territory. Here are 3 advanced exercises for your 1-on-1 session:
+
+---
+
+## Exercise 1: Word Frequency Analyzer
+
+**Task:** Given a paragraph of text (as a String), write a method that returns the **top 3 most frequent words** (case-insensitive, ignoring punctuation), breaking ties alphabetically.
+
+```java
+public static List<String> topThreeWords(String text)
+```
+
+**Hint:** Think `String.split()`, a `HashMap<String, Integer>`, and sorting with a custom `Comparator` (or streams if comfortable).
+
+---
+
+## Exercise 2: Recursive Digit Sum with Twist
+
+**Task:** Write a recursive method that computes the **super digit** of a number: repeatedly sum the digits until a single digit remains.
+
+```java
+// superDigit(9875) → 9+8+7+5 = 29 → 2+9 = 11 → 1+1 = 2
+public static int superDigit(long n)
+```
+
+Then, as a bonus: handle `superDigit(n, k)` where the number is concatenated `k` times before computing — can it be done **without actually building the huge number**?
+
+**Hint:** For the bonus, think about the mathematical properties of digit sums modulo 9 rather than the string itself.
+
+---
+
+## Exercise 3: Custom Generic Stack with Undo
+
+**Task:** Implement a generic class `UndoableStack<T>` that behaves like a normal stack (`push`, `pop`, `peek`) but adds an `undo()` method that **reverses the last operation** (even if it was a pop). `undo()` should throw a custom checked exception `NoUndoException` if there's nothing left to undo.
+
+**Hint:** Internally maintain a second "history" stack recording the operation type and value, and define your own exception class extending `Exception`.
+
+---
+
+**Tutor tip for the session:** Ask Zi to talk through their approach *before* coding — since fundamentals are solid, focus the session on design decisions (data structure choice, edge cases, generics syntax) rather than syntax debugging. These three exercises deliberately cover **collections + streams**, **recursion + math insight**, and **generics + custom exceptions** to reveal which advanced areas to explore next.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following correctly describes how Java achieves platform independence?
+   A. Java source code is compiled directly into machine code for each platform
+   B. The Java compiler converts source code into bytecode, which is executed by the JVM on any platform
+   C. The JVM compiles source code into machine code before every execution
+   D. Java programs run only on Windows operating systems
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct signature of the main method that serves as the entry point of a standalone Java application?
+   A. public void main(String[] args)
+   B. static void main(int[] args)
+   C. public static void main(String[] args)
+   D. private static void main(String args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: A Java source file named Program.java is compiled successfully. What file is produced, and how is it executed?
+   A. Program.exe, executed directly by the operating system
+   B. Program.java.class, executed by the Java compiler
+   C. Program.class, containing bytecode executed by the JVM
+   D. Program.obj, linked by the Java linker
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: Which of the following statements about Java syntax is FALSE?
+   A. Java statements must end with a semicolon (;)
+   B. Code blocks in Java are enclosed in curly braces { }
+   C. Multi-line comments are enclosed within /* and */
+   D. Single-line comments must begin with the # symbol
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q5 [HARD]: A student writes a Java program and forgets to include a main method in the class. What happens when the program is run?
+   A. The program compiles successfully but fails at runtime with an error indicating the main method is missing
+   B. The program fails to compile with a syntax error
+   C. The program compiles and runs, executing the class fields instead
+   D. The Java compiler automatically generates a default main method
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+==================================================
+
