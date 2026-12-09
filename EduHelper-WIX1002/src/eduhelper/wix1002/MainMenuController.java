@@ -115,7 +115,8 @@ public class MainMenuController {
                 unlockHintLabel.setText("Negotiation unlocked (Test 1 done: "
                         + s.test1score + "/5).");
             } else {
-                unlockHintLabel.setText("Locked: take Test 1 (5 questions) in Test / Diagnostic to unlock negotiation.");
+                unlockHintLabel.setText("Tip: take Test 1 (5 questions) in Test & Diagnostic first - "
+                        + "tutors can only match with students who completed it.");
             }
         } else if (currentUser instanceof Tutor) {
             Tutor t = (Tutor) currentUser;
@@ -246,24 +247,28 @@ public class MainMenuController {
                     + " test1score=" + s.test1score
                     + " test1Done=" + s.test1Done
                     + " -> isTest1Done()=" + s.isTest1Done());*/
-            
+
             if (!s.isTest1Done()) {
-                showAlert("Test Required",
-                        "Please take Test 1 (5 questions) in 'Test / Diagnostic' first.\n"
-                        + "It unlocks tutor matching and records your Pre-Test score.\n\n"
-                        + "(Debug: file says test1Done=" + s.test1Done
-                        + ", test1score=" + s.test1score + ")");
+                showAlert("Not so fast, challenger!",
+                        "EduBuddy says ( ^_^ )/: you haven't taken Test 1 yet!\n\n"
+                        + "Go to 'Test & Diagnostic' and complete the 5-question\n"
+                        + "Pre-Test first. It records your starting level, generates\n"
+                        + "your AI weakness report, and lets tutors match with you.\n\n"
+                        + "It only takes a few minutes - then Find a Tutor opens!");
                 return;
             }
         }
         if (currentUser instanceof Tutor && !tutorVerified()) {
-            showAlert("Verification Required",
-                    "You are registered but not verified yet.\n\n"
-                    + "Go to 'Test / Diagnostic' and complete the 20-question test.\n"
-                    + "- 16+ correct: Standard Tutor (max RM10/hr)\n"
-                    + "- 18+ correct: Gold Tutor (max RM15/hr)\n\n"
-                    + "You can retake the test anytime - even to upgrade from\n"
-                    + "Standard to Gold Tutor later.");
+            showAlert("Almost there! ( ^_^ )/",
+                    "EduBuddy says: your tutor account is created but NOT verified yet.\n\n"
+                    + "How to verify (takes ~10 minutes):\n"
+                    + "  1. Go to 'Test & Diagnostic' on the left\n"
+                    + "  2. Choose your course and start the 20-question test\n"
+                    + "     (30s per BASIC question, 45s per HARD question)\n"
+                    + "  3. Score 16+ correct to become a Standard Tutor (max RM10/hr)\n"
+                    + "     or 18+ to become a Gold Tutor (max RM15/hr)\n\n"
+                    + "Once verified, student offers appear in 'Find a Tutor / Requests'\n"
+                    + "and you can retake the test anytime to upgrade to Gold!");
             return;
         }
         try {
@@ -307,11 +312,11 @@ public class MainMenuController {
         syncCurrentUser();
         // Unverified tutors get a reminder - they have no sessions to review yet.
         if (currentUser instanceof Tutor && !tutorVerified()) {
-            showAlert("Verification Required",
-                    "You are registered but not verified yet.\n\n"
-                    + "Go to 'Test / Diagnostic' and complete the 20-question test\n"
-                    + "(16+ correct = Standard Tutor, 18+ = Gold Tutor).\n"
-                    + "After verification you can accept students and read their reviews here.");
+            showAlert("Almost there! ( ^_^ )/",
+                    "EduBuddy says: Reviews unlock after verification.\n\n"
+                    + "Go to 'Test & Diagnostic' and take the 20-question test\n"
+                    + "(16+ = Standard Tutor, 18+ = Gold Tutor).\n"
+                    + "After that, student offers and their reviews appear here.");
             return;
         }
         try {
@@ -334,6 +339,7 @@ public class MainMenuController {
     void exportReport(ActionEvent event) {
         try {
             userCount = fileManager.loadUsers(users);
+            syncCurrentUser();   // keep currentUser pointing into the fresh array
             sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ReportPage.fxml"));

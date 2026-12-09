@@ -17,8 +17,9 @@ public abstract class Tutor extends User {
     double ratingSum;    //total for all star ratings given
     int ratingCount;     //how many ratings were given
     
-    //passMark: at least score 15 question to become tutor 
-    static int passMark = 15;
+    //passMark: at least score 16 questions to become tutor
+    //16-17 = StandardTutor, 18-20 = GoldTutor
+    static int passMark = 16;
     
     //registration for tutor
     public Tutor(String id, String userName, String pw, String contactInfo)
@@ -45,7 +46,7 @@ public abstract class Tutor extends User {
     public void setDiagnosticResult(int score)throws InvalidInputException{
         if(score <passMark){
             throw new InvalidInputException(
-            "Diagnostic score "+score+" is below 15. Tutor is not qualified.");
+            "Diagnostic score "+score+"/20 is below the pass mark 16. Tutor is not qualified.");
         }
         if (score > 20) {
             throw new InvalidInputException("Diagnostic score cannot be more than 20.");

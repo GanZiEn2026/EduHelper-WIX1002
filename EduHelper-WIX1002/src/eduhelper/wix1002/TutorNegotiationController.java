@@ -14,9 +14,20 @@ public class TutorNegotiationController {
 
     @FXML private ComboBox<String> tutorComboBox;
     @FXML private Label tutorInfoLabel;
+    @FXML private Label studentContextLabel;
+    @FXML private Label matchCountLabel;
+    @FXML private Label estimateLabel;
+    @FXML private VBox buddyContainer;
     @FXML private Button viewProfileBtn;
     @FXML private Label profileTitleLabel;
     @FXML private Label profileLabel;
+    // FB-style profile grid fields (bug 3).
+    @FXML private javafx.scene.control.Label pTierLabel;
+    @FXML private javafx.scene.control.Label pQualLabel;
+    @FXML private javafx.scene.control.Label pCourseLabel;
+    @FXML private javafx.scene.control.Label pModeLabel;
+    @FXML private javafx.scene.control.Label pRateLabel;
+    @FXML private javafx.scene.control.Label pRatingLabel;
     @FXML private Label counterOfferLabel;
     @FXML private Label roundsLeftLabel;
     @FXML private Label statusLabel;
@@ -24,6 +35,8 @@ public class TutorNegotiationController {
     @FXML private TextField offerTextField;
     @FXML private Button makeOfferBtn;
     @FXML private Button acceptCounterBtn;
+    @FXML private javafx.scene.control.TextArea chatArea;
+    @FXML private javafx.scene.control.Label nextStepLabel;
 
     private final Matcher matcher = new Matcher();
     private final AIHelper aiHelper = new AIHelper();
@@ -56,19 +69,31 @@ public class TutorNegotiationController {
             counterOfferLabel.setWrapText(true);
         }
         
-        // Drop the EduBuddy mascot into the page (last child of the VBox).
-        if (tutorComboBox != null && buddy.getParent() == null) {
-            javafx.scene.Parent page = tutorComboBox.getParent();
-            while (page != null && !(page instanceof VBox)) {
-                page = page.getParent();
-            }
-            if (page instanceof VBox) {
-                ((VBox) page).getChildren().add(buddy);
-                buddy.setAction("Get a fair-price tip", () ->
-                        selectedTutor == null
-                        ? "Choose a tutor first, then I'll help you work out a fair hourly offer."
-                        : aiHelper.suggestOffer(student, selectedTutor));
-            }
+        // Place EduBuddy in its own section so it does not interrupt the matching flow.
+        if (buddyContainer != null && buddy.getParent() == null) {
+            buddy.setMaxWidth(Double.MAX_VALUE);
+            buddyContainer.getChildren().setAll(buddy);
+            buddy.setAction("Get a fair-price tip", () ->
+                    selectedTutor == null
+                    ? "Choose a tutor first, then I'll help you work out a fair hourly offer."
+                    : aiHelper.suggestOffer(student, selectedTutor));
+        }
+
+        String course = (student.courseCode == null || student.courseCode.isBlank())
+                ? "Not set" : student.courseCode;
+        String learningMode = (student.teachingMode == null || student.teachingMode.isBlank())
+                ? "Online" : student.teachingMode;
+        if (studentContextLabel != null) {
+            studentContextLabel.setText("Course: " + course
+                    + "    •    Budget: RM" + String.format("%.2f", student.budget) + "/hr"
+                    + "    •    Preferred mode: " + learningMode);
+        }
+
+        if (hoursTextField != null) {
+            hoursTextField.textProperty().addListener((obs, oldValue, newValue) -> updateEstimate());
+        }
+        if (offerTextField != null) {
+            offerTextField.textProperty().addListener((obs, oldValue, newValue) -> updateEstimate());
         }
 
         if (profileLabel != null) {
@@ -94,16 +119,36 @@ public class TutorNegotiationController {
             tutorComboBox.getItems().clear();
             for (Tutor t : matchedTutors) {
                 String tMode = (t.teachingMode == null || t.teachingMode.isEmpty()) ? "Online" : t.teachingMode;
+                String tutorTier = (t instanceof GoldTutor) ? "Gold" : "Standard";
+                String tutorRating = String.format("%.1f", t.getAverageRating());
                 tutorComboBox.getItems().add(
-                    t.userId + " - " + t.name + " (RM" + t.hourlyRate + "/hr | " + tMode + " | Score: " + t.diagnosticScore + ")"
+                    t.name + "  ·  " + tutorTier + "  ·  RM" + String.format("%.2f", t.hourlyRate)
+                    + "/hr  ·  " + tMode + "  ·  " + tutorRating + "/5"
                 );
             }
 
+            if (matchCountLabel != null) {
+                matchCountLabel.setText(matchedTutors.length + " MATCH" + (matchedTutors.length == 1 ? "" : "ES"));
+            }
             tutorComboBox.getSelectionModel().selectFirst();
             startSessionWithTutor(matchedTutors[0]);
 
         } catch (NoTutorFound e) {
-            tutorInfoLabel.setText(e.getMessage());
+            if (matchCountLabel != null) {
+                matchCountLabel.setText("NO MATCHES YET");
+            }
+            tutorInfoLabel.setText(e.getMessage()
+                    + "\n\nWhy this happens: tutors are matched by COURSE + your BUDGET + teaching MODE."
+                    + "\n\nHow to fix it (pick one):"
+                    + "\n  1. Raise your budget slightly in 'My Profile' (tutors charge RM10-15/hr)"
+                    + "\n  2. Change your preferred teaching mode to 'Either' in 'My Profile'"
+                    + "\n  3. Check back later - new tutors register all the time");
+            if (viewProfileBtn != null) {
+                viewProfileBtn.setDisable(true);
+            }
+            if (estimateLabel != null) {
+                estimateLabel.setText("No estimate available until a tutor is selected.");
+            }
             disableNegotiationUI();
         }
     }
@@ -118,6 +163,9 @@ public class TutorNegotiationController {
 
     private void startSessionWithTutor(Tutor tutor) {
         this.selectedTutor = tutor;
+        if (viewProfileBtn != null) {
+            viewProfileBtn.setDisable(false);
+        }
         this.session = findActiveSession(student.userId, tutor.userId);
 
         if (this.session == null) {
@@ -131,7 +179,7 @@ public class TutorNegotiationController {
 
         String baseInfo = "Tutor: " + tutor.name + " | Rate: RM" + String.format("%.2f", tutor.hourlyRate)
                 + "/hr | Mode: " + tutorMode + " (Your pref: " + studentMode + ")";
-        tutorInfoLabel.setText(baseInfo + "\nAI Match: Evaluating compatibility...");
+        tutorInfoLabel.setText(baseInfo + "\nMatch insight: Checking course and learning-mode fit...");
 
         boolean topicMatched = tutor.courseCode != null
                 && tutor.courseCode.equalsIgnoreCase(student.courseCode);
@@ -147,13 +195,14 @@ public class TutorNegotiationController {
         };
         matchTask.setOnSucceeded(e -> {
             if (this.selectedTutor == tutor) {
-                tutorInfoLabel.setText(baseInfo + "\nAI Match: " + matchTask.getValue());
+                tutorInfoLabel.setText(baseInfo + "\nMatch insight: " + matchTask.getValue());
             }
         });
         new Thread(matchTask).start();
 
         hoursTextField.setText(String.valueOf(session.hours));
-        roundsLeftLabel.setText("Rounds Left: " + session.getRoundsLeft());
+        roundsLeftLabel.setText("Rounds left: " + session.getRoundsLeft());
+        updateEstimate();
 
         
         // EduBuddy comments on the new tutor selection.
@@ -172,27 +221,46 @@ public class TutorNegotiationController {
         }
 
         if (session.status.equals("ACCEPTED")) {
-            statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
+            offerTextField.setText(String.format("%.2f", session.agreedPrice));
+            statusLabel.setText("Accepted · Total: RM" + String.format("%.2f", session.getTotalCost()));
             counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", session.agreedPrice) + "/hr!"
                     + "\nTutor Contact (" + tutor.name + "): " + tutor.contact + " [" + tutorMode + "]");
             disableNegotiationUI();
         } else if (session.isPendingTutor()) {
-            statusLabel.setText("Status: Waiting for Tutor's reply...");
+            offerTextField.setText(String.format("%.2f", session.agreedPrice));
+            statusLabel.setText("Waiting for tutor reply");
             counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", session.agreedPrice) + "/hr");
             disableNegotiationUI();
         } else if (session.isPendingStudent()) {
             latestCounter = session.agreedPrice;
-            statusLabel.setText("Status: Tutor Countered (Your Turn)");
+            offerTextField.setText(String.format("%.2f", latestCounter));
+            statusLabel.setText("Tutor countered · Your turn");
             counterOfferLabel.setText("Tutor Counter-Offer: RM" + String.format("%.2f", latestCounter) + "/hr");
             offerTextField.setDisable(false);
             makeOfferBtn.setDisable(false);
             acceptCounterBtn.setDisable(false);
         } else {
-            statusLabel.setText("Status: Ready to Make Offer");
+            statusLabel.setText("Ready to make an offer");
             counterOfferLabel.setText("Tutor Counter-Offer: None yet");
             offerTextField.setDisable(false);
             makeOfferBtn.setDisable(false);
             acceptCounterBtn.setDisable(true);
+        }
+
+        // Conversation view: show the chat so far + what happens next.
+        updateConversationView();
+    }
+
+    // Bug 2: refreshes the chat-style negotiation log and the
+    // "what happens next" guide so the student always knows the state.
+    private void updateConversationView() {
+        if (chatArea != null && session != null) {
+            chatArea.setText(session.getChatLog());
+            // Scroll to the latest message.
+            chatArea.setScrollTop(Double.MAX_VALUE);
+        }
+        if (nextStepLabel != null && session != null) {
+            nextStepLabel.setText("What happens next: " + session.getNextStepGuide(true));
         }
     }
 
@@ -221,19 +289,27 @@ public class TutorNegotiationController {
         Tutor t = selectedTutor;
         String tutorMode = (t.teachingMode == null || t.teachingMode.isEmpty()) ? "Online" : t.teachingMode;
 
+        // Bug 3: fill the FB-style profile grid (aligned label/value rows).
         String tier = (t instanceof GoldTutor) ? "GOLD TUTOR (max RM15/hr)"
                                              : "STANDARD TUTOR (max RM10/hr)";
         profileTitleLabel.setText("Tutor Profile: " + t.name + " (" + t.userId + ")");
 
-        StringBuilder sb = new StringBuilder();
-        sb.append("Tier           : ").append(tier).append("\n");
-        sb.append("Qualification  : ").append(t.diagnosticScore).append("/20 diagnostic score\n");
-        sb.append("Course         : ").append(t.courseCode).append("\n");
-        sb.append("Teaching mode  : ").append(tutorMode).append("\n");
-        sb.append("Hourly rate    : RM").append(t.hourlyRate).append("/hr\n");
-        sb.append("Rating         : ").append(String.format("%.1f", t.getAverageRating()))
-          .append("/5 from ").append(t.ratingCount).append(" review(s)\n");
+        if (pTierLabel != null) {
+            pTierLabel.setText(tier);
+            pQualLabel.setText(t.diagnosticScore + "/20 diagnostic score"
+                    + (t.diagnosticScore >= 18 ? " - top tier!" : ""));
+            pCourseLabel.setText(t.courseCode);
+            pModeLabel.setText(tutorMode);
+            pRateLabel.setText("RM" + String.format("%.2f", t.hourlyRate) + "/hr"
+                    + (t.hourlyRate <= student.budget
+                        ? " (within your RM" + String.format("%.0f", student.budget) + " budget)"
+                        : " (above your RM" + String.format("%.0f", student.budget) + " budget!)"));
+            pRatingLabel.setText(String.format("%.1f", t.getAverageRating()) + "/5 from "
+                    + t.ratingCount + " review(s)");
+        }
 
+        // Written reviews go into the reviews-only label below the grid.
+        StringBuilder sb = new StringBuilder();
         java.io.File f = new java.io.File("reviews.txt");
         int reviewCount = 0;
         if (f.exists()) {
@@ -245,8 +321,8 @@ public class TutorNegotiationController {
                     String[] parts = line.split("\\|");
                     if (parts.length >= 5 && parts[1].equals(t.userId)) {
                         reviewCount++;
-                        sb.append("  \"").append(parts[3]).append("\" (")
-                          .append(parts[2]).append("/5 stars, session ").append(parts[4]).append(")\n");
+                        sb.append("\"").append(parts[3]).append("\"  -  ")
+                          .append(parts[2]).append("/5 stars (session ").append(parts[4]).append(")\n");
                     }
                 }
                 sc.close();
@@ -282,10 +358,13 @@ public class TutorNegotiationController {
 
             int roundsLeft = session.getRoundsLeft();
             session.sendOfferToTutor(offer, hrs, roundsLeft);
+            // Add the offer to the conversation log.
+            session.logStudentOffer(student, offer, hrs);
 
-            statusLabel.setText("Status: Sent to Tutor (Waiting for reply)");
+            statusLabel.setText("Offer sent · Waiting for reply");
             counterOfferLabel.setText("Your Offer: RM" + String.format("%.2f", offer) + "/hr");
             disableNegotiationUI();
+            updateConversationView();
             saveOrUpdateSession();
 
         } catch (NumberFormatException e) {
@@ -300,12 +379,15 @@ public class TutorNegotiationController {
             return;
         }
         session.acceptSession(latestCounter, parseHours());
+        // Add the acceptance to the conversation log.
+        session.logStudentAccept(student);
         String tutorMode = (selectedTutor.teachingMode == null || selectedTutor.teachingMode.isEmpty())
                 ? "Online" : selectedTutor.teachingMode;
-        statusLabel.setText("Status: ACCEPTED | Total: RM" + String.format("%.2f", session.getTotalCost()));
+        statusLabel.setText("Accepted · Total: RM" + String.format("%.2f", session.getTotalCost()));
         counterOfferLabel.setText("Deal locked at RM" + String.format("%.2f", latestCounter) + "/hr!"
                 + "\nTutor Contact (" + selectedTutor.name + "): " + selectedTutor.contact + " [" + tutorMode + "]");
         disableNegotiationUI();
+        updateConversationView();
         saveOrUpdateSession();
     }
 
@@ -315,6 +397,55 @@ public class TutorNegotiationController {
             return (h > 0) ? h : 1;
         } catch (Exception e) {
             return 1;
+        }
+    }
+
+    /** Keeps a simple cost preview in sync with the student's inputs. */
+    private void updateEstimate() {
+        if (estimateLabel == null || selectedTutor == null) {
+            return;
+        }
+
+        int hours;
+        try {
+            hours = Integer.parseInt(hoursTextField.getText().trim());
+            if (hours <= 0) {
+                estimateLabel.setText("Enter at least 1 hour to preview your session total.");
+                return;
+            }
+        } catch (Exception ex) {
+            estimateLabel.setText("Enter a valid number of hours to preview your session total.");
+            return;
+        }
+
+        double rate = selectedTutor.hourlyRate;
+        String typedOffer = offerTextField.getText().trim();
+        if (!typedOffer.isEmpty()) {
+            try {
+                rate = Double.parseDouble(typedOffer);
+                if (rate <= 0) {
+                    estimateLabel.setText("Enter an hourly offer greater than RM0.00.");
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                estimateLabel.setText("Enter a valid RM amount to preview your session total.");
+                return;
+            }
+        }
+
+        double total = rate * hours;
+        String rateSource = typedOffer.isEmpty() ? "asking rate" : "entered rate";
+        if (rate > selectedTutor.getMaxAllowedRate()) {
+            estimateLabel.setText("RM" + String.format("%.2f", total) + " estimated total  ·  "
+                    + String.format("RM%.2f/hr", rate) + " is above this tutor's tier cap of "
+                    + String.format("RM%.2f/hr", selectedTutor.getMaxAllowedRate()) + ".");
+        } else if (rate > student.budget) {
+            estimateLabel.setText("RM" + String.format("%.2f", total) + " estimated total  ·  "
+                    + String.format("RM%.2f/hr", rate) + " is above your "
+                    + String.format("RM%.2f/hr", student.budget) + " budget.");
+        } else {
+            estimateLabel.setText("RM" + String.format("%.2f", total) + " estimated total  ·  "
+                    + String.format("RM%.2f/hr", rate) + " × " + hours + " hour(s) (" + rateSource + ").");
         }
     }
 

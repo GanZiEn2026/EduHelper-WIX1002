@@ -69,6 +69,11 @@ public class Student extends User {
     public boolean isTest1Done(){
         return test1Done || test1score > 0;
     }
-    
-    
+
+    // Bug 1: called when a session COMPLETES. Clears the round so the
+    // student can start a fresh one (new Test 1 -> new match -> new session).
+    // The completed session keeps the old scores in its own record.
+    public void resetRound(){
+        test1Done = false;
+    }
 }

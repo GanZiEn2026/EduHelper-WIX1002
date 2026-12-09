@@ -5,6 +5,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -61,6 +62,12 @@
             <Button fx:id="rejectOfferBtn" onAction="#handleRejectOffer" prefHeight="35.0" prefWidth="140.0" styleClass="danger" text="Decline Request" />
          </children>
       </HBox>
+
+      <!-- Conversation log (bug 2): every offer / counter / accept in order -->
+      <Label text="NEGOTIATION CONVERSATION" styleClass="card-kicker" />
+      <TextArea fx:id="chatArea" editable="false" prefHeight="140.0" wrapText="true" styleClass="chat-area"
+                text="(No messages yet.)" />
+      <Label fx:id="nextStepLabel" text="What happens next: select a request above." styleClass="next-step-label" wrapText="true" />
 
       <!-- Contact exchange (shown after the deal is ACCEPTED, step 7) -->
       <Separator prefWidth="200.0" />
