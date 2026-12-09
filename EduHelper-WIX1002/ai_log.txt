@@ -1976,3 +1976,312 @@ Q5 [EASY]: Which comment syntax is used for a multi-line comment in Java?
 
 ==================================================
 
+==================================================
+STUDENT: Ali (S008)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Peer Tutor Report: Diagnostic Quiz Results for Ali
+
+**Topic:** Java Compilation Basics *(topic field was blank; inferred from question content)*
+
+**Key Result:** Ali missed the question "What does the Java compiler (javac) produce from a .java source file?" — answered A, correct answer was B.
+
+## Summary of Conceptual Weaknesses & Tutoring Priorities
+
+- **Confusion about what javac actually does:** Ali likely conflated compilation with execution. The correct answer (B) is that javac produces **bytecode** (a .class file), not an executable or directly runnable output. Ali's answer (A) suggests they may believe Java compiles directly to machine code (like C/C++) or that the compiler *runs* the program — a common misconception. Start tutoring by contrasting the source code → bytecode → JVM execution pipeline.
+
+- **Weak understanding of the JVM's role and platform independence:** Since the confusion centers on compilation output, Ali may not yet grasp *why* Java uses an intermediate bytecode layer. The tutor should explain that the JVM interprets/JIT-compiles the .class file at runtime, which is what makes Java "write once, run anywhere" — this gives the correct answer conceptual meaning rather than just memorization.
+
+- **Possible gaps in basic toolchain mechanics:** Missing this foundational question suggests Ali may be unfamiliar with the two-step workflow (`javac MyClass.java` → `java MyClass`) and the distinction between compile-time and runtime errors. The tutor should demonstrate a hands-on compile-and-run example early on, since this misconception will compound when debugging errors later in the course.
+
+**Recommended first focus:** Walk through the full Java build-and-run pipeline (source → compiler → bytecode → JVM) with a live demo, then verify understanding by asking Ali to predict what files appear after each step.
+
+AI Session Prep (For Tutor):
+# Hands-On Exercises for Ali's Tutoring Session
+
+**Goal:** Reinforce the source → bytecode → JVM pipeline and the two-step compile/run workflow.
+
+---
+
+### Exercise 1: "Watch the Files Appear"
+Have Ali create this in a file called `Greeter.java`, then **before running anything**, predict which file(s) will exist after each command:
+
+```java
+public class Greeter {
+    public static void main(String[] args) {
+        System.out.println("Compiled and running!");
+    }
+}
+```
+
+Run `javac Greeter.java` — check the folder. Then run `java Greeter` — check again.
+
+> 💡 **Hint:** javac creates a new file with a different extension; `java` runs it but creates nothing.
+
+---
+
+### Exercise 2: "Break It Two Different Ways"
+Give Ali two versions of the same program and ask which error appears at **compile time** vs. **runtime**, and *how they'd find out* (which command fails?):
+
+```java
+// Version A
+public class Oops {
+    public static void main(String[] args) {
+        System.out.println("Hello")
+    }
+}
+```
+
+```java
+// Version B
+public class Oops2 {
+    public static void main(String[] args) {
+        int[] nums = new int[3];
+        System.out.println(nums[5]);
+    }
+}
+```
+
+> 💡 **Hint:** Try compiling each — the one that *compiles fine but crashes when run* is the runtime error.
+
+---
+
+### Exercise 3: "Prove It's Not Machine Code"
+Have Ali open `Greeter.class` in a text editor and describe what they see, then answer: *"Why can this same file run unchanged on Windows and Linux?"*
+
+> 💡 **Hint:** It's readable-ish gibberish for the *JVM*, not for any specific CPU — who reads it on each platform?
+
+---
+
+**Wrap-up check:** Ask Ali to redraw the pipeline from memory (`MyClass.java` → ? → ?) and label where the compiler stops and the JVM starts.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of a compiled Java class file?
+   A. .java
+   B. .class
+   C. .jvm
+   D. .bytecode
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which method serves as the entry point of every standalone Java application?
+   A. void start(String[] args)
+   B. public void main()
+   C. public static void main(String[] args)
+   D. static void run(String args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What does the Java compiler (javac) produce from a .java source file?
+   A. Machine code specific to the operating system
+   B. Bytecode executed by the JVM
+   C. An executable .exe file
+   D. An interpreted script
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q4 [MEDIUM]: How are multi-line comments written in Java?
+   A. Using // at the start of each line
+   B. Enclosed between /* and */
+   C. Enclosed between <!-- and -->
+   D. Enclosed between # and #
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q5 [HARD]: What does Java's "platform independence" (Write Once, Run Anywhere) mean?
+   A. Java code compiles directly to machine code for every OS
+   B. The JVM executes the same bytecode on any operating system
+   C. Java programs can only run on one platform
+   D. Java source code is interpreted directly without compilation
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Ali (S008)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Ali scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Here are 3 hands-on exercises for Ali's peer tutoring session. Since Ali scored 100% on General Java, these focus on deeper problem-solving rather than basic syntax:
+
+## Exercise 1: Word Frequency Analyzer
+Write a program that reads a sentence, then counts and prints how often each word appears (case-insensitive), sorted from most to least frequent.
+
+**Hint:** Think about `String.split()`, `Map<String, Integer>`, and how you might sort map entries by value.
+
+## Exercise 2: Prime Factorization with a Twist
+Write a method that takes an integer `n` and prints its prime factorization (e.g., `60 = 2 × 2 × 3 × 5`). Then extend it to handle negative numbers and `0` gracefully without crashing.
+
+**Hint:** Repeatedly divide by the smallest factor that divides evenly — and decide what "gracefully" means (exception or return value?).
+
+## Exercise 3: Digit Sum until Single Digit
+Write a recursive method that repeatedly sums the digits of a number until only one digit remains (e.g., `9875 → 9+8+7+5 = 29 → 2+9 = 11 → 1+1 = 2`). Do it **without** converting to a String.
+
+**Hint:** `n % 10` gives the last digit, `n / 10` removes it — recursion handles the rest.
+
+**Tutor tip:** Start with Exercise 2 or 3 since they test algorithmic thinking; use Exercise 1 as a chance to introduce/discuss Java Collections if Ali hasn't seen `Map` sorting before.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which component compiles Java source code (.java files) into bytecode (.class files)?
+   A. The Java Virtual Machine (JVM)
+   B. The Java Compiler (javac)
+   C. The Java Runtime Environment (JRE)
+   D. The Java Debugger (jdb)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct signature of the entry point of every standalone Java application?
+   A. public void main(String[] args)
+   B. static void main(String args)
+   C. public static void main(String[] args)
+   D. public static main(String args[])
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What does the "Write Once, Run Anywhere" capability of Java refer to?
+   A. Java source code can be executed directly without compilation
+   B. Java bytecode can run on any platform that has a JVM
+   C. Java programs automatically translate themselves into machine code
+   D. Java code only needs to be compiled once per operating system
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is a multi-line comment in Java?
+   A. // This is a comment
+   B. /* This is a comment */
+   C. # This is a comment
+   D. <!-- This is a comment -->
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q5 [HARD]: Consider the statement: int result = 7 / 2; What is the value stored in result and why?
+   A. 3.5, because / performs floating-point division by default
+   B. 3, because integer division truncates the decimal part
+   C. 4, because / rounds to the nearest integer
+   D. 0, because 2 cannot divide 7 evenly in integer arithmetic
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Ali (S008)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 2 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Quiz Summary — Java Fundamentals
+
+**Student:** Ali | **Topic:** Java Basics (main method, data types, casting)
+
+## Key Conceptual Weaknesses
+
+- **Misunderstanding of the `main` method's structure and requirements (Q1):** Ali does not have a firm grasp of the required signature `public static void main(String[] args)` and what each component means (why it must be `static`, why it takes a `String[]` parameter). This is foundational — the tutor should start here, since errors at the entry point prevent any program from compiling and running, and it signals shaky understanding of `static` vs. instance context.
+
+- **Confusion between primitive types and reference types (Q2):** Ali could not correctly distinguish Java's eight primitives (`int`, `double`, `char`, `boolean`, etc.) from reference/object types like `String`. This is a common and consequential misconception, since it affects memory model understanding, default values, mutability, and how comparisons (`==` vs. `.equals()`) behave. A quick review with a visual chart separating primitives from reference types would help.
+
+- **Incomplete understanding of type casting and narrowing conversion (Q3):** Ali missed that `(int) 9.75` truncates (does **not round**) to `9`, and that converting a `double` to an `int` is a **narrowing (explicit) cast** requiring the cast operator because precision is lost. This suggests Ali may be conflating implicit widening (safe) with explicit narrowing (lossy), and may expect rounding behavior instead of truncation.
+
+## Recommended Tutoring Priority
+
+1. **First:** The `main` method signature — quick to fix, unblocks everything else.
+2. **Second:** Primitive vs. reference types — a structural concept that recurs throughout Java.
+3. **Third:** Casting rules (truncation vs. rounding; widening vs. narrowing) — reinforce with 2–3 hands-on tracing exercises like the one missed.
+
+A short live-coding session covering all three, where Ali predicts output before running each snippet, would efficiently confirm whether the misconceptions are resolved.
+
+AI Session Prep (For Tutor):
+Here are 3 hands-on exercises for the tutor's 1-on-1 session with Ali, one for each weakness area, in recommended priority order.
+
+---
+
+## Exercise 1 — Fix the Entry Point (`main` method signature)
+
+Give Ali this broken program and have him **find and fix all three errors** without compiling first, then run it to verify:
+
+```java
+public class Greeter {
+    public void Main(string[] args) {
+        system.out.println("Hello, Ali!");
+    }
+}
+```
+
+> **Hint:** Compare each piece against the required signature `public static void main(String[] args)` — capitalization and class-qualification both matter, and ask yourself why `static` lets the JVM call this without an object.
+
+*(Errors planted: missing `static`, `Main` capitalization, `string` lowercase, and `system` not `System`.)*
+
+---
+
+## Exercise 2 — Sort the Types (primitives vs. reference types)
+
+Have Ali draw a two-column table and sort these into **primitive** vs. **reference**, then write a tiny snippet proving that `String` behaves differently from `char`:
+
+```java
+String a = "hi";
+String b = new String("hi");
+char c = 'h';
+char d = 'h';
+// Predict: (a == b) ? (c == d) ?
+```
+
+> **Hint:** Only eight types live on the stack as raw values; everything else (including `String`) is an object, so `==` compares memory references, not contents.
+
+---
+
+## Exercise 3 — Predict, Then Run (casting: truncation, widening, narrowing)
+
+Have Ali **write his predicted output on paper first**, then run the snippet and explain any mismatch:
+
+```java
+double price = 9.75;
+int whole = (int) price;
+double back = whole;
+int rounded = (int) (price + 0.5);
+
+System.out.println(whole);
+System.out.println(back);
+System.out.println(rounded);
+```
+
+> **Hint:** Narrowing to `int` chops off the decimal part (it never rounds), while widening back to `double` is automatic and lossless — watch what happens to the `.75`.
+
+---
+
+**Suggested session flow:** for each exercise, have Ali commit to a prediction *before* compiling — the gap between prediction and actual output is exactly where the tutoring conversation should happen. If he nails Exercise 3 including the `9.75 → 9` truncation, the casting misconception is resolved.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of the bytecode produced after compiling a Java source file with javac?
+   A. .java
+   B. .class
+   C. .bytecode
+   D. .jvm
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [MEDIUM]: Which of the following statements about the main method in a standalone Java application is TRUE?
+   A. It must be declared as public void main(String[] args)
+   B. It is optional if a constructor is defined
+   C. Its signature is public static void main(String[] args)
+   D. It must return an int exit code to the JVM
+   Student Answer: A | Correct Answer: C (WRONG)
+
+Q3 [MEDIUM]: What is the output of the following code? int result = 7 / 2; System.out.println(result);
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [HARD]: Which of the following is NOT a primitive data type in Java?
+   A. char
+   B. float
+   C. String
+   D. boolean
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q5 [HARD]: Given double d = 9.75; and int i = (int) d; what is the value of i and what type of casting is this?
+   A. 10, widening casting
+   B. 9, narrowing casting that truncates the decimal
+   C. 9.75, implicit casting
+   D. 10, narrowing casting that rounds up
+   Student Answer: A | Correct Answer: B (WRONG)
+
+==================================================
+

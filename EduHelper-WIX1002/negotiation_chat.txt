@@ -13,3 +13,11 @@
 [Zi (Student)] I would like 1 hour(s) of tutoring at RM9.00/hr.
 [Gan Zi En (Tutor)] How about RM9.50/hr instead? That reflects my qualification and rating.
 [Zi (Student)] I would like 1 hour(s) of tutoring at RM9.25/hr.
+### SES010
+[Ali (Student)] I would like 1 hour(s) of tutoring at RM8.00/hr.
+[See Jing Xian (Tutor)] How about RM10.00/hr instead? That reflects my qualification and rating.
+[Ali (Student)] I would like 1 hour(s) of tutoring at RM9.00/hr.
+[See Jing Xian (Tutor)] Deal! RM9.00/hr works for me. See you in class!
+### SES011
+[Ali (Student)] I would like 1 hour(s) of tutoring at RM6.00/hr.
+[See Jing Xian (Tutor)] Sorry, I can't take this session at the moment.
