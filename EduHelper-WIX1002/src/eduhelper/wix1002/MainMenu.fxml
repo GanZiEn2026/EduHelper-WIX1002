@@ -38,7 +38,7 @@
             <Label styleClass="sidebar-kicker" text="YOUR LEARNING SPACE" />
             <Button fx:id="profileButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openProfile" prefHeight="46.0" styleClass="nav-button" text="  My Profile" />
             <Button fx:id="testButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openDiagnosisTest" prefHeight="46.0" styleClass="nav-button" text="  Test &amp; Diagnostic" />
-            <Button fx:id="tutorButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="46.0" styleClass="nav-button" text="  Find / Manage Tutor" />
+            <Button fx:id="tutorButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="46.0" styleClass="nav-button" text="  Find a Tutor / Requests" />
             <Button fx:id="reviewButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openReviewPage" prefHeight="46.0" styleClass="nav-button" text="  Sessions &amp; Reviews" />
             <Button fx:id="reportButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#exportReport" prefHeight="46.0" styleClass="nav-button" text="  Transaction History" />
             <Region VBox.vgrow="ALWAYS" />

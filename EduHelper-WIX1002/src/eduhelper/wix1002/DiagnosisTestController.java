@@ -178,31 +178,39 @@ public class DiagnosisTestController {
     @FXML
     void startQuiz(ActionEvent event) {
         // NEW RULE for students: Test 1 (Pre-Test) can only be taken ONCE.
-        // A student who already completed it moves on to Post-Test 2, and
-        // after both tests are done there are no more attempts.
+        // Test 2 (Post-Test) is only unlocked AFTER the student completes a
+        // negotiation with a tutor (a session with status ACCEPTED or later).
+        // Trying Test 2 early shows a friendly tips popup.
         if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
-            /*if (s.isTest1Done() && s.test1score == 0 && !sTest1Finished) {
-                // Edge case: flag set but score 0 - treat as Test 1 done via flag.
-            }
-            if (s.test1score > 0 && s.test2score > 0) {*/
-            // Both tests done (flag + both scores recorded) - no more attempts.
-            if (s.isTest1Done() && s.test1score > 0 && s.test2score > 0) {
+
+            boolean hasSession = hasAcceptedSession(s);
+
+            // Both tests done within this round - no more attempts.
+            // (The round resets automatically when a session COMPLETES.)
+            if (s.isTest1Done() && s.test2score > 0 && hasSession) {
                 Alert done = new Alert(Alert.AlertType.INFORMATION,
                         "You have completed both Pre-Test 1 (" + s.test1score + "/5) "
-                        + "and Post-Test 2 (" + s.test2score + "/5).\n"
-                        + "Check 'Transaction History' for receipts, and ask EduBuddy "
-                        + "on the history page whether you are exam-ready!");
+                        + "and Post-Test 2 (" + s.test2score + "/5).\n\n"
+                        + "This learning round is complete! Complete + rate the session\n"
+                        + "in 'Sessions & Reviews' to reset your scores and start a\n"
+                        + "fresh round with a new Test 1.");
                 done.showAndWait();
                 return;
             }
-            /*if (s.isTest1Done() && s.test1score > 0 && s.test2score == 0) {
-                // Good - this attempt will be Post-Test 2. Confirm to the user.*/
-            if (s.isTest1Done() && s.test2score == 0) {
-                if (weaknessLabel != null) {
-                    weaknessLabel.setText("Post-Test 2 mode: this attempt records your "
-                            + "Post-Lesson score (Pre-Test was " + s.test1score + "/5).");
-                }
+
+            // Test 1 taken but no ACCEPTED session yet -> Test 2 is blocked.
+            if (s.isTest1Done() && !hasSession) {
+                Alert wait = new Alert(Alert.AlertType.WARNING,
+                        "EduBuddy says ( ^_^ )/: Test 2 comes AFTER your tutoring class!\n\n"
+                        + "Your next steps:\n"
+                        + "  1. Open 'Find a Tutor / Requests' and pick a tutor\n"
+                        + "  2. Send an offer and agree on a price with them\n"
+                        + "  3. Attend your tutoring session\n"
+                        + "  4. Come back here and take Test 2 to measure how much you improved!\n\n"
+                        + "That way we can show you exactly how much you learned ( ^_^ )b");
+                wait.showAndWait();
+                return;
             }
         }
 
@@ -280,6 +288,22 @@ public class DiagnosisTestController {
         });
 
         new Thread(fetchTask).start();
+    }
+
+    // True if this student has at least one session that reached ACCEPTED
+    // (or further, like COMPLETED). Test 2 is only allowed after that.
+    private boolean hasAcceptedSession(Student s) {
+        Session[] sessions = new Session[100];
+        FileManager fm = (fileManager != null) ? fileManager : new FileManager();
+        int count = fm.loadSessions(sessions, users, userCount);
+        for (int i = 0; i < count; i++) {
+            Session se = sessions[i];
+            if (se.student != null && se.student.userId.equals(s.userId)
+                    && (se.status.equals("ACCEPTED") || se.status.equals("COMPLETED"))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void finishQuiz() {

@@ -164,10 +164,12 @@ public class ReviewPageController {
         }
 
         try {
-            // COMPLETED status + tutor's average rating is updated inside.
-            selectedSession.completeSession(stars);
-            // Make sure the session stores the latest test scores.
+            // Store the test scores on the session record FIRST (before the
+            // reset in completeSession clears the student's round).
             selectedSession.recordTestScores(s.test1score, s.test2score);
+            // COMPLETED status + tutor's average rating + student round reset
+            // (fresh start for the next session) happen inside.
+            selectedSession.completeSession(stars);
 
             String writtenReview = reviewField.getText().trim();
             // Save the written review into reviews.txt (one line per review).
@@ -176,16 +178,22 @@ public class ReviewPageController {
             fileManager.saveSessions(sessions, sessionCount);
             fileManager.saveUsers(users, userCount);
 
+            // The session keeps the score record; the student's round is reset.
+            int pre = selectedSession.test1Score;
+            int post = selectedSession.test2Score;
+
             String completionHeader = "Session " + selectedSession.sessionId + " COMPLETED!\n"
                     + "You rated " + selectedSession.tutor.name + " " + stars + "/5 stars.\n"
                     + "Tutor's new average rating: " + String.format("%.1f", selectedSession.tutor.getAverageRating()) + "/5\n"
-                    + "Improvement: " + (s.test2score - s.test1score) + " points.";
+                    + "Improvement: " + (post - pre) + " points.\n\n"
+                    + "This learning round is done - your test scores have been reset,\n"
+                    + "so you can take a new Test 1 and start a fresh session anytime!";
 
             resultLabel.setText(completionHeader + "\n\nGenerating AI Session Recap...");
             completeBtn.setDisable(true);
 
             String topic = (s.topic == null || s.topic.isEmpty()) ? "WIX1002" : s.topic;
-            String recapNotes = "Pre-Test 1: " + s.test1score + "/5, Post-Test 2: " + s.test2score + "/5. "
+            String recapNotes = "Pre-Test 1: " + pre + "/5, Post-Test 2: " + post + "/5. "
                     + (writtenReview.isEmpty() ? "Completed 1-on-1 tutoring session." : "Session notes: " + writtenReview);
 
             Task<String> recapTask = new Task<>() {
