@@ -150,14 +150,11 @@ public class Session {
     // tutor both see the full history, even after closing the app - it
     // works like a real chat dialog box shared between the two sides.
     private StringBuilder chat = new StringBuilder();
-    private boolean chatLoaded = false;
 
     // Loads this session's saved conversation from the shared chat file.
+    // NOTE: called on EVERY getChatLog() and log() call - never cached -
+    // so each side always sees the newest messages the other side wrote.
     private void loadChat() {
-        if (chatLoaded) {
-            return;   // already loaded for this object
-        }
-        chatLoaded = true;
         java.io.File f = new java.io.File("negotiation_chat.txt");
         if (!f.exists()) {
             return;
@@ -297,7 +294,6 @@ public class Session {
     // Restores the log after loading a session from file.
     public void restoreChat(String saved) {
         chat = new StringBuilder(saved == null ? "" : saved);
-        chatLoaded = true;
     }
 
     // Builds the "what happens next" guide for the CURRENT side.
