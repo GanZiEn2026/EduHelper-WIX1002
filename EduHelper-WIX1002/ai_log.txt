@@ -1876,3 +1876,103 @@ Q5 [HARD]: Which statement best explains the role of the Java Virtual Machine (J
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Summary — Student Zi
+**Topic:** Java Virtual Machine (JVM) and Java Execution Model
+
+## Key Findings
+
+- **Confusion between bytecode and machine code:** The student likely selected "machine/native code" (B) instead of "bytecode" (C), indicating they believe the JVM directly executes hardware-level machine code. This is the core misconception to address: the JVM is an *interpreter/executor of bytecode*, and machine code is only produced later (e.g., by the JIT compiler, and only as an optimization, not as the direct input).
+
+- **Incomplete understanding of the compilation pipeline:** The "Write Once, Run Anywhere" property exists precisely *because* Java compiles to platform-independent bytecode, with each platform's JVM translating it locally. The student's answer suggests they don't yet see how the two-stage model (source → bytecode → JVM) decouples Java programs from any specific operating system or hardware.
+
+- **Recommended tutoring priority:** Start with a concrete walkthrough of the pipeline — `.java` → `javac` → `.class` (bytecode) → JVM → (optionally JIT-compiled machine code) — and contrast it with languages compiled straight to native code (like C). A quick demo of running the *same* `.class` file on two different operating systems would make the abstraction tangible. Defer JIT/HotSpot details until the bytecode concept is solid, since premature focus on "compilation to machine code" may be what caused the error in the first place.
+
+AI Session Prep (For Tutor):
+Here are 3 hands-on exercises for the tutor's 1-on-1 session with Student Zi, targeting the bytecode vs. machine code misconception directly.
+
+---
+
+## Exercise 1: "Inspect the Artifact" (Reveal that `.class` ≠ machine code)
+
+**Task:** Write a tiny program `Hello.java`, compile it, then open `Hello.class` in a hex/text viewer:
+
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("hello");
+    }
+}
+```
+
+Run: `javac Hello.java`, then try `cat Hello.class` (or open it in any editor). Ask the student: *"Is this what your CPU eats directly, or is it something else? What evidence in the file supports your claim?"* (Look for the magic number `0xCAFEBABE` at the start.)
+
+**Hint:** Machine code is CPU-specific — check whether you can find readable fragments and a fixed file signature that's the same on *every* platform.
+
+---
+
+## Exercise 2: "Break the Pipeline on Purpose" (Map each stage to an error)
+
+**Task:** Give the student three deliberately broken situations and have them predict *which stage* of `source → javac → .class → JVM` fails for each, before running anything:
+
+1. A `.java` file with `Sistem.out.println("hi");`
+2. A valid `.class` file, but run with `java hello` instead of `java Hello` on a case-sensitive OS
+3. A `.class` file compiled for Java 21, run on a JVM 8 installation (`UnsupportedClassVersionError`)
+
+**Hint:** Compile-time errors mean the compiler rejected your source; a `.class` that exists but won't run is the *JVM's* complaint, not your CPU's.
+
+---
+
+## Exercise 3: "Write Once, Run Anywhere — Prove It" (Same `.class`, two worlds)
+
+**Task:** Compile `Hello.java` on the tutor's machine (e.g., Windows), then email/copy **only the `.class` file** (never the `.java`) to a second environment — the student's laptop (Linux/Mac) or an online sandbox like replit or an in-browser JVM. Run `java Hello` there and verify identical output. Then ask: *"If this were machine code from a C compiler, what would happen if you ran that binary on the other OS?"*
+
+**Hint:** The `.class` file runs on both because each machine has its own JVM doing the platform-specific translation — the file itself never changes.
+
+---
+
+**Suggested session flow:** Exercise 1 → 3 (concept core, ~15 min), then Exercise 2 as a comprehension check. Keep JIT/"compilation to machine code" out of the discussion until the student can confidently say *what the JVM interprets* in Exercise 1.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following best describes Java's level of programming abstraction?
+   A. A low-level machine-dependent language
+   B. A high-level, object-oriented, platform-independent language
+   C. A markup language for web pages
+   D. An assembly language for the JVM
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What file extension is produced when Java source code is compiled by the Java compiler (javac)?
+   A. \.java
+   B. \.class
+   C. \.exe
+   D. \.jvm
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What does the JVM execute directly, enabling Java's "Write Once, Run Anywhere" capability?
+   A. Java source code (.java files)
+   B. Machine code specific to each platform
+   C. Bytecode (.class files)
+   D. HTML documents
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q4 [MEDIUM]: Which of the following is the correct entry point signature for a standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static main(String args[])
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [EASY]: Which comment syntax is used for a multi-line comment in Java?
+   A. // comment here
+   B. # comment here
+   C. <!-- comment here -->
+   D. /\* comment here \*/
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+==================================================
+
