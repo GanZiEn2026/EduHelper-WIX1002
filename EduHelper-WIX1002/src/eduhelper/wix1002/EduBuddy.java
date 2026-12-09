@@ -13,6 +13,9 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
 
 /**
  * A reusable study buddy panel. The mascot gives the student a visual guide,
@@ -63,6 +66,13 @@ public class EduBuddy extends HBox {
         statusLabel.getStyleClass().add("buddy-status");
         Label nameLabel = new Label("EduBuddy");
         nameLabel.getStyleClass().add("buddy-name");
+        
+        // Bug fix: expand button so the user can read long AI answers in a
+        // big popup window instead of scrolling the small bubble.
+        Button expandButton = new Button("Expand");
+        expandButton.getStyleClass().add("secondary-button");
+        expandButton.setOnAction(e -> openExpandedWindow());
+
 
         spinner.setVisible(false);
         spinner.setManaged(false);
@@ -82,7 +92,8 @@ public class EduBuddy extends HBox {
         avatarBox.setAlignment(Pos.CENTER);
         avatarBox.getStyleClass().add("buddy-avatar-wrap");
 
-        HBox actionRow = new HBox(8, spinner);
+        //HBox actionRow = new HBox(8, spinner);
+        HBox actionRow = new HBox(8, spinner, expandButton);
         actionRow.setAlignment(Pos.CENTER_LEFT);
         actionRow.getChildren().add(actionButton);
 
@@ -90,6 +101,36 @@ public class EduBuddy extends HBox {
         copy.getChildren().add(actionRow);
         getChildren().addAll(avatarBox, copy);
     }
+    
+    // Opens the full EduBuddy message in a large read-only window,
+    // so long AI answers are easy to read.
+    private void openExpandedWindow() {
+        Stage popup = new Stage();
+        popup.initModality(Modality.APPLICATION_MODAL);
+        popup.setTitle("EduBuddy - full message");
+
+        Label bigLabel = new Label(bubbleLabel.getText());
+        bigLabel.setWrapText(true);
+        bigLabel.getStyleClass().add("buddy-message");
+        bigLabel.setStyle("-fx-font-size: 15px; -fx-text-fill: #25382f; -fx-padding: 4;");
+
+        Button closeButton = new Button("Close");
+        closeButton.getStyleClass().add("primary-button");
+        closeButton.setOnAction(e -> popup.close());
+
+        VBox layout = new VBox(14, bigLabel, closeButton);
+        layout.setAlignment(Pos.TOP_LEFT);
+        layout.setStyle("-fx-background-color: -color-bg-default; -fx-padding: 18;");
+
+        ScrollPane scroll = new ScrollPane(layout);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        Scene scene = new Scene(scroll, 640, 520);
+        popup.setScene(scene);
+        popup.show();
+    }
+
 
     /** Show a message from the mascot without making an AI call. */
     public void say(String message) {
