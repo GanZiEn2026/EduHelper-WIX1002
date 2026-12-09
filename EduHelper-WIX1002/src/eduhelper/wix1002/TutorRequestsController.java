@@ -32,7 +32,7 @@ public class TutorRequestsController {
     
     // EduBuddy mascot - announces each request with a friendly voice.
     private final EduBuddy buddy = new EduBuddy(
-            "Hi tutor! I'm EduBuddy ( ^_^ )/ Select a request and I'll brief you on the student.");
+            "Hi, I'm EduBuddy. Select a request and I'll summarise the key details for you.");
 
     private Session[] tutorRequests;
     private int requestCount = 0;
@@ -51,8 +51,28 @@ public class TutorRequestsController {
         // Drop EduBuddy into the page (last child of the VBox).
         if (requestComboBox != null && buddy.getParent() == null) {
             javafx.scene.Parent page = requestComboBox.getParent();
+            while (page != null && !(page instanceof VBox)) {
+                page = page.getParent();
+            }
             if (page instanceof VBox) {
                 ((VBox) page).getChildren().add(buddy);
+                buddy.setAction("Prepare practice exercises", () -> {
+                    if (selectedSession == null || selectedSession.student == null) {
+                        return "Select a student request first, then I can prepare a few practice activities.";
+                    }
+                    Student student = selectedSession.student;
+                    String course = (student.courseCode == null || student.courseCode.isEmpty())
+                            ? "WIX1002" : student.courseCode;
+                    String topic = (student.topic == null || student.topic.isEmpty())
+                            ? "General Java" : student.topic;
+                    String weakness = (student.userId.equals(AppContext.lastWeaknessStudentId)
+                            && AppContext.lastWeaknessSummary != null
+                            && !AppContext.lastWeaknessSummary.isEmpty())
+                            ? AppContext.lastWeaknessSummary
+                            : "The student's Pre-Test score was " + student.test1score
+                                    + "/5. Focus on the topic " + topic + " and include short hints.";
+                    return aiHelper.generateSessionPrep(course, topic, weakness);
+                });
             }
         }
 

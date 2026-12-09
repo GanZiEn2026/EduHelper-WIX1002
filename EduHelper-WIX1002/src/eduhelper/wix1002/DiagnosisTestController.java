@@ -11,6 +11,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
+import javafx.scene.control.ProgressBar;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
@@ -40,6 +41,7 @@ public class DiagnosisTestController {
     @FXML private ToggleGroup optionsGroup;
     @FXML private Button nextButton;
     @FXML private Label progressLabel;
+    @FXML private ProgressBar quizProgressBar;
     @FXML private javafx.scene.control.Label timerLabel;
 
     // Data & Session State
@@ -161,7 +163,9 @@ public class DiagnosisTestController {
             weaknessLabel.setText(status);
         } else if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
-            boolean takingPostTest = s.test1score > 0;
+            //boolean takingPostTest = s.test1score > 0;
+            // BUG FIX: use the flag, not the score, to know which test comes next.
+            boolean takingPostTest = s.isTest1Done();
             if (titleLabel != null) {
                 titleLabel.setText(takingPostTest ? "Post-Lesson Assessment (Test 2)" : "Baseline Assessment (Pre-Test 1)");
             }
@@ -178,10 +182,12 @@ public class DiagnosisTestController {
         // after both tests are done there are no more attempts.
         if (currentUser instanceof Student) {
             Student s = (Student) currentUser;
-            if (s.isTest1Done() && s.test1score == 0 && !sTest1Finished) {
+            /*if (s.isTest1Done() && s.test1score == 0 && !sTest1Finished) {
                 // Edge case: flag set but score 0 - treat as Test 1 done via flag.
             }
-            if (s.test1score > 0 && s.test2score > 0) {
+            if (s.test1score > 0 && s.test2score > 0) {*/
+            // Both tests done (flag + both scores recorded) - no more attempts.
+            if (s.isTest1Done() && s.test1score > 0 && s.test2score > 0) {
                 Alert done = new Alert(Alert.AlertType.INFORMATION,
                         "You have completed both Pre-Test 1 (" + s.test1score + "/5) "
                         + "and Post-Test 2 (" + s.test2score + "/5).\n"
@@ -190,8 +196,9 @@ public class DiagnosisTestController {
                 done.showAndWait();
                 return;
             }
-            if (s.isTest1Done() && s.test1score > 0 && s.test2score == 0) {
-                // Good - this attempt will be Post-Test 2. Confirm to the user.
+            /*if (s.isTest1Done() && s.test1score > 0 && s.test2score == 0) {
+                // Good - this attempt will be Post-Test 2. Confirm to the user.*/
+            if (s.isTest1Done() && s.test2score == 0) {
                 if (weaknessLabel != null) {
                     weaknessLabel.setText("Post-Test 2 mode: this attempt records your "
                             + "Post-Lesson score (Pre-Test was " + s.test1score + "/5).");
@@ -283,6 +290,9 @@ public class DiagnosisTestController {
 
         quizPane.setVisible(false);
         startPane.setVisible(true);
+        if (quizProgressBar != null) {
+            quizProgressBar.setProgress(1.0);
+        }
         //startButton.setText("Retake Assessment");
 
         if (currentUser instanceof Tutor) {
@@ -365,8 +375,15 @@ public class DiagnosisTestController {
     private void handleStudentCompletion() {
         Student s = (Student) currentUser;
 
-        // First score goes to Pre-Test 1; subsequent score updates Post-Test 2
-        if (s.test1score == 0) {
+        /*// First score goes to Pre-Test 1; subsequent score updates Post-Test 2
+        if (s.test1score == 0) {*/
+        // test this attempt was. Before, a student scoring 0/5 on Test 1
+        // would overwrite Test 1 again on the next attempt.
+        // Test 1 = first attempt (flag not set). Test 2 = any later attempt,
+        // and students may take Test 2 IMMEDIATELY after Test 1 (no need to
+        // wait for a negotiation session first).
+        if (!s.isTest1Done()) {
+            // This attempt was Pre-Test 1.
             s.setTestScores(score, s.test2score);
         } else {
             s.setTestScores(s.test1score, score);
@@ -441,6 +458,9 @@ public class DiagnosisTestController {
     private void loadQuestion(int index) {
         optionsGroup.selectToggle(null);
         Question q = quizQuestions[index];
+        if (quizProgressBar != null && quizQuestions.length > 0) {
+            quizProgressBar.setProgress((double) (index + 1) / quizQuestions.length);
+        }
         questionLabel.setText((index + 1) + ". " + q.questionText);
         option1.setText(q.options[0]);
         option2.setText(q.options[1]);
