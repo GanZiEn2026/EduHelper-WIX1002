@@ -30,7 +30,7 @@ public class TutorNegotiationController {
     
     // EduBuddy - the little AI mascot with the offer-coach button.
     private final EduBuddy buddy = new EduBuddy(
-            "Hi! I'm EduBuddy ( ^_^ )/ Pick a tutor, and ask me for a fair-price tip before you offer!");
+            "Hi, I'm EduBuddy. Choose a tutor and I can help you work out a fair hourly offer.");
 
 
     private Student student;
@@ -59,10 +59,15 @@ public class TutorNegotiationController {
         // Drop the EduBuddy mascot into the page (last child of the VBox).
         if (tutorComboBox != null && buddy.getParent() == null) {
             javafx.scene.Parent page = tutorComboBox.getParent();
+            while (page != null && !(page instanceof VBox)) {
+                page = page.getParent();
+            }
             if (page instanceof VBox) {
                 ((VBox) page).getChildren().add(buddy);
-                buddy.setAction("Ask EduBuddy for an Offer Tip", () ->
-                        aiHelper.suggestOffer(student, selectedTutor));
+                buddy.setAction("Get a fair-price tip", () ->
+                        selectedTutor == null
+                        ? "Choose a tutor first, then I'll help you work out a fair hourly offer."
+                        : aiHelper.suggestOffer(student, selectedTutor));
             }
         }
 

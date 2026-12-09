@@ -10,12 +10,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER_LEFT" prefHeight="460.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com" xmlns:fx="http://javafx.com" fx:controller="eduhelper.wix1002.TutorRequestsController">
+<VBox stylesheets="@student-theme.css" styleClass="page-content" alignment="CENTER_LEFT" prefHeight="460.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.TutorRequestsController">
    <padding>
       <Insets bottom="25.0" left="35.0" right="35.0" top="25.0" />
    </padding>
    <children>
-      <Label text="Incoming Student Requests &amp; Offers">
+      <Label styleClass="page-title" text="Incoming Student Requests &amp; Offers">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>
@@ -34,7 +34,7 @@
             <Font size="15.0" />
          </font>
       </Label>
-      <Label fx:id="offerDetailsLabel" text="Current Offer: RM0.00/hr | Hours: 0 | Rounds Left: 0" textFill="#1a73e8">
+      <Label fx:id="offerDetailsLabel" text="Current Offer: RM0.00/hr | Hours: 0 | Rounds Left: 0">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
@@ -51,14 +51,14 @@
          <children>
             <Label text="Your Counter-Offer (RM/hr):" />
             <TextField fx:id="counterOfferField" prefHeight="35.0" prefWidth="120.0" promptText="e.g. 18.00" />
-            <Button fx:id="sendCounterBtn" onAction="#handleSendCounter" prefHeight="35.0" text="Send Counter-Offer" />
+            <Button fx:id="sendCounterBtn" onAction="#handleSendCounter" prefHeight="35.0" styleClass="primary-button" text="Send Counter-Offer" />
          </children>
       </HBox>
 
       <HBox alignment="CENTER_LEFT" spacing="12.0">
          <children>
-            <Button fx:id="acceptOfferBtn" onAction="#handleAcceptOffer" prefHeight="35.0" prefWidth="140.0" text="Accept Offer" />
-            <Button fx:id="rejectOfferBtn" onAction="#handleRejectOffer" prefHeight="35.0" prefWidth="140.0" text="Decline Request" />
+            <Button fx:id="acceptOfferBtn" onAction="#handleAcceptOffer" prefHeight="35.0" prefWidth="140.0" styleClass="primary-button" text="Accept Offer" />
+            <Button fx:id="rejectOfferBtn" onAction="#handleRejectOffer" prefHeight="35.0" prefWidth="140.0" styleClass="danger" text="Decline Request" />
          </children>
       </HBox>
 

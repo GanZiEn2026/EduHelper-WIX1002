@@ -1,0 +1,405 @@
+/* EduHelper student theme: calm campus colours, clear controls and warm surfaces. */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f1;
+    -fx-text-fill: #25382f;
+}
+
+.label {
+    -fx-text-fill: #25382f;
+}
+
+.page-background,
+.app-shell,
+.root-pane,
+.page-content {
+    -fx-background-color: #f4f6f1;
+}
+
+/* Reusable typography */
+.brand-title {
+    -fx-font-size: 21px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #244b3b;
+}
+.brand-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #78877d;
+}
+.page-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #263e33;
+}
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #294b3b;
+}
+.muted,
+.text-muted {
+    -fx-text-fill: #718078;
+}
+.caption,
+.eyebrow {
+    -fx-font-size: 10px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #829186;
+}
+
+/* Buttons and form controls */
+.button {
+    -fx-background-color: #e9efe8;
+    -fx-text-fill: #2c4c3d;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: transparent;
+    -fx-padding: 10px 16px;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #dce8dc;
+}
+.button:pressed {
+    -fx-background-color: #ceddce;
+}
+.button:disabled {
+    -fx-opacity: 0.55;
+    -fx-cursor: default;
+}
+.primary-button,
+.accent {
+    -fx-background-color: #2d5a46;
+    -fx-text-fill: white;
+}
+.primary-button:hover,
+.accent:hover {
+    -fx-background-color: #234b39;
+}
+.secondary-button {
+    -fx-background-color: #e7eee6;
+    -fx-text-fill: #315b46;
+}
+.danger,
+.logout-button {
+    -fx-background-color: #f5e8e5;
+    -fx-text-fill: #9b5146;
+}
+.danger:hover,
+.logout-button:hover {
+    -fx-background-color: #f0dcd7;
+}
+.text-field,
+.password-field,
+.text-area,
+.combo-box-base,
+.choice-box {
+    -fx-background-color: white;
+    -fx-text-fill: #25382f;
+    -fx-prompt-text-fill: #9aa69e;
+    -fx-border-color: #dce5dc;
+    -fx-border-radius: 9px;
+    -fx-background-radius: 9px;
+    -fx-padding: 8px 10px;
+}
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box-base:focused,
+.choice-box:focused {
+    -fx-border-color: #72977b;
+    -fx-border-width: 1.4px;
+}
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+}
+.combo-box-base .list-cell,
+.choice-box .label {
+    -fx-text-fill: #25382f;
+}
+.separator .line {
+    -fx-border-color: #e2e9e1;
+    -fx-border-width: 1px 0 0 0;
+}
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd7cc;
+    -fx-background-radius: 8px;
+}
+
+/* Login */
+.login-screen {
+    -fx-background-color: linear-gradient(to bottom right, #edf3ec, #f8f6ee);
+    -fx-padding: 30px;
+}
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20px;
+    -fx-border-color: #e2e9e0;
+    -fx-border-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 60, 45, 0.10), 24, 0.14, 0, 7);
+}
+.login-title {
+    -fx-font-size: 27px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #294f3e;
+}
+.login-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #77857b;
+}
+.field-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #4b6254;
+}
+.message-ok {
+    -fx-text-fill: #2f7651;
+}
+.message-error {
+    -fx-text-fill: #ae5148;
+}
+
+/* Main application shell */
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #e3e9e2 transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+.sidebar {
+    -fx-background-color: #244637;
+}
+.sidebar .label {
+    -fx-text-fill: #eaf1e9;
+}
+.sidebar-kicker {
+    -fx-font-size: 10px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #a9c0ad;
+}
+.sidebar .button,
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #e8f0e8;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12px 14px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-background-radius: 10px;
+}
+.sidebar .button:hover,
+.nav-button:hover {
+    -fx-background-color: #355a47;
+    -fx-text-fill: white;
+}
+.sidebar .button:focused,
+.nav-button:focused {
+    -fx-background-color: #426a53;
+    -fx-text-fill: white;
+}
+.sidebar .separator .line {
+    -fx-border-color: #476454;
+}
+.sidebar-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #c2d3c4;
+}
+.user-chip {
+    -fx-background-color: #eef3ed;
+    -fx-background-radius: 20px;
+    -fx-padding: 7px 12px;
+    -fx-text-fill: #45604e;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+
+/* Home dashboard */
+.home-content {
+    -fx-padding: 26px;
+    -fx-spacing: 18px;
+    -fx-max-width: 940px;
+}
+.home-hero {
+    -fx-background-color: #e8f0e7;
+    -fx-background-radius: 18px;
+    -fx-padding: 24px 28px;
+    -fx-border-color: #dce7da;
+    -fx-border-radius: 18px;
+}
+.home-hero-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #244a39;
+}
+.home-hero-copy {
+    -fx-font-size: 13px;
+    -fx-text-fill: #607468;
+}
+.home-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-color: #e1e9e0;
+    -fx-border-radius: 14px;
+    -fx-padding: 17px;
+    -fx-spacing: 8px;
+    -fx-pref-width: 210px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 60, 45, 0.05), 12, 0.08, 0, 3);
+}
+.home-card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #315642;
+}
+.home-card-copy {
+    -fx-font-size: 12px;
+    -fx-text-fill: #75847a;
+}
+
+/* Content sections shared by profile, reviews and reports */
+.content-area {
+    -fx-background-color: #f4f6f1;
+}
+.section {
+    -fx-background-color: white;
+    -fx-background-radius: 13px;
+    -fx-border-color: #e1e9e0;
+    -fx-border-radius: 13px;
+    -fx-padding: 18px;
+}
+.root-pane {
+    -fx-background-color: #f4f6f1;
+}
+.side-panel {
+    -fx-background-color: #e8efe7;
+}
+.avatar-circle {
+    -fx-fill: #d7e5d5;
+}
+.avatar-initials {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #315c45;
+}
+.side-name {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #294c3b;
+}
+.role-badge {
+    -fx-background-color: #d9e9d8;
+    -fx-background-radius: 20px;
+    -fx-padding: 5px 12px;
+    -fx-text-fill: #3a6849;
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+}
+.stat-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #2d5a46;
+}
+.message-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #49745a;
+}
+
+/* Diagnosis quiz */
+.quiz-card,
+.test-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-color: #e0e8df;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(35, 60, 45, 0.06), 16, 0.08, 0, 4);
+}
+.answer-option {
+    -fx-background-color: #fbfcfa;
+    -fx-border-color: #e0e8df;
+    -fx-border-radius: 11px;
+    -fx-background-radius: 11px;
+    -fx-padding: 13px 15px;
+    -fx-text-fill: #30473a;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+.answer-option:hover {
+    -fx-background-color: #f1f6ef;
+    -fx-border-color: #a8c2aa;
+}
+.answer-option:selected {
+    -fx-background-color: #e8f1e7;
+    -fx-border-color: #679271;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: #234b37;
+}
+.progress-bar {
+    -fx-accent: #6f9876;
+}
+.progress-bar > .track {
+    -fx-background-color: #e5ece4;
+    -fx-background-radius: 20px;
+}
+.progress-bar > .bar {
+    -fx-background-radius: 20px;
+}
+
+/* EduBuddy panel */
+.edubuddy-card {
+    -fx-background-color: #fdfbf4;
+    -fx-border-color: #eadfbe;
+    -fx-border-radius: 16px;
+    -fx-background-radius: 16px;
+    -fx-padding: 12px 16px;
+    -fx-spacing: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+.buddy-avatar-wrap {
+    -fx-background-color: #f1ecd9;
+    -fx-background-radius: 13px;
+    -fx-padding: 4px;
+}
+.buddy-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #365c43;
+}
+.buddy-status {
+    -fx-font-size: 9px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #9b8958;
+}
+.buddy-message {
+    -fx-font-size: 12px;
+    -fx-text-fill: #59695d;
+}
+.buddy-action {
+    -fx-background-color: #eadcae;
+    -fx-text-fill: #5d4c25;
+    -fx-font-size: 11px;
+    -fx-padding: 8px 13px;
+}
+.buddy-action:hover {
+    -fx-background-color: #e2d09a;
+}
+
+.text-danger {
+    -fx-text-fill: #b65349;
+}
+
+#receiptPreviewArea {
+    -fx-font-family: "Consolas";
+}
+
+.home-buddy-message {
+    -fx-font-size: 11px;
+    -fx-text-fill: #617267;
+    -fx-text-alignment: center;
+}

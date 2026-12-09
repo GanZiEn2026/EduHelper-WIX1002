@@ -37,10 +37,12 @@ public class ReportPageController {
     private MainMenuController mainMenu;
 
     private boolean isStudent;
-    // All sessions of this user, in combo-box order (unfiltered master list).
-    private java.util.ArrayList<Session> mySessions = new java.util.ArrayList<>();
-    // The filtered subset currently shown, in combo-box order.
-    private java.util.ArrayList<Session> shownSessions = new java.util.ArrayList<>();
+    // Plain arrays are used to comply with the project coding restrictions.
+    // Separate counters track how many session references are currently stored.
+    private Session[] mySessions = new Session[100];
+    private int mySessionCount = 0;
+    private Session[] shownSessions = new Session[100];
+    private int shownSessionCount = 0;
     private Session selectedHistorySession;
     
     // EduBuddy mascot - offers the AI Growth Advisor for students.
@@ -59,8 +61,7 @@ public class ReportPageController {
         mainMenu = menu;
         isStudent = (u instanceof Student);
 
-        // Filter choices (plain String array, no collections framework classes
-        // beyond ArrayList for ordering - matches the project style).
+        // Filter choices for the transaction list.
         statusFilterBox.getItems().clear();
         statusFilterBox.getItems().addAll(
                 "All statuses", "COMPLETED", "ACCEPTED",
@@ -72,11 +73,11 @@ public class ReportPageController {
         if (statusFilterBox.getParent() != null && buddy == null) {
             javafx.scene.Parent page = statusFilterBox.getParent().getParent();
             if (page instanceof VBox) {
-                buddy = new EduBuddy("Hi! I'm EduBuddy ( ^_^ )/ Review your transactions below.");
+                buddy = new EduBuddy("Hi, I'm EduBuddy. Review your sessions below and I can help you plan your next learning step.");
                 if (isStudent) {
                     Student s = (Student) u;
                     if (s.test2score > 0) {
-                        buddy.setAction("Ask EduBuddy: Am I exam-ready?", () ->
+                        buddy.setAction("Check my learning progress", () ->
                                 aiHelper.generateGrowthAdvice(s));
                     } else {
                         buddy.say("Take Post-Test 2 first, then I'll tell you if you're exam-ready!");
@@ -91,27 +92,36 @@ public class ReportPageController {
 
     // Collects every session of the logged-in user (any status).
     private void loadMySessions() {
-        mySessions.clear();
+        mySessions = new Session[sessions == null ? 100 : sessions.length];
+        mySessionCount = 0;
         for (int i = 0; i < sessionCount; i++) {
             Session se = sessions[i];
-            boolean mine = (isStudent && se.student == user)
-                    || (!isStudent && se.tutor == user);
-            if (mine) {
-                mySessions.add(se);
+            boolean mine = (isStudent && se.student != null && se.student.userId.equals(user.userId))
+                    || (!isStudent && se.tutor != null && se.tutor.userId.equals(user.userId));
+            if (mine && mySessionCount < mySessions.length) {
+                mySessions[mySessionCount] = se;
+                mySessionCount++;
             }
         }
     }
 
     // Applies the status filter and refills the combo box.
     private void applyFilter() {
-        shownSessions.clear();
+        shownSessions = new Session[mySessions.length];
+        shownSessionCount = 0;
+        selectedHistorySession = null;
+        downloadReceiptBtn.setDisable(true);
+        receiptPreviewArea.setVisible(false);
+        receiptPreviewArea.setManaged(false);
+        receiptPreviewTitleLabel.setVisible(false);
+        receiptPreviewTitleLabel.setManaged(false);
         historyComboBox.getItems().clear();
 
         String filter = statusFilterBox.getValue();
         boolean filterPending = filter != null && filter.startsWith("PENDING");
 
-        for (int i = 0; i < mySessions.size(); i++) {
-            Session se = mySessions.get(i);
+        for (int i = 0; i < mySessionCount; i++) {
+            Session se = mySessions[i];
             boolean keep;
             if (filter == null || filter.equals("All statuses")) {
                 keep = true;
@@ -120,14 +130,16 @@ public class ReportPageController {
             } else {
                 keep = se.status.equals(filter);
             }
-            if (keep) {
-                shownSessions.add(se);
+            if (keep && shownSessionCount < shownSessions.length) {
+                shownSessions[shownSessionCount] = se;
+                shownSessionCount++;
                 historyComboBox.getItems().add(describe(se));
             }
         }
 
-        if (historyComboBox.getItems().isEmpty()) {
-            historyComboBox.setPromptText(filter.equals("All statuses")
+        if (shownSessionCount == 0) {
+            String selectedFilter = (filter == null) ? "All statuses" : filter;
+            historyComboBox.setPromptText(selectedFilter.equals("All statuses")
                     ? "No sessions yet - negotiate to create one"
                     : "No sessions with this status");
             downloadReceiptBtn.setDisable(true);
@@ -170,8 +182,8 @@ public class ReportPageController {
     public void handleHistorySelected(ActionEvent event) {
         int index = historyComboBox.getSelectionModel().getSelectedIndex();
         selectedHistorySession = null;
-        if (index >= 0 && index < shownSessions.size()) {
-            selectedHistorySession = shownSessions.get(index);
+        if (index >= 0 && index < shownSessionCount) {
+            selectedHistorySession = shownSessions[index];
         }
 
         if (selectedHistorySession != null) {
