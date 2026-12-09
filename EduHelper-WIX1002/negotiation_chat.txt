@@ -1,3 +1,11 @@
 ### SES008
+
 [doggie (Student)] I would like 1 hour(s) of tutoring at RM10.00/hr.
 [doggie (Student)] I would like 1 hour(s) of tutoring at RM10.00/hr.
+
+[Ali (Student)] I would like 2 hour(s) of tutoring at RM2.00/hr.
+[Gan Zi En (Tutor)] Deal! RM2.00/hr works for me. See you in class!
+[Chai (Student)] I would like 1 hour(s) of tutoring at RM8.00/hr.
+[Chai (Student)] I would like 1 hour(s) of tutoring at RM10.00/hr.
+[Chai (Student)] I would like 1 hour(s) of tutoring at RM5.00/hr.
+[Pang (Tutor)] Deal! RM5.00/hr works for me. See you in class!
