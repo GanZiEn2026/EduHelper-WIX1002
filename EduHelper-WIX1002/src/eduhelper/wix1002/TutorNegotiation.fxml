@@ -10,12 +10,12 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER_LEFT" prefHeight="480.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.TutorNegotiationController">
+<VBox stylesheets="@student-theme.css" styleClass="page-content" alignment="CENTER_LEFT" prefHeight="480.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.TutorNegotiationController">
    <padding>
       <Insets bottom="25.0" left="35.0" right="35.0" top="25.0" />
    </padding>
    <children>
-      <Label text="Tutor Matching &amp; Rate Negotiation">
+      <Label styleClass="page-title" text="Tutor Matching &amp; Rate Negotiation">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>
@@ -38,7 +38,7 @@
       
       
       <!-- Tutor profile (feature: student checks the tutor before offering) -->
-      <Button fx:id="viewProfileBtn" mnemonicParsing="false" onAction="#handleViewProfile" text="View Tutor Profile" />
+      <Button fx:id="viewProfileBtn" mnemonicParsing="false" onAction="#handleViewProfile" styleClass="secondary-button" text="View Tutor Profile" />
       <Label fx:id="profileTitleLabel" styleClass="text-bold" text="" />
       <Label fx:id="profileLabel" styleClass="text-muted" text="" wrapText="true" />
       
@@ -52,7 +52,7 @@
             <Font size="14.0" />
          </font>
       </Label>
-      <Label fx:id="counterOfferLabel" text="Tutor Counter-Offer: None yet" textFill="#1a73e8">
+      <Label fx:id="counterOfferLabel" text="Tutor Counter-Offer: None yet">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
@@ -72,8 +72,8 @@
 
       <HBox alignment="CENTER_LEFT" spacing="12.0">
          <children>
-            <Button fx:id="makeOfferBtn" mnemonicParsing="false" onAction="#handleMakeOffer" prefHeight="35.0" prefWidth="120.0" text="Make Offer" />
-            <Button fx:id="acceptCounterBtn" disable="true" mnemonicParsing="false" onAction="#handleAcceptCounter" prefHeight="35.0" prefWidth="160.0" text="Accept Counter-Offer" />
+            <Button fx:id="makeOfferBtn" mnemonicParsing="false" onAction="#handleMakeOffer" prefHeight="35.0" prefWidth="120.0" styleClass="primary-button" text="Make Offer" />
+            <Button fx:id="acceptCounterBtn" disable="true" mnemonicParsing="false" onAction="#handleAcceptCounter" prefHeight="35.0" prefWidth="160.0" styleClass="secondary-button" text="Accept Counter-Offer" />
          </children>
          
           <!-- EduBuddy mascot (AI offer coach) is added here by the controller -->

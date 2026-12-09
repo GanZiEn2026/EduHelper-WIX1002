@@ -4,47 +4,116 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane minHeight="540.0" minWidth="860.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.MainMenuController">
+<BorderPane minHeight="680.0" minWidth="980.0" styleClass="app-shell" stylesheets="@student-theme.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.MainMenuController">
    <top>
-      <HBox alignment="CENTER_LEFT" spacing="12.0" style="-fx-background-color: -color-bg-default; -fx-border-color: -color-border-default;">
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="top-bar">
          <padding>
-            <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+            <Insets bottom="13.0" left="24.0" right="24.0" top="13.0" />
          </padding>
          <children>
-            <Label styleClass="title-3, text-bold" text="EduHelper - WIX1002 Peer Tutoring" />
+            <VBox spacing="1.0">
+               <Label styleClass="brand-title" text="EduHelper" />
+               <Label styleClass="brand-subtitle" text="PEER LEARNING SPACE" />
+            </VBox>
             <Region HBox.hgrow="ALWAYS" />
-            <Label fx:id="userLabel" styleClass="text-muted" text="Logged in" />
-            <Button fx:id="logoutButton" onAction="#logout" styleClass="danger" text="Logout" />
+            <Label fx:id="userLabel" styleClass="user-chip" text="Logged in" />
+            <Button fx:id="logoutButton" onAction="#logout" styleClass="danger" text="Log out" />
          </children>
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="500.0" prefWidth="200.0" spacing="8.0" style="-fx-background-color: -color-bg-default;">
+      <VBox prefHeight="640.0" prefWidth="218.0" spacing="9.0" styleClass="sidebar">
          <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="12.0" />
+            <Insets bottom="18.0" left="14.0" right="14.0" top="22.0" />
          </padding>
          <children>
-            <Button fx:id="profileButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openProfile" prefHeight="46.0" styleClass="text-bold" text="👤  My Profile" />
-            <Button fx:id="testButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openDiagnosisTest" prefHeight="46.0" text="📝  Test / Diagnostic" textAlignment="CENTER" wrapText="true" />
-            <Button fx:id="tutorButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="46.0" text="🤝  Match &amp; Negotiate" textAlignment="CENTER" wrapText="true" />
-            <Button fx:id="reviewButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#openReviewPage" prefHeight="46.0" text="⭐  Sessions &amp; Reviews" textAlignment="CENTER" wrapText="true" />
-            <Button fx:id="reportButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#exportReport" prefHeight="46.0" text="🧾  Transaction History" textAlignment="CENTER" wrapText="true" />
+            <Label styleClass="sidebar-kicker" text="YOUR LEARNING SPACE" />
+            <Button fx:id="profileButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openProfile" prefHeight="46.0" styleClass="nav-button" text="  My Profile" />
+            <Button fx:id="testButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openDiagnosisTest" prefHeight="46.0" styleClass="nav-button" text="  Test &amp; Diagnostic" />
+            <Button fx:id="tutorButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openTutorNegotiation" prefHeight="46.0" styleClass="nav-button" text="  Find / Manage Tutor" />
+            <Button fx:id="reviewButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#openReviewPage" prefHeight="46.0" styleClass="nav-button" text="  Sessions &amp; Reviews" />
+            <Button fx:id="reportButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#exportReport" prefHeight="46.0" styleClass="nav-button" text="  Transaction History" />
             <Region VBox.vgrow="ALWAYS" />
             <Separator />
-            <Label fx:id="unlockHintLabel" styleClass="caption, text-muted" text="" wrapText="true" />
+            <Label fx:id="unlockHintLabel" maxWidth="Infinity" styleClass="sidebar-hint" text="Your learning progress and access details will appear here." wrapText="true" />
          </children>
       </VBox>
    </left>
    <center>
-      <StackPane fx:id="contentArea" prefHeight="500.0" prefWidth="509.0" BorderPane.alignment="CENTER">
+      <StackPane fx:id="contentArea" prefHeight="640.0" prefWidth="760.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox maxWidth="940.0" spacing="18.0" styleClass="home-content">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="22.0" styleClass="home-hero">
+                     <children>
+                        <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="eyebrow" text="A BETTER WAY TO LEARN TOGETHER" />
+                              <Label styleClass="home-hero-title" text="Make progress, one topic at a time." wrapText="true" />
+                              <Label maxWidth="560.0" styleClass="home-hero-copy" text="Check what you know, connect with a peer tutor and keep track of the things you have learned." wrapText="true" />
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Button onAction="#openDiagnosisTest" styleClass="primary-button" text="Start an assessment" />
+                                    <Button onAction="#openTutorNegotiation" text="Find a tutor" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" minWidth="210.0" maxWidth="230.0" spacing="7.0">
+                           <children>
+                              <ImageView fitHeight="150.0" fitWidth="165.0" preserveRatio="true" smooth="true" accessibleText="EduBuddy, the study helper owl" >
+                                 <image>
+                                    <Image url="@edubuddy-avatar.png" />
+                                 </image>
+                              </ImageView>
+                              <Label fx:id="homeBuddyMessage" maxWidth="220.0" styleClass="home-buddy-message" text="Need a nudge? Ask EduBuddy for a useful next step." textAlignment="CENTER" wrapText="true" />
+                              <Button onAction="#askEduBuddy" styleClass="buddy-action" text="Ask EduBuddy" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Label styleClass="section-title" text="What would you like to do today?" />
+                  <HBox alignment="TOP_LEFT" spacing="14.0">
+                     <children>
+                        <VBox styleClass="home-card">
+                           <children>
+                              <Label styleClass="eyebrow" text="01 / CHECK IN" />
+                              <Label styleClass="home-card-title" text="Test your understanding" />
+                              <Label styleClass="home-card-copy" text="Try a short assessment and see which topics need more practice." wrapText="true" />
+                              <Button onAction="#openDiagnosisTest" styleClass="secondary-button" text="Open assessment  →" />
+                           </children>
+                        </VBox>
+                        <VBox styleClass="home-card">
+                           <children>
+                              <Label styleClass="eyebrow" text="02 / CONNECT" />
+                              <Label styleClass="home-card-title" text="Learn with a peer" />
+                              <Label styleClass="home-card-copy" text="Browse tutor matches, view profiles and agree on a session rate." wrapText="true" />
+                              <Button onAction="#openTutorNegotiation" styleClass="secondary-button" text="Explore tutors  →" />
+                           </children>
+                        </VBox>
+                        <VBox styleClass="home-card">
+                           <children>
+                              <Label styleClass="eyebrow" text="03 / REFLECT" />
+                              <Label styleClass="home-card-title" text="Review your progress" />
+                              <Label styleClass="home-card-copy" text="Keep your sessions, ratings and receipts in one place." wrapText="true" />
+                              <Button onAction="#exportReport" styleClass="secondary-button" text="View history  →" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
          <padding>
-            <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+            <Insets bottom="14.0" left="18.0" right="18.0" top="14.0" />
          </padding>
       </StackPane>
    </center>

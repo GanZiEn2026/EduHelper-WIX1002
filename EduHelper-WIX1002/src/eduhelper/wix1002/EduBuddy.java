@@ -1,75 +1,104 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package eduhelper.wix1002;
 
-import javafx.geometry.Insets;
+import java.io.InputStream;
+import java.util.function.Supplier;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import java.util.function.Supplier;
 
-// EduBuddy - the little AI mascot!
-// A reusable panel that any page can drop in with two lines:
-//   EduBuddy buddy = new EduBuddy("Hi! I can help you pick a tutor.");
-//   buddy.setAction("Ask EduBuddy", () -> ai.recommendTutor(...));
-// It shows a cute robot face, a speech bubble, and an optional action
-// button. AI answers run on a background thread so the UI never freezes;
-// every AI method has a friendly offline fallback, so EduBuddy always
-// says something useful even without internet.
-public class EduBuddy extends VBox {
+/**
+ * A reusable study buddy panel. The mascot gives the student a visual guide,
+ * while the action button runs a real helper task and shows its result.
+ */
+public class EduBuddy extends HBox {
 
-    private final Label faceLabel = new Label("( ^_^ )/");
+    private final ImageView avatarView = new ImageView();
+    private final Label statusLabel = new Label("READY TO HELP");
     private final Label bubbleLabel = new Label();
     private final Button actionButton = new Button();
     private final ProgressIndicator spinner = new ProgressIndicator();
-    private final HBox topRow = new HBox(10);
 
     public EduBuddy() {
-        this("Hi! I'm EduBuddy, your study sidekick ( ^_^ )/");
+        this("Hi! I'm EduBuddy. Tell me what you're working on and I'll help you take the next step.");
     }
 
     public EduBuddy(String greeting) {
+        setAlignment(Pos.CENTER_LEFT);
+        setSpacing(14);
+        getStyleClass().add("edubuddy-card");
+
+        InputStream avatarStream = getClass().getResourceAsStream("edubuddy-avatar.png");
+        if (avatarStream != null) {
+            avatarView.setImage(new Image(avatarStream));
+        }
+        avatarView.setFitWidth(112);
+        avatarView.setFitHeight(112);
+        avatarView.setPreserveRatio(true);
+        avatarView.setSmooth(true);
+
         bubbleLabel.setText(greeting);
         bubbleLabel.setWrapText(true);
-        bubbleLabel.setStyle("-fx-text-fill: -color-fg-default;");
+        bubbleLabel.getStyleClass().add("buddy-message");
+        bubbleLabel.setMaxWidth(620);
 
-        faceLabel.setStyle("-fx-font-size: 26px;");
+        statusLabel.getStyleClass().add("buddy-status");
+        Label nameLabel = new Label("EduBuddy");
+        nameLabel.getStyleClass().add("buddy-name");
+
         spinner.setVisible(false);
+        spinner.setManaged(false);
         spinner.setPrefSize(18, 18);
 
         actionButton.setVisible(false);
         actionButton.setManaged(false);
-        actionButton.getStyleClass().add("secondary-button");
+        actionButton.getStyleClass().add("buddy-action");
 
-        topRow.setAlignment(Pos.CENTER_LEFT);
-        topRow.getChildren().addAll(faceLabel, spinner, actionButton);
+        VBox copy = new VBox(6, nameLabel, statusLabel, bubbleLabel, actionButton);
+        copy.setAlignment(Pos.CENTER_LEFT);
+        copy.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(copy, javafx.scene.layout.Priority.ALWAYS);
 
-        // Speech-bubble look.
-        setStyle("-fx-background-color: -color-bg-raised;"
-               + "-fx-border-color: -color-accent-fg;"
-               + "-fx-border-radius: 10; -fx-background-radius: 10;"
-               + "-fx-padding: 10;");
-        setSpacing(6);
-        getChildren().addAll(topRow, bubbleLabel);
+        VBox avatarBox = new VBox(avatarView);
+        avatarBox.setAlignment(Pos.CENTER);
+        avatarBox.getStyleClass().add("buddy-avatar-wrap");
+
+        HBox actionRow = new HBox(8, spinner);
+        actionRow.setAlignment(Pos.CENTER_LEFT);
+        actionRow.getChildren().add(actionButton);
+
+        copy.getChildren().remove(actionButton);
+        copy.getChildren().add(actionRow);
+        getChildren().addAll(avatarBox, copy);
     }
 
-    // The mascot says something instantly (local text, no AI call).
+    /** Show a message from the mascot without making an AI call. */
     public void say(String message) {
         bubbleLabel.setText(message);
     }
 
-    // Change the mascot's mood face.
+    /** Update the small status beside the mascot instead of displaying text faces. */
     public void mood(String face) {
-        faceLabel.setText(face);
+        if (face == null) {
+            statusLabel.setText("READY TO HELP");
+        } else if (face.contains("o_o")) {
+            statusLabel.setText("THINKING");
+        } else if (face.contains("b")) {
+            statusLabel.setText("GOT IT");
+        } else {
+            statusLabel.setText("READY TO HELP");
+        }
     }
 
-    // Show an action button. The supplier runs the (possibly slow) AI
-    // call on a background thread; its return value becomes the speech.
+    /**
+     * Display a practical action. The supplied task runs in the background so
+     * the JavaFX interface remains responsive while the helper prepares an answer.
+     */
     public void setAction(String buttonText, Supplier<String> aiCall) {
         actionButton.setText(buttonText);
         actionButton.setVisible(true);
@@ -77,32 +106,31 @@ public class EduBuddy extends VBox {
         actionButton.setOnAction(e -> {
             actionButton.setDisable(true);
             spinner.setVisible(true);
+            spinner.setManaged(true);
             mood("(o_o)?");
-            say("Thinking...");
+            say("Let me work that out for you...");
 
             Thread worker = new Thread(() -> {
                 String result;
                 try {
                     result = aiCall.get();
+                    if (result == null || result.trim().isEmpty()) {
+                        result = "I couldn't find a useful answer this time. Try again after checking the details above.";
+                    }
                 } catch (Exception ex) {
-                    result = "Oops, something went wrong: " + ex.getMessage();
+                    result = "I couldn't finish that just now. Please check the details and try again.";
                 }
                 final String answer = result;
-                javafx.application.Platform.runLater(() -> {
+                Platform.runLater(() -> {
                     spinner.setVisible(false);
+                    spinner.setManaged(false);
                     actionButton.setDisable(false);
                     mood("( ^_^ )b");
                     say(answer);
                 });
-            });
+            }, "EduBuddy-helper");
             worker.setDaemon(true);
             worker.start();
         });
-    }
-
-    // Hide the action button again.
-    public void clearAction() {
-        actionButton.setVisible(false);
-        actionButton.setManaged(false);
     }
 }

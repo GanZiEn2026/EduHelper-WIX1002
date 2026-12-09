@@ -13,19 +13,23 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="520.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.LoginController">
+<StackPane prefHeight="720.0" prefWidth="980.0" styleClass="login-screen" stylesheets="@student-theme.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.LoginController">
    <children>
-      <BorderPane maxHeight="580.0" maxWidth="460.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
+      <BorderPane maxHeight="680.0" maxWidth="520.0" styleClass="login-card">
          <padding>
-            <Insets bottom="32.0" left="36.0" right="36.0" top="24.0" />
+            <Insets bottom="34.0" left="42.0" right="42.0" top="30.0" />
          </padding>
          <top>
-            <VBox spacing="14.0" BorderPane.alignment="CENTER">
+            <VBox spacing="16.0" BorderPane.alignment="CENTER">
                <children>
-                  <HBox alignment="CENTER_LEFT">
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
                      <children>
+                        <VBox spacing="1.0">
+                           <Label styleClass="brand-title" text="EduHelper" />
+                           <Label styleClass="brand-subtitle" text="PEER LEARNING SPACE" />
+                        </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <ChoiceBox fx:id="roleChoiceBox" prefWidth="130.0" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
+                        <ChoiceBox fx:id="roleChoiceBox" prefWidth="130.0" />
                      </children>
                   </HBox>
                   <Separator />
@@ -35,43 +39,47 @@
          <center>
             <VBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
                <padding>
-                  <Insets bottom="20.0" top="20.0" />
+                  <Insets bottom="20.0" top="25.0" />
                </padding>
                <children>
-                  <VBox spacing="4.0">
+                  <VBox spacing="5.0">
                      <children>
-                        <Label styleClass="title-2" text="Welcome to Eduhelper" />
-                        <Label styleClass="text-muted" text="Enter your credentials to continue" />
+                        <Label styleClass="login-title" text="Welcome back." />
+                        <Label styleClass="login-subtitle" text="A little progress each day adds up. Sign in to continue." wrapText="true" />
                      </children>
                   </VBox>
-                  <VBox spacing="6.0">
+                  <VBox spacing="7.0">
                      <children>
-                        <Label styleClass="caption, text-bold" text="Name" />
-                        <TextField fx:id="nameTextField" promptText="Enter your name" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
+                        <Label styleClass="field-caption" text="NAME" />
+                        <TextField fx:id="nameTextField" prefHeight="42.0" promptText="Enter your name" />
                      </children>
                   </VBox>
-                  <VBox spacing="6.0">
+                  <VBox spacing="7.0">
                      <children>
-                        <Label styleClass="caption, text-bold" text="Password" />
-                        <PasswordField fx:id="passwordTextField" promptText="Enter your password" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
+                        <Label styleClass="field-caption" text="PASSWORD" />
+                        <PasswordField fx:id="passwordTextField" prefHeight="42.0" promptText="Enter your password" />
                      </children>
                   </VBox>
-                  <VBox spacing="6.0">
+                  <VBox spacing="7.0">
                      <children>
-                        <Label styleClass="caption, text-bold" text="Contact number (registration)" />
-                        <TextField fx:id="contactTextField" promptText="9-12 digits, shared after matching" style="-fx-border-radius: 0; -fx-background-radius: 0;" />
+                        <Label styleClass="field-caption" text="CONTACT NUMBER (FOR REGISTRATION)" />
+                        <TextField fx:id="contactTextField" prefHeight="42.0" promptText="9–12 digits, shared after matching" />
                      </children>
                   </VBox>
-                  <Label fx:id="errorLabel" styleClass="caption" style="-fx-font-weight: bold;" text="" wrapText="true" />
+                  <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="message-error" text="" wrapText="true" />
                </children>
             </VBox>
          </center>
          <bottom>
             <VBox spacing="10.0" BorderPane.alignment="CENTER">
                <children>
-                  <Button fx:id="loginButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#login" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="accent" text="Login" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#register" style="-fx-border-radius: 0; -fx-background-radius: 0;" text="Register" />
-                  <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#forgotPassword" style="-fx-border-radius: 0; -fx-background-radius: 0;" text="Forgot Password?" />
+                  <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#login" styleClass="primary-button" text="Login" />
+                  <HBox alignment="CENTER" spacing="8.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#register" text="Create an account" />
+                        <Button mnemonicParsing="false" onAction="#forgotPassword" styleClass="secondary-button" text="Forgot password?" />
+                     </children>
+                  </HBox>
                </children>
             </VBox>
          </bottom>

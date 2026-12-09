@@ -40,6 +40,9 @@ public class MainMenuController {
     private Label unlockHintLabel;
 
     @FXML
+    private Label homeBuddyMessage;
+
+    @FXML
     private Button logoutButton;
 
     @FXML
@@ -153,6 +156,37 @@ public class MainMenuController {
     }
 
     // ---------- PAGE LOADING ----------
+
+    // A quick on-campus style nudge on the home screen. It uses the user's
+    // saved progress to point them to the next useful feature in EduHelper.
+    @FXML
+    void askEduBuddy(ActionEvent event) {
+        if (homeBuddyMessage == null) {
+            return;
+        }
+
+        if (currentUser instanceof Student) {
+            Student student = (Student) currentUser;
+            if (!student.isTest1Done()) {
+                homeBuddyMessage.setText("Start with the 5-question pre-test. It gives you a baseline and unlocks tutor matching.");
+            } else if (student.test2score > 0) {
+                homeBuddyMessage.setText("Nice work! Check Transaction History for your learning-progress advice and review your completed sessions.");
+            } else if (student.budget <= 0) {
+                homeBuddyMessage.setText("Set your hourly budget in My Profile first. Then we can look for a tutor who fits it.");
+            } else {
+                homeBuddyMessage.setText("Your next step is a peer-tutoring session. Open Find / Manage Tutor, then complete the post-test after your lesson.");
+            }
+        } else if (currentUser instanceof Tutor) {
+            Tutor tutor = (Tutor) currentUser;
+            if (tutor.diagnosticScore < Tutor.passMark) {
+                homeBuddyMessage.setText("Complete the 20-question tutor assessment. A score of 16/20 verifies your tutor account.");
+            } else {
+                homeBuddyMessage.setText("You're verified. Open Find / Manage Tutor to review student requests and prepare practice activities.");
+            }
+        } else {
+            homeBuddyMessage.setText("Choose a section from the left to get started.");
+        }
+    }
 
     @FXML
     void openDiagnosisTest(ActionEvent event) {

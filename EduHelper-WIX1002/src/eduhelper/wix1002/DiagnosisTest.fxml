@@ -2,7 +2,9 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
@@ -13,49 +15,50 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="560.0" prefWidth="760.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.DiagnosisTestController">
+<StackPane stylesheets="@student-theme.css" prefHeight="620.0" prefWidth="820.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.DiagnosisTestController">
    <padding>
-      <Insets bottom="32.0" left="40.0" right="40.0" top="32.0" />
+      <Insets bottom="22.0" left="26.0" right="26.0" top="22.0" />
    </padding>
    <children>
       <!-- QUIZ SCREEN -->
-      <BorderPane fx:id="quizPane" maxWidth="960.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
+      <BorderPane fx:id="quizPane" maxWidth="960.0" styleClass="quiz-card">
          <padding>
-            <Insets bottom="28.0" left="32.0" right="32.0" top="24.0" />
+            <Insets bottom="26.0" left="34.0" right="34.0" top="26.0" />
          </padding>
          <top>
             <VBox spacing="12.0">
                <children>
-                  <HBox alignment="CENTER_LEFT">
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
                      <children>
-                        <Label fx:id="timerLabel" styleClass="caption, text-bold, accent" text="No time limit" />
+                        <Label fx:id="timerLabel" styleClass="eyebrow" text="No time limit" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Label fx:id="progressLabel" styleClass="caption, text-muted" text="Question 1 of 10" />
+                        <Label fx:id="progressLabel" styleClass="muted" text="Question 1 of 5" />
                      </children>
                   </HBox>
+                  <ProgressBar fx:id="quizProgressBar" maxWidth="Infinity" progress="0.0" />
                   <Separator />
                </children>
             </VBox>
          </top>
          <center>
-            <VBox alignment="CENTER_LEFT" spacing="18.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER_LEFT" spacing="20.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label fx:id="questionLabel" minHeight="-Infinity" styleClass="title-4" text="Test Question" wrapText="true" />
+                  <Label fx:id="questionLabel" minHeight="-Infinity" styleClass="section-title" text="Test Question" wrapText="true" />
                   <VBox spacing="10.0">
                      <children>
-                        <RadioButton fx:id="option1" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 1" wrapText="true">
+                        <RadioButton fx:id="option1" maxWidth="Infinity" minHeight="-Infinity" mnemonicParsing="false" styleClass="answer-option" text="Option 1" wrapText="true">
                            <toggleGroup>
                               <ToggleGroup fx:id="optionsGroup" />
                            </toggleGroup>
                         </RadioButton>
-                        <RadioButton fx:id="option2" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 2" toggleGroup="$optionsGroup" wrapText="true" />
-                        <RadioButton fx:id="option3" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 3" toggleGroup="$optionsGroup" wrapText="true" />
-                        <RadioButton fx:id="option4" maxWidth="1.7976931348623157E308" minHeight="-Infinity" mnemonicParsing="false" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 10 14;" text="Option 4" toggleGroup="$optionsGroup" wrapText="true" />
+                        <RadioButton fx:id="option2" maxWidth="Infinity" minHeight="-Infinity" mnemonicParsing="false" styleClass="answer-option" text="Option 2" toggleGroup="$optionsGroup" wrapText="true" />
+                        <RadioButton fx:id="option3" maxWidth="Infinity" minHeight="-Infinity" mnemonicParsing="false" styleClass="answer-option" text="Option 3" toggleGroup="$optionsGroup" wrapText="true" />
+                        <RadioButton fx:id="option4" maxWidth="Infinity" minHeight="-Infinity" mnemonicParsing="false" styleClass="answer-option" text="Option 4" toggleGroup="$optionsGroup" wrapText="true" />
                      </children>
                   </VBox>
                </children>
                <padding>
-                  <Insets bottom="16.0" top="18.0" />
+                  <Insets bottom="18.0" top="24.0" />
                </padding>
             </VBox>
          </center>
@@ -65,7 +68,7 @@
                   <Separator />
                   <HBox alignment="CENTER_RIGHT">
                      <children>
-                        <Button fx:id="nextButton" defaultButton="true" mnemonicParsing="false" onAction="#handleNext" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="accent" text="Next Question →" />
+                        <Button fx:id="nextButton" defaultButton="true" mnemonicParsing="false" onAction="#handleNext" styleClass="primary-button" text="Next question  →" />
                      </children>
                   </HBox>
                </children>
@@ -74,30 +77,44 @@
       </BorderPane>
 
       <!-- START / RESULTS SCREEN -->
-      <BorderPane fx:id="startPane" maxWidth="960.0" style="-fx-border-color: -color-border-default; -fx-border-radius: 0; -fx-background-radius: 0; -fx-background-color: -color-bg-default;">
+      <BorderPane fx:id="startPane" maxWidth="960.0" styleClass="test-card">
          <padding>
-            <Insets bottom="28.0" left="36.0" right="36.0" top="28.0" />
+            <Insets bottom="26.0" left="38.0" right="38.0" top="30.0" />
          </padding>
          <center>
-            <VBox alignment="CENTER" spacing="12.0" BorderPane.alignment="CENTER">
+            <VBox alignment="CENTER" spacing="14.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label fx:id="titleLabel" styleClass="title-2" text="Proficiency Diagnosis Test" textAlignment="CENTER" wrapText="true" />
-                  <Label styleClass="text-muted" text="Multiple-Choice Diagnostic Assessment" textAlignment="CENTER" wrapText="true" />
-                  <Separator maxWidth="240.0" />
-                  <Label fx:id="historyLabel" style="-fx-border-color: -color-border-muted; -fx-border-radius: 0; -fx-background-radius: 0; -fx-padding: 6 16;" styleClass="caption" text="Previous Attempts: None" />
-                  <ScrollPane fitToWidth="true" minHeight="140.0" style="-fx-background-color: transparent; -fx-border-color: -color-border-muted;" VBox.vgrow="ALWAYS">
+                  <Label styleClass="eyebrow" text="YOUR NEXT STEP" />
+                  <Label fx:id="titleLabel" styleClass="home-hero-title" text="Proficiency Diagnosis Test" textAlignment="CENTER" wrapText="true" />
+                  <Label styleClass="muted" text="A short check-in to help you understand what to practise next." textAlignment="CENTER" wrapText="true" />
+                  <Separator maxWidth="300.0" />
+                  <Label fx:id="historyLabel" styleClass="user-chip" text="Previous Attempts: None" wrapText="true" />
+                  <VBox spacing="6.0" maxWidth="560.0">
+                     <children>
+                        <Label styleClass="field-caption" text="COURSE" />
+                        <ChoiceBox fx:id="courseChoiceBox" maxWidth="Infinity" />
+                     </children>
+                  </VBox>
+                  <ScrollPane fitToWidth="true" minHeight="145.0" maxHeight="260.0" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
                      <content>
-                        <Label fx:id="weaknessLabel" maxWidth="1.7976931348623157E308" minHeight="-Infinity" style="-fx-padding: 12;" styleClass="caption" text="Complete a test to generate an AI weakness analysis." wrapText="true" />
+                        <Label fx:id="weaknessLabel" maxWidth="Infinity" minHeight="-Infinity" style="-fx-padding: 14px; -fx-background-color: #f5f8f3; -fx-background-radius: 10px;" text="Complete a test to review your learning progress." wrapText="true" />
                      </content>
                   </ScrollPane>
                </children>
-               <padding>
-                  <Insets bottom="12.0" />
-               </padding>
             </VBox>
          </center>
          <bottom>
-            <Button fx:id="startButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#startQuiz" style="-fx-border-radius: 0; -fx-background-radius: 0;" styleClass="accent, large" text="Start Assessment" BorderPane.alignment="CENTER" />
+            <VBox spacing="10.0">
+               <children>
+                  <Label fx:id="courseErrorLabel" styleClass="message-label" text="" wrapText="true" />
+                  <HBox alignment="CENTER_RIGHT" spacing="12.0">
+                     <children>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="startButton" defaultButton="true" mnemonicParsing="false" onAction="#startQuiz" styleClass="primary-button" text="Start assessment  →" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
          </bottom>
       </BorderPane>
    </children>
