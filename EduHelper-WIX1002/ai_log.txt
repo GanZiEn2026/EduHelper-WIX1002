@@ -1766,3 +1766,113 @@ Q5 [HARD]: Consider: int a = 7, b = 2; What are the values of a / b and a % b re
 
 ==================================================
 
+==================================================
+STUDENT: doggie (S007)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+**Diagnostic Summary: Student "doggie" — Topic: Java Comments**
+
+**Question Missed:** "Which of the following statements about Java comments is TRUE?" — Selected A, correct answer was B.
+
+---
+
+**Key Weaknesses & Recommended Focus:**
+
+- **Confusion about what the compiler does with comments.** The most likely source of error here is a misconception about how comments are processed. Doggie may believe comments are executed, compiled, or affect program output in some way. The tutor should start by firmly establishing the core concept: **comments are completely ignored by the Java compiler and JVM** — they exist solely for human readers.
+
+- **Unfamiliarity with the different types of Java comment syntax.** Doggie may not have a solid grasp distinguishing the three forms: single-line (`//`), multi-line (`/* ... */`), and documentation comments (`/** ... */`). Tutor should briefly review each, emphasizing that Javadoc comments (`/** ... */`) serve a special documentation-generating purpose — a fact frequently tested on quizzes of this type.
+
+- **Misunderstanding of the *purpose* of comments.** Since the correct answer (B) was a "true statement" the student rejected, doggie likely doesn't fully appreciate comments as a tool for code readability, maintainability, and collaboration. A quick hands-on exercise — writing a small program and annotating it — would reinforce why comments matter without changing program behavior.
+
+**Suggested first step:** Have the student trace a simple program with comments in it and predict the output, then run it. This directly tests and corrects the "compiler ignores comments" concept before moving on to syntax distinctions.
+
+AI Session Prep (For Tutor):
+Here are 3 targeted exercises for the tutoring session, mapped directly to doggie's weaknesses:
+
+---
+
+**Exercise 1: "The Invisible Code" (targets: compiler ignores comments)**
+
+```java
+public class Mystery {
+    public static void main(String[] args) {
+        // System.out.println("Hello doggie!");
+        /* System.out.println("This line is fake"); */
+        System.out.println("Real output");
+    }
+}
+```
+
+Before running, ask doggie to write down exactly what appears in the console. Then run it and compare.
+
+💡 *Hint: The compiler has already deleted the comments before execution — how many `println` statements actually "exist"?*
+
+---
+
+**Exercise 2: "Fix the Broken Comments" (targets: comment syntax types)**
+
+Give doggie this broken snippet and ask them to identify and fix all three comment errors:
+
+```java
+// A comment that never ends \
+System.out.println("one");
+/ * another broken comment /
+System.out.println("two");
+/* /* nested multi-line comment? */ */
+System.out.println("three");
+```
+
+💡 *Hint: Multi-line comments `/* ... */` don't nest — the first `*/` closes them.*
+
+---
+
+**Exercise 3: "Write the Docs" (targets: purpose of comments & Javadoc)**
+
+Ask doggie to write a small class with one method (e.g., `add(int a, int b)`), then add: (a) a `//` comment explaining one line, (b) a `/* ... */` block describing the method, and (c) a `/** ... */` Javadoc comment above the class with an `@author` tag.
+
+💡 *Hint: In VS Code, hover over the method name afterward — the popup text came from your Javadoc comment.*
+
+---
+
+**Session flow suggestion:** Run Exercise 1 first (as the report recommends — predict, then run). If doggie correctly predicts "Real output" alone, the core misconception is fixed and you can move faster through 2 and 3. If they predict extra output, spend extra time on 1 before proceeding.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which method must every standalone Java application have as its entry point?
+   A. public static void start(String[] args)
+   B. public static void main(String[] args)
+   C. static void run()
+   D. void init()
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct file extension produced after compiling a Java source file (.java)?
+   A. .bytecode
+   B. .exe
+   C. .class
+   D. .jvm
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What is the value of the expression 7 / 2 in Java?
+   A. 3.5
+   B. 4
+   C. 3.5 truncated to 3.0
+   D. 3
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q4 [MEDIUM]: Which of the following statements about Java comments is TRUE?
+   A. Single-line comments start with #
+   B. Multi-line comments are enclosed in /* ... */
+   C. Comments must end with a semicolon
+   D. // can only be used inside methods
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q5 [HARD]: Which statement best explains the role of the Java Virtual Machine (JVM)?
+   A. It compiles source code directly into machine code
+   B. It converts bytecode into machine code so Java can run on different platforms
+   C. It compiles .class files back into .java files
+   D. It checks for syntax errors before compilation
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
