@@ -19,16 +19,15 @@ import javafx.scene.layout.StackPane;
  * and loads every page into contentArea.
  * Role-based unlocking:
  *   Student: Test 1 (5Q) must be done before Match & Negotiate unlocks.
- *   Tutor:   diagnostic (20Q, 16+) must be passed before Match & Negotiate unlocks.
+ *   Tutor:   the 20-question diagnostic (Tutor.passMark or more) must be passed
+ *            before Match & Negotiate unlocks.
+ *
+ * IMPORTANT RULE: this class never saves users or sessions on its own.
+ * Each page saves its own changes straight away. Saving the main menu's copy of the
+ * arrays (which can be older than the files) would overwrite newer data.
  * @author Alex Ting
  */
 public class MainMenuController {
-
-    public void displayName(String username) {
-        if (userLabel != null) {
-            userLabel.setText("Logged in: " + username);
-        }
-    }
 
     @FXML
     private StackPane contentArea;
@@ -56,10 +55,18 @@ public class MainMenuController {
 
     private User currentUser;
 
+    public void displayName(String username) {
+        if (userLabel != null) {
+            userLabel.setText("Logged in: " + username);
+        }
+    }
+
+    // Called by the login page right after a successful login.
     public void setLoggedInUser(User user) {
         this.currentUser = user;
-        displayName(user.name + " (" + user.userId + ")");
         refreshData();
+        syncCurrentUser();   // point currentUser at the fresh object inside users[]
+        displayName(currentUser.name + " (" + currentUser.userId + ")");
         updateSidebarForRole();
     }
 
@@ -79,87 +86,70 @@ public class MainMenuController {
         updateSidebarForRole();
     }
 
-    // THE UNLOCK BUG FIX: after every loadUsers() the array holds FRESH
-    // object copies, but currentUser still pointed to the OLD object -
-    // so test scores were saved from a copy that was not in the array,
-    // and the file kept score 0 / flag 0 (that is why negotiation stayed
-    // locked). This re-points currentUser at the fresh copy inside the
-    // array, so updates made on any page are saved correctly.
+    // After every loadUsers() the array holds FRESH object copies, but currentUser
+    // would still point to the OLD object, so changes would be saved from a copy that
+    // is not in the array. This re-points currentUser at the fresh copy inside the array.
     private void syncCurrentUser() {
         if (currentUser == null) {
             return;
         }
         for (int i = 0; i < userCount; i++) {
-            // Match by userId only - the tutor's subclass may have changed
-            // (e.g. pending StandardTutor -> GoldTutor after the test).
-            if (users[i].userId.equals(currentUser.userId)
-                    && users[i] instanceof Tutor == currentUser instanceof Tutor) {
+            // Match by userId and role only - a tutor's subclass may change
+            // (e.g. StandardTutor -> GoldTutor after the test).
+            boolean sameId = users[i].userId.equals(currentUser.userId);
+            boolean sameRole = (users[i] instanceof Tutor) == (currentUser instanceof Tutor);
+            if (sameId && sameRole) {
                 currentUser = users[i];
-                //break;
                 return;
             }
         }
-        //updateSidebarForRole();
     }
 
-    // Disables Match & Negotiate until the role's requirement is met,
-    // and shows a hint explaining what is still missing.
+    // Shows a hint explaining what is still missing for this role.
     private void updateSidebarForRole() {
-        //boolean unlocked;
-        if (currentUser instanceof Student) {
-            Student s = (Student) currentUser;
-            /*// isTest1Done() is true when the test was TAKEN, even with 0/5.
-            unlocked = s.isTest1Done();
-            if (unlocked) {*/
-            if (s.isTest1Done()) {
-                unlockHintLabel.setText("Negotiation unlocked (Test 1 done: "
-                        + s.test1score + "/5).");
+        if (unlockHintLabel != null) {
+            if (currentUser instanceof Student) {
+                Student s = (Student) currentUser;
+                if (s.isTest1Done()) {
+                    unlockHintLabel.setText("Negotiation unlocked (Test 1 done: "
+                            + s.test1score + "/5).");
+                } else {
+                    unlockHintLabel.setText("Tip: take Test 1 (5 questions) in Test & Diagnostic first - "
+                            + "tutors can only match with students who completed it.");
+                }
+            } else if (currentUser instanceof Tutor) {
+                Tutor t = (Tutor) currentUser;
+                if (t.diagnosticScore >= Tutor.passMark) {
+                    unlockHintLabel.setText("Verified tutor (" + t.diagnosticScore
+                            + "/20). Negotiation and Reviews unlocked.\n"
+                            + "Retake the test anytime to upgrade to Gold Tutor.");
+                } else {
+                    unlockHintLabel.setText("Pending verification: pass the diagnostic\n("
+                            + Tutor.passMark + "/20) in Test / Diagnostic to unlock\n"
+                            + "Match & Negotiate and Reviews.");
+                }
             } else {
-                unlockHintLabel.setText("Tip: take Test 1 (5 questions) in Test & Diagnostic first - "
-                        + "tutors can only match with students who completed it.");
+                unlockHintLabel.setText("Unknown user role.");
             }
-        } else if (currentUser instanceof Tutor) {
-            Tutor t = (Tutor) currentUser;
-            //unlocked = t.diagnosticScore >= Tutor.passMark;
-            //if (unlocked) {
-            if (t.diagnosticScore >= Tutor.passMark) {
-                unlockHintLabel.setText("Verified tutor (" + t.diagnosticScore
-                        + "/20). Negotiation and Reviews unlocked.\n"
-                        + "Retake the test anytime to upgrade to Gold Tutor.");
-            } else {
-                unlockHintLabel.setText("Pending verification: pass the diagnostic\n"
-                        + "(16/20) in Test / Diagnostic to unlock\n"
-                        + "Match & Negotiate and Reviews.");
-            }
-        } else {
-            //unlocked = false;
-            unlockHintLabel.setText("Unknown user role.");
         }
-        /*// Students: button disabled until Test 1 (they get no separate dialog).
-        // Tutors: button stays clickable so the friendly reminder dialog
-        // tells them to take the test first.
-        if (currentUser instanceof Student) {
-            tutorButton.setDisable(!unlocked);
-        } else {
+        // The button is clickable for EVERYONE - the popup handles the "not ready yet" case.
+        if (tutorButton != null) {
             tutorButton.setDisable(false);
-        }*/
-        // The button is clickable for EVERYONE now - the popup handles
-        // the "not ready yet" case.
-        tutorButton.setDisable(false);
+        }
     }
 
-    // Friendly reminder shown when an unverified tutor clicks a locked page.
+    // True when a tutor has passed the diagnostic. Other roles return true here
+    // (students are checked separately).
     private boolean tutorVerified() {
         if (currentUser instanceof Tutor) {
             return ((Tutor) currentUser).diagnosticScore >= Tutor.passMark;
         }
-        return true;   // students and other roles are checked separately
+        return true;
     }
 
     // ---------- PAGE LOADING ----------
 
-    // A quick on-campus style nudge on the home screen. It uses the user's
-    // saved progress to point them to the next useful feature in EduHelper.
+    // A quick nudge on the home screen, based on the user's saved progress.
     @FXML
     void askEduBuddy(ActionEvent event) {
         if (homeBuddyMessage == null) {
@@ -180,7 +170,8 @@ public class MainMenuController {
         } else if (currentUser instanceof Tutor) {
             Tutor tutor = (Tutor) currentUser;
             if (tutor.diagnosticScore < Tutor.passMark) {
-                homeBuddyMessage.setText("Complete the 20-question tutor assessment. A score of 16/20 verifies your tutor account.");
+                homeBuddyMessage.setText("Complete the 20-question tutor assessment. A score of "
+                        + Tutor.passMark + "/20 verifies your tutor account.");
             } else {
                 homeBuddyMessage.setText("You're verified. Open Find / Manage Tutor to review student requests and prepare practice activities.");
             }
@@ -199,12 +190,11 @@ public class MainMenuController {
             Parent root = loader.load();
 
             DiagnosisTestController testController = loader.getController();
-            User activeUser = currentUser;
-            testController.initData(activeUser, users, userCount, fileManager, this);
+            testController.initData(currentUser, users, userCount, fileManager, this);
 
             contentArea.getChildren().setAll(root);
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            showPageError(e);
         }
     }
 
@@ -221,59 +211,43 @@ public class MainMenuController {
             profileController.initData(currentUser, users, userCount, fileManager);
 
             contentArea.getChildren().setAll(root);
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            showPageError(e);
         }
     }
 
     @FXML
     void openTutorNegotiation(ActionEvent event) {
-        /*// Guard: unverified users get a reminder instead of the page.
-        // isTest1Done() is true even when the score is 0/5 (all wrong).
-        if (currentUser instanceof Student && !((Student) currentUser).isTest1Done()) {
-            showAlert("Test Required",
-                    "Please take Test 1 (5 questions) in 'Test / Diagnostic' first.\n"
-                    + "It unlocks tutor matching and records your Pre-Test score.");
-            return;*/
-        
-        // FIX: sync FIRST, then guard. Previously the guard checked a stale
-        // currentUser; now it always sees the newest data from users.txt.
-        refreshData();
-        syncCurrentUser();
+        try {
+            // Sync FIRST, then check, so the guard always sees the newest data from the files.
+            refreshData();
+            syncCurrentUser();
 
-        if (currentUser instanceof Student) {
-            Student s = (Student) currentUser;
-            /*System.out.println("[UNLOCK DEBUG] student=" + s.name
-                    + " test1score=" + s.test1score
-                    + " test1Done=" + s.test1Done
-                    + " -> isTest1Done()=" + s.isTest1Done());*/
-
-            if (!s.isTest1Done()) {
-                showAlert("Not so fast, challenger!",
-                        "EduBuddy says ( ^_^ )/: you haven't taken Test 1 yet!\n\n"
-                        + "Go to 'Test & Diagnostic' and complete the 5-question\n"
-                        + "Pre-Test first. It records your starting level, generates\n"
-                        + "your AI weakness report, and lets tutors match with you.\n\n"
-                        + "It only takes a few minutes - then Find a Tutor opens!");
+            if (currentUser instanceof Student) {
+                Student s = (Student) currentUser;
+                if (!s.isTest1Done()) {
+                    showAlert("Not so fast, challenger!",
+                            "EduBuddy says ( ^_^ )/: you haven't taken Test 1 yet!\n\n"
+                            + "Go to 'Test & Diagnostic' and complete the 5-question\n"
+                            + "Pre-Test first. It records your starting level, generates\n"
+                            + "your AI weakness report, and lets tutors match with you.\n\n"
+                            + "It only takes a few minutes - then Find a Tutor opens!");
+                    return;
+                }
+            }
+            if (currentUser instanceof Tutor && !tutorVerified()) {
+                showAlert("Almost there! ( ^_^ )/",
+                        "EduBuddy says: your tutor account is created but NOT verified yet.\n\n"
+                        + "How to verify (takes ~10 minutes):\n"
+                        + "  1. Go to 'Test & Diagnostic' on the left\n"
+                        + "  2. Choose your course and start the 20-question test\n"
+                        + "     (30s per BASIC question, 45s per HARD question)\n"
+                        + "  3. Score " + Tutor.passMark + "+ correct to become a Standard Tutor (max RM10/hr)\n"
+                        + "     or 18+ to become a Gold Tutor (max RM15/hr)\n\n"
+                        + "Once verified, student offers appear in 'Find a Tutor / Requests'\n"
+                        + "and you can retake the test anytime to upgrade to Gold!");
                 return;
             }
-        }
-        if (currentUser instanceof Tutor && !tutorVerified()) {
-            showAlert("Almost there! ( ^_^ )/",
-                    "EduBuddy says: your tutor account is created but NOT verified yet.\n\n"
-                    + "How to verify (takes ~10 minutes):\n"
-                    + "  1. Go to 'Test & Diagnostic' on the left\n"
-                    + "  2. Choose your course and start the 20-question test\n"
-                    + "     (30s per BASIC question, 45s per HARD question)\n"
-                    + "  3. Score 16+ correct to become a Standard Tutor (max RM10/hr)\n"
-                    + "     or 18+ to become a Gold Tutor (max RM15/hr)\n\n"
-                    + "Once verified, student offers appear in 'Find a Tutor / Requests'\n"
-                    + "and you can retake the test anytime to upgrade to Gold!");
-            return;
-        }
-        try {
-            //userCount = fileManager.loadUsers(users);
-            sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
             FXMLLoader loader;
             Parent root;
@@ -300,28 +274,27 @@ public class MainMenuController {
             } else {
                 showAlert("No User", "Please login first.");
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            showPageError(e);
         }
     }
 
     @FXML
     void openReviewPage(ActionEvent event) {
-        // Sync first so the verification check sees fresh data.
-        refreshData();
-        syncCurrentUser();
-        // Unverified tutors get a reminder - they have no sessions to review yet.
-        if (currentUser instanceof Tutor && !tutorVerified()) {
-            showAlert("Almost there! ( ^_^ )/",
-                    "EduBuddy says: Reviews unlock after verification.\n\n"
-                    + "Go to 'Test & Diagnostic' and take the 20-question test\n"
-                    + "(16+ = Standard Tutor, 18+ = Gold Tutor).\n"
-                    + "After that, student offers and their reviews appear here.");
-            return;
-        }
         try {
-            //userCount = fileManager.loadUsers(users);
-            sessionCount = fileManager.loadSessions(sessions, users, userCount);
+            // Sync first so the verification check sees fresh data.
+            refreshData();
+            syncCurrentUser();
+
+            // Unverified tutors get a reminder - they have no sessions to review yet.
+            if (currentUser instanceof Tutor && !tutorVerified()) {
+                showAlert("Almost there! ( ^_^ )/",
+                        "EduBuddy says: Reviews unlock after verification.\n\n"
+                        + "Go to 'Test & Diagnostic' and take the 20-question test\n"
+                        + "(" + Tutor.passMark + "+ = Standard Tutor, 18+ = Gold Tutor).\n"
+                        + "After that, student offers and their reviews appear here.");
+                return;
+            }
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ReviewPage.fxml"));
             Parent root = loader.load();
@@ -330,17 +303,16 @@ public class MainMenuController {
             controller.initData(currentUser, users, userCount, fileManager,
                     sessions, sessionCount, this);
             contentArea.getChildren().setAll(root);
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            showPageError(e);
         }
     }
 
     @FXML
     void exportReport(ActionEvent event) {
         try {
-            userCount = fileManager.loadUsers(users);
+            refreshData();
             syncCurrentUser();   // keep currentUser pointing into the fresh array
-            sessionCount = fileManager.loadSessions(sessions, users, userCount);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ReportPage.fxml"));
             Parent root = loader.load();
@@ -349,21 +321,22 @@ public class MainMenuController {
             controller.initData(currentUser, users, userCount, fileManager,
                     sessions, sessionCount, this);
             contentArea.getChildren().setAll(root);
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (Exception e) {
+            showPageError(e);
         }
     }
 
-    // LOGOUT - available for BOTH roles. Saves all data first.
+    // LOGOUT - available for BOTH roles.
+    // Nothing is saved here: every page already saves its own changes, and this class's
+    // copy of the arrays can be older than the files (saving it would delete new sessions).
     @FXML
     void logout(ActionEvent event) {
-        fileManager.saveUsers(users, userCount);
-        fileManager.saveSessions(sessions, sessionCount);
         try {
             Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
             contentArea.getScene().setRoot(root);
         } catch (IOException e) {
             e.printStackTrace();
+            showAlert("Cannot log out", e.toString());
         }
     }
 
@@ -379,6 +352,16 @@ public class MainMenuController {
 
     public User getLoggedInUser() {
         return currentUser;
+    }
+
+    // Shows the real reason a page failed to open, instead of failing silently.
+    private void showPageError(Exception e) {
+        e.printStackTrace();
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Cannot open page");
+        alert.setHeaderText(null);
+        alert.setContentText(e.toString());
+        alert.showAndWait();
     }
 
     // Package-visible so the other pages can reuse it.
