@@ -1563,3 +1563,101 @@ Q5 [HARD]: A student writes a Java program and forgets to include a main method 
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Tutor Brief: Student Zi — Diagnostic Results (Java Fundamentals)
+
+**Missed Question 1:** What does the JVM execute directly? — Answered "B" (incorrect; correct was "C," which in standard versions of this question refers to **bytecode**).
+
+**Missed Question 2:** Explanation of "Write Once, Run Anywhere" — Answered "A" (incorrect; correct was "B," typically the answer describing **platform-independent bytecode executed by a platform-specific JVM**).
+
+## Key Conceptual Weaknesses
+
+- **Core misconception: the role of bytecode in the compilation pipeline.** Both missed questions point to the same root gap — Zi appears to be confusing the stages *source code → bytecode → JVM execution*. They likely believe the JVM runs something other than bytecode (e.g., compiled machine code or source directly). Start here, since one correction addresses both errors.
+
+- **Confusion between bytecode and native machine code.** Answering "B" on Q1 suggests Zi may think the JVM executes machine-specific binary code. Clarify the contrast: the Java compiler (javac) produces *platform-neutral* `.class` bytecode, while the JVM — itself a platform-specific program — interprets/JIT-compiles that bytecode into native instructions at runtime.
+
+- **Weak mental model of "Write Once, Run Anywhere."** Zi's answer to Q2 indicates they don't yet connect WORA to the bytecode/JVM split: the *same bytecode* runs unchanged on Windows, Linux, macOS, etc., because each platform supplies its own JVM implementation. A simple diagram (source → javac → bytecode → JVM-per-platform) plus a demo compiling one `.class` file and running it on two different operating systems would consolidate this quickly.
+
+**Recommended first focus:** reteach the two-stage compile-then-interpret model with a visual pipeline diagram, then re-check with a quick formative question distinguishing bytecode vs. machine code.
+
+AI Session Prep (For Tutor):
+# Peer Tutor Session: Hands-On Exercises for Zi
+
+**Goal:** Reinforce the two-stage pipeline (*source → javac → bytecode → JVM*) and the bytecode vs. machine code distinction. Each exercise is short enough for a 1-on-1 session, with a check step at the end.
+
+---
+
+## Exercise 1: "Inspect the Artifact" — Compile and Hex-Peek
+
+Write a tiny class `Hello.java` with a `main` method, compile it with `javac Hello.java`, then open the resulting `Hello.class` file in a hex viewer (`xxd Hello.class` on Linux/macOS, or any hex editor).
+
+- **Check:** What famous 4-byte "magic number" appears at the start of the file? Ask Zi: does this look like readable `.java` source code, or like a Windows `.exe`?
+- **Hint:** If it were machine code for your specific CPU, it couldn't run on your phone — try to spot the `0xCAFEBABE` header instead.
+
+---
+
+## Exercise 2: "The Missing Piece" — Run Without the Compiler
+
+Give Zi a `Greeter.class` file **with no source code** (you pre-compile it on your machine). Have them run it using only `java Greeter` and no `javac` step.
+
+- **Check:** Which tool did they *not* need? Why does the file still run — what exactly is `java` (the JVM) reading and executing?
+- **Hint:** The `javac` compiler's job ended when the `.class` file was created; the JVM never sees `.java` at all.
+
+---
+
+## Exercise 3: "Break WORA on Purpose" — Predict the Failure
+
+Show Zi two commands and have them **predict the output before running either**:
+1. `javac Hello.java` on a Windows machine, then run the `Hello.class` with a JVM installed on Linux.
+2. Running the same `Hello.class` on a machine with **no JVM installed at all**.
+
+- **Check:** Which scenario fails and why? What does this reveal about *where* the platform-specificity lives?
+- **Hint:** The portability isn't in the bytecode — it's in who's available to translate it (`java` itself is a native program compiled per-OS).
+
+---
+
+**Tutor note:** Exercise 3 directly mirrors the WORA question Zi missed — end the session by having Zi explain, in their own words, why "the JVM is platform-specific but Java programs are not" before re-attempting the diagnostic questions.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of the compiled output produced by the Java compiler (javac)?
+   A. .java
+   B. .class
+   C. .jvm
+   D. .bytecode
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which of the following is the correct signature of the entry point of a standalone Java application?
+   A. public void main(String[] args)
+   B. static void main(String args)
+   C. public static void main(String[] args)
+   D. private static main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What does the Java Virtual Machine (JVM) execute directly?
+   A. Java source code (.java files)
+   B. Native machine code compiled from C++
+   C. Bytecode (.class files)
+   D. HTML documentation
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q4 [MEDIUM]: Which statement best explains Java's "Write Once, Run Anywhere" capability?
+   A. Java source code is interpreted directly by the operating system
+   B. Java bytecode can be executed by a JVM on any platform
+   C. Java compiles to different source code for each platform
+   D. Java programs can only run on Windows machines
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q5 [EASY]: Which of the following is used to write a single-line comment in Java?
+   A. /* comment */
+   B. <!-- comment -->
+   C. # comment
+   D. // comment
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+==================================================
+
