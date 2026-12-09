@@ -1661,3 +1661,108 @@ Q5 [EASY]: Which of the following is used to write a single-line comment in Java
 
 ==================================================
 
+==================================================
+STUDENT: Dragon (S006)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+**Diagnostic Summary – Student: Dragon (Topic: Java Compilation & Execution Fundamentals)**
+
+- **Confusion between source code, bytecode, and machine code.** Dragon missed the question on what `javac` produces, likely believing the Java compiler directly generates native machine code or an executable. The tutor should clarify that `javac` compiles a `.java` source file into **bytecode (a `.class` file)** — an intermediate format, not platform-specific machine code. A side-by-side diagram (source → javac → bytecode → JVM → machine code) would be effective.
+
+- **Misunderstanding of how "Write Once, Run Anywhere" actually works.** Dragon's incorrect answer on the WORA question likely reflects the belief that compiled Java code runs *directly* on any operating system. The key correction: it is the **JVM (Java Virtual Machine)** — which *is* platform-specific — that executes the same portable bytecode on any platform. The portability lives in the bytecode; the platform dependence lives in the JVM. The "it runs anywhere because a JVM exists for that platform" distinction is essential.
+
+- **Recommended tutoring focus and order.** These two errors share a single root cause: an incomplete mental model of Java's **two-stage execution model** (compile to bytecode, then JVM interprets/JIT-compiles it). Start there before moving on — use a concrete walkthrough (e.g., compiling `Hello.java` on Windows and running `Hello.class` on Linux), then check understanding with a quick formative question like "Why can't a C executable run on another OS, but a Java `.class` file can?" Reinforcing this foundation is a prerequisite for later topics like JVM internals, class loading, and performance (JIT vs. interpretation).
+
+AI Session Prep (For Tutor):
+# Peer Tutor Exercises: Java Compilation & Execution Fundamentals
+
+Here are 3 short hands-on exercises targeting Dragon's root misunderstanding (the two-stage compile → bytecode → JVM model):
+
+---
+
+### Exercise 1: "Be the Compiler" — Inspect the Outputs
+
+Have Dragon write a `Hello.java` file and run the compilation step **without** running the program:
+
+```
+javac Hello.java
+```
+
+Then ask them to:
+1. List what new file(s) appeared (check with `dir` / `ls`)
+2. Open `Hello.class` in a text editor and describe what they see
+3. Answer: "Is what you're looking at something your CPU can execute directly? Who *does* execute it?"
+
+**Hint:** The gibberish in the `.class` file is neither readable source nor native machine code — it's instructions for a *simulated* processor.
+
+---
+
+### Exercise 2: Prove WORA by Experiment
+
+Give Dragon a pre-compiled `Hello.class` (or have them compile one). Ask them to:
+1. Delete (or rename) `Hello.java` so only the `.class` file remains
+2. Run it with `java Hello` and explain why it works *without the source file*
+3. Predict: "If I email you this `.class` file and you run it on a Mac/Linux machine, does it need recompiling? Why or why not?"
+
+**Hint:** Think about *what* was platform-specific when you installed Java on your machine — the file, or the software running it?
+
+---
+
+### Exercise 3: Fix the Broken Mental Model (Code Tracing + Diagnosis)
+
+Show Dragon this (incorrect) student statement and ask them to correct it by annotating a diagram:
+
+> *"My friend said: 'javac turns Hello.java into a Windows .exe, which is why Java programs run everywhere.' Write the correct pipeline on paper and label which parts are platform-dependent and which are portable."*
+
+Then have them type the commands and identify each stage in the terminal output:
+```
+javac Hello.java   // stage 1: ______ produces ______
+java Hello         // stage 2: ______ executes ______, which may compile it to ______
+```
+
+**Hint:** Exactly **one** arrow in the pipeline produces machine code — and it's not the `javac` one.
+
+---
+
+**Suggested use:** Run these in order — Exercise 1 builds the vocabulary, Exercise 2 makes WORA concrete, Exercise 3 checks transfer. End with the formative question from the diagnostic report ("Why can't a C executable run on another OS, but a `.class` file can?") as the exit ticket.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the result of compiling a Java source file (.java) using the Java Compiler (javac)?
+   A. Machine code executed directly by the CPU
+   B. Bytecode (.class) executed by the JVM
+   C. Assembly language source code
+   D. An HTML documentation file
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q2 [EASY]: Which statement best describes Java's "Write Once, Run Anywhere" feature?
+   A. Java code runs only on Windows machines
+   B. Java bytecode can run on any platform with a JVM
+   C. Java source code must be recompiled for each operating system
+   D. Java programs do not need to be compiled
+   Student Answer: C | Correct Answer: B (WRONG)
+
+Q3 [MEDIUM]: Which of the following is the correct entry point signature for a standalone Java application?
+   A. public void main(String[] args)
+   B. public static int main(String[] args)
+   C. public static void main(String[] args)
+   D. static public void main(int[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: What is the value stored in the variable result after this code executes: double d = 9.7; int result = (int) d;
+   A. 10, because it rounds to the nearest integer
+   B. 9.7, stored as an int
+   C. 9, because the narrowing cast truncates the decimal part
+   D. 0, because narrowing is not allowed
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Consider: int a = 7, b = 2; What are the values of a / b and a % b respectively?
+   A. 3.5 and 1
+   B. 3 and 1
+   C. 3 and 1.5
+   D. 3.5 and 0.5
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
