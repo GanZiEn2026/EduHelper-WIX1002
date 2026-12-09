@@ -1346,3 +1346,132 @@ Q5 [HARD]: Given double d = 9.99; int i = (int) d; what is the value of i, and w
 
 ==================================================
 
+==================================================
+STUDENT: Nihao (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+**Diagnostic Summary – Student: Nihao**
+
+- **Weakness 1: Primitive data types vs. non-primitives.** Nihao missed the question on Java's eight primitive types (byte, short, int, long, float, double, char, boolean). This suggests confusion distinguishing primitives from non-primitive types (e.g., String, arrays, or wrapper classes like Integer), which are common distractor answer choices. *Tutor focus:* Have the student memorize the full list of eight primitives, and reinforce the key distinction that primitives hold raw values directly while non-primitives are objects/references.
+
+- **Weakness 2: Type casting behavior — narrowing vs. widening.** On the casting question, the student did not correctly identify that casting `double 9.78` to `int` performs an *explicit narrowing (downcast)* that **truncates** (not rounds) the decimal, producing output `9`. *Tutor focus:* Clarify the difference between implicit widening (int → double, done automatically) and explicit narrowing (double → int, requires the cast operator and loses precision). Emphasize truncation behavior — students frequently expect rounding to 10.
+
+- **Suggested priority for the tutor:** Start with casting, since it builds directly on a solid understanding of the primitive type hierarchy (which type is "smaller"/"larger in memory). Once the type hierarchy is firm (byte → short → int → long → float → double), the casting rules become intuitive rather than memorized. A short follow-up quiz on both topics is recommended to confirm retention.
+
+AI Session Prep (For Tutor):
+Here are 3 short hands-on coding exercises for the tutor session with Nihao, sequenced to follow the recommended priority (casting → type hierarchy, since casting builds on it):
+
+---
+
+## Exercise 1: "Casting Detective" (Targets Weakness 2 — narrowing/widening)
+
+Ask Nihao to **predict, then run** this code and explain each output line *before* seeing the result:
+
+```java
+public class CastingDetective {
+    public static void main(String[] args) {
+        double price = 9.78;
+        int truncatedPrice = (int) price;
+        double backToDouble = truncatedPrice;
+
+        System.out.println(truncatedPrice);
+        System.out.println(backToDouble);
+
+        int whole = 42;
+        double widened = whole;  // no cast needed — why?
+        System.out.println(widened);
+
+        System.out.println((int) 9.99 + 0.5);
+    }
+}
+```
+
+**Hint:** Narrowing always *cuts off* the decimal part — it never looks at what comes after the point.
+
+*Extension if time allows:* Ask Nihao to modify the code so `9.78` becomes `10` (rounded), using a cast plus arithmetic.
+
+---
+
+## Exercise 2: "Primitive or Not?" (Targets Weakness 1 — the eight primitives)
+
+Give Nihao this list and have them write a small program that declares one variable of **each** type, prints it, then marks on paper which items in the list are *not* primitives and explain why:
+
+```java
+String name = "Nihao";
+int age = 19;
+Integer score = 95;
+char grade = 'A';
+double gpa = 3.85;
+boolean passed = true;
+long worldPopulation = 8_000_000_000L;
+float temperature = 36.6f;
+```
+
+**Hint:** Only 8 keywords are primitives — if it starts with a capital letter or behaves like an object, it's a reference.
+
+*Bonus question from tutor:* "What happens in memory differently when I store `int age = 19` vs. `Integer score = 95`?"
+
+---
+
+## Exercise 3: "Type Ladder Challenge" (Integrates both — hierarchy + casting)
+
+Ask Nihao to arrange `byte, short, int, long, float, double` from smallest to largest memory footprint, then write a program that "walks a value up and down the ladder":
+
+```java
+public class TypeLadder {
+    public static void main(String[] args) {
+        byte tiny = 100;
+        // TODO: move `tiny` through short → int → long → double (implicit)
+        // TODO: then bring it back down double → byte (explicit)
+        // TODO: print the value at every step
+        // TODO: then try: byte tooBig = 200; — predict what happens before running
+    }
+}
+```
+
+**Hint:** Going *up* the ladder is free; coming *back down* requires a `(type)` cast and permission to lose information.
+
+---
+
+**For the tutor:** Wrap up with a 2-question verbal check — (1) "Name all eight primitives from memory" and (2) "What does `(int) 7.99` print?" — to confirm retention as recommended in the report.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following is the correct signature of the main method that serves as the entry point of a standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static main(String args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q2 [EASY]: What is the file extension of the bytecode produced after compiling a Java source file with the Java compiler (javac)?
+   A. .java
+   B. .bytecode
+   C. .class
+   D. .jvm
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: In Java, which of the following statements about the final keyword and constants is TRUE?
+   A. Constants must be declared inside the main method
+   B. The final keyword is used to declare a variable whose value cannot be changed once assigned
+   C. The final keyword can only be applied to double variables
+   D. A final variable's value can be changed once using the assignment operator
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is NOT one of Java's eight primitive data types?
+   A. char
+   B. float
+   C. String
+   D. boolean
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q5 [HARD]: Consider the following code snippet: double d = 9.78; int i = (int) d; System.out.println(i); What is the output, and what type of casting is performed?
+   A. 10, because the decimal is rounded up; implicit widening
+   B. 9, because the decimal is truncated; explicit narrowing
+   C. 9.78, because int accepts decimals; implicit narrowing
+   D. Compiler error, because double cannot be cast to int
+   Student Answer: A | Correct Answer: B (WRONG)
+
+==================================================
+

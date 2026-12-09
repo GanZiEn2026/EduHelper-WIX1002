@@ -10,7 +10,8 @@ public class Session {
     int test1Score;
     int test2Score;
     int rating;
-    String status; // "NEGOTIATING", "ACCEPTED", "COMPLETED", "CANCELLED"
+    String status; // "NEGOTIATING", "PENDING_TUTOR", "PENDING_STUDENT", "ACCEPTED", "COMPLETED", "CANCELLED"
+    String scheduledSlot;
 
     // Constructor when a new session starts in the NEGOTIATING stage
     public Session(String id, Student s, Tutor t, double price, int sessionHours) {
@@ -23,6 +24,7 @@ public class Session {
         test2Score = 0;
         rating = 0;
         status = "NEGOTIATING";
+        scheduledSlot = "TBD";
     }
 
     // Overloaded constructor used by FileManager when loading saved sessions from sessions.txt
@@ -37,6 +39,16 @@ public class Session {
         test2Score = t2;
         rating = savedRating;
         status = savedStatus;
+        scheduledSlot = "TBD";
+    }
+
+    // Overloaded constructor including scheduledSlot
+    public Session(String id, Student s, Tutor t, double price, int sessionHours,
+                   int t1, int t2, int savedRating, String savedStatus, String slot) {
+        this(id, s, t, price, sessionHours, t1, t2, savedRating, savedStatus);
+        if (slot != null && !slot.trim().isEmpty()) {
+            scheduledSlot = slot.trim();
+        }
     }
 
     // Updates agreed price and marks the booking as ACCEPTED after negotiation succeeds
@@ -86,7 +98,7 @@ public class Session {
     public String getSessionSummary() {
         String studentInfo = (student != null) ? student.name + " (" + student.userId + ")" : "Unknown Student";
         String tutorInfo = (tutor != null) ? tutor.name + " (" + tutor.userId + ")" : "Unknown Tutor";
-        return "Session [" + sessionId + "] | Status: " + status
+        return "Session [" + sessionId + "] | Status: " + status + " | Slot: " + scheduledSlot
              + "\n   Student: " + studentInfo + " | Tutor: " + tutorInfo
              + "\n   Rate: RM" + agreedPrice + "/hr x " + hours + " hr(s) = RM" + getTotalCost()
              + "\n   Pre-Test 1: " + test1Score + "/5 | Post-Test 2: " + test2Score + "/5"
@@ -98,11 +110,11 @@ public class Session {
     public String toFileString() {
         String sId = (student != null) ? student.userId : "NONE";
         String tId = (tutor != null) ? tutor.userId : "NONE";
+        String slot = (scheduledSlot == null || scheduledSlot.trim().isEmpty()) ? "TBD" : scheduledSlot.trim();
         return sessionId + "|" + sId + "|" + tId + "|" + agreedPrice + "|"
-             + hours + "|" + test1Score + "|" + test2Score + "|" + rating + "|" + status;
+             + hours + "|" + test1Score + "|" + test2Score + "|" + rating + "|" + status + "|" + slot;
     }
-    
-    
+
     public int getRoundsLeft() {
         if (status != null && status.contains(":")) {
             try {
@@ -126,6 +138,13 @@ public class Session {
         this.agreedPrice = offer;
         this.hours = sessionHours;
         this.status = "PENDING_TUTOR:" + roundsLeft;
+    }
+
+    public void sendOfferToTutor(double offer, int sessionHours, int roundsLeft, String slot) {
+        sendOfferToTutor(offer, sessionHours, roundsLeft);
+        if (slot != null && !slot.trim().isEmpty()) {
+            this.scheduledSlot = slot.trim();
+        }
     }
 
     public void sendCounterToStudent(double counterOffer, int roundsLeft) {

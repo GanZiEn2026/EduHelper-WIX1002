@@ -3,11 +3,11 @@ package eduhelper.wix1002;
 // Load and save all data using plain text files
 
 // users.txt:
-// STUDENT|id|name|password|contact|courseCode|subject|topic|budget|test1|test2|teachingMode
+// STUDENT|id|name|password|contact|courseCode|subject|topic|budget|test1|test2|test1Done|teachingMode
 // TUTOR|id|name|password|contact|courseCode|diagnosticScore|hourlyRate|ratingSum|ratingCount|teachingMode
 
 // sessions.txt:
-// sessionId|studentId|tutorId|agreedPrice|hours|test1|test2|rating|status
+// sessionId|studentId|tutorId|agreedPrice|hours|test1|test2|rating|status|scheduledSlot
 public class FileManager {
 
     // ============= USERS PART ==============
@@ -28,27 +28,31 @@ public class FileManager {
                     continue; // skip empty line
                 }
 
-                // Split "|" into parts
                 String[] parts = line.split("\\|");
-                
-                //parts[0] tells STUDENT or TUTOR
-                 //Student (12 fields = new format with test1Done flag,
-                //         11 fields = old format without it - both load)
-                if(parts[0].equals("STUDENT") && parts.length >= 11){
-                    Student s = new Student(parts[1],parts[2],parts[3],parts[4]);
+
+                // Student (13 fields = test1Done + teachingMode; 12 or 11 fields also supported)
+                if (parts[0].equals("STUDENT") && parts.length >= 11) {
+                    Student s = new Student(parts[1], parts[2], parts[3], parts[4]);
                     s.setCourseCode(parts[5]);
                     s.setSubject(parts[6]);
                     s.setTopic(parts[7]);
                     s.setBudget(Double.parseDouble(parts[8]));
                     s.setTestScores(Integer.parseInt(parts[9]), Integer.parseInt(parts[10]));
-                    // "1" in column 11 means Test 1 was taken (even with score 0).
-                    // Old lines without this column keep working (score>0
-                    // still implies done via isTest1Done()).
-                    if (parts.length >= 12 && parts[11].equals("1")) {
-                        s.markTest1Done();
+
+                    if (parts.length >= 13) {
+                        if (parts[11].equals("1")) {
+                            s.markTest1Done();
+                        }
+                        s.setTeachingMode(parts[12]);
+                    } else if (parts.length == 12) {
+                        if (parts[11].equals("1")) {
+                            s.markTest1Done();
+                        } else if (!parts[11].equals("0")) {
+                            s.setTeachingMode(parts[11]);
+                        }
                     }
-                    users[count]=s;
-                    count ++;
+                    users[count] = s;
+                    count++;
                 }
                 // Tutor
                 else if (parts[0].equals("TUTOR") && parts.length >= 10) {
@@ -60,7 +64,7 @@ public class FileManager {
                         if (score == 0) {
                             t = Tutor.createPendingTutor(parts[1], parts[2], parts[3], parts[4]);
                         } else {
-                            // Score 16-17 -> StandardTutor, 18-20 -> GoldTutor
+                            // Score 15-17 -> StandardTutor, 18-20 -> GoldTutor
                             t = Tutor.createTutor(parts[1], parts[2], parts[3], parts[4], score);
                         }
                         t.setCourseCode(parts[5]);
@@ -97,7 +101,8 @@ public class FileManager {
                             + "|" + s.contact + "|" + s.courseCode + "|" + s.subject
                             + "|" + s.topic + "|" + s.budget
                             + "|" + s.test1score + "|" + s.test2score
-                            + "|" + (s.isTest1Done() ? "1" : "0"));
+                            + "|" + (s.isTest1Done() ? "1" : "0")
+                            + "|" + s.teachingMode);
                 } else if (u instanceof Tutor) {
                     Tutor t = (Tutor) u;
                     writer.println("TUTOR|" + t.userId + "|" + t.name + "|" + t.password
@@ -139,6 +144,10 @@ public class FileManager {
                             Double.parseDouble(parts[3]), Integer.parseInt(parts[4]),
                             Integer.parseInt(parts[5]), Integer.parseInt(parts[6]),
                             Integer.parseInt(parts[7]), parts[8]);
+
+                    if (parts.length >= 10) {
+                        session.scheduledSlot = parts[9];
+                    }
 
                     sessions[count] = session;
                     count = count + 1;
@@ -246,7 +255,7 @@ public class FileManager {
             writer.println("--- Sessions ---");
             for (int i = 0; i < sessionCount; i++) {
                 Session se = sessions[i];
-                writer.println(se.sessionId + " : " + se.status
+                writer.println(se.sessionId + " : " + se.status + " [" + se.scheduledSlot + "]"
                         + " | Total cost RM" + se.getTotalCost()
                         + " | Score improvement " + se.getScoreImprovement());
             }
@@ -281,6 +290,7 @@ public class FileManager {
                 + "==========================================" + nl
                 + "Session ID   : " + se.sessionId + nl
                 + "Status       : " + se.status + nl
+                + "Schedule     : " + se.scheduledSlot + nl
                 + nl
                 + "--- People ---" + nl;
         if (se.student != null) {
