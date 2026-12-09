@@ -7,82 +7,150 @@
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="720.0" prefWidth="980.0" styleClass="login-screen" stylesheets="@student-theme.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.LoginController">
+<StackPane prefHeight="780.0" prefWidth="1120.0" styleClass="login-screen" stylesheets="@student-theme.css"
+           xmlns="http://javafx.com/javafx/27.0.1.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="eduhelper.wix1002.LoginController">
    <children>
-      <BorderPane maxHeight="680.0" maxWidth="520.0" styleClass="login-card">
-         <padding>
-            <Insets bottom="34.0" left="42.0" right="42.0" top="30.0" />
-         </padding>
-         <top>
-            <VBox spacing="16.0" BorderPane.alignment="CENTER">
-               <children>
-                  <HBox alignment="CENTER_LEFT" spacing="8.0">
-                     <children>
-                        <VBox spacing="1.0">
-                           <Label styleClass="brand-title" text="EduHelper" />
-                           <Label styleClass="brand-subtitle" text="PEER LEARNING SPACE" />
-                        </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
-                        <ChoiceBox fx:id="roleChoiceBox" prefWidth="130.0" />
-                     </children>
-                  </HBox>
-                  <Separator />
-               </children>
-            </VBox>
-         </top>
-         <center>
-            <VBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" maxHeight="690.0" maxWidth="1040.0" prefHeight="690.0" prefWidth="1040.0" spacing="0.0" styleClass="login-layout">
+         <children>
+            <!-- Warm introduction panel -->
+            <VBox prefWidth="485.0" spacing="18.0" styleClass="login-welcome-panel">
                <padding>
-                  <Insets bottom="20.0" top="25.0" />
+                  <Insets bottom="42.0" left="42.0" right="42.0" top="38.0" />
                </padding>
                <children>
-                  <VBox spacing="5.0">
-                     <children>
-                        <Label styleClass="login-title" text="Welcome back." />
-                        <Label styleClass="login-subtitle" text="A little progress each day adds up. Sign in to continue." wrapText="true" />
-                     </children>
+                  <VBox spacing="2.0">
+                     <Label styleClass="login-brand-title" text="EduHelper" />
+                     <Label styleClass="login-brand-subtitle" text="PEER LEARNING SPACE" />
                   </VBox>
-                  <VBox spacing="7.0">
+                  <Region VBox.vgrow="ALWAYS" />
+                  <Label styleClass="login-welcome-kicker" text="LEARN BETTER, TOGETHER" />
+                  <Label styleClass="login-welcome-title" text="A little help can make a big difference." wrapText="true" />
+                  <Label styleClass="login-welcome-copy"
+                         text="Find a peer tutor, build confidence in your subjects and make every study session count."
+                         wrapText="true" />
+                  <HBox alignment="CENTER_LEFT" spacing="11.0" styleClass="login-feature-row">
                      <children>
-                        <Label styleClass="field-caption" text="NAME" />
-                        <TextField fx:id="nameTextField" prefHeight="42.0" promptText="Enter your name" />
+                        <Label styleClass="feature-number" text="01" />
+                        <Label styleClass="login-feature-text" text="Find tutors who fit your course and budget" wrapText="true" />
                      </children>
-                  </VBox>
-                  <VBox spacing="7.0">
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="11.0" styleClass="login-feature-row">
                      <children>
-                        <Label styleClass="field-caption" text="PASSWORD" />
-                        <PasswordField fx:id="passwordTextField" prefHeight="42.0" promptText="Enter your password" />
+                        <Label styleClass="feature-number" text="02" />
+                        <Label styleClass="login-feature-text" text="Agree on a rate that feels right" wrapText="true" />
                      </children>
-                  </VBox>
-                  <VBox spacing="7.0">
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="11.0" styleClass="login-feature-row">
                      <children>
-                        <Label styleClass="field-caption" text="CONTACT NUMBER (FOR REGISTRATION)" />
-                        <TextField fx:id="contactTextField" prefHeight="42.0" promptText="9–12 digits, shared after matching" />
+                        <Label styleClass="feature-number" text="03" />
+                        <Label styleClass="login-feature-text" text="Keep track of your learning progress" wrapText="true" />
                      </children>
-                  </VBox>
-                  <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="message-error" text="" wrapText="true" />
-               </children>
-            </VBox>
-         </center>
-         <bottom>
-            <VBox spacing="10.0" BorderPane.alignment="CENTER">
-               <children>
-                  <Button fx:id="loginButton" defaultButton="true" maxWidth="Infinity" mnemonicParsing="false" onAction="#login" styleClass="primary-button" text="Login" />
-                  <HBox alignment="CENTER" spacing="8.0">
+                  </HBox>
+                  <Region VBox.vgrow="ALWAYS" />
+                  <HBox alignment="BOTTOM_RIGHT" spacing="8.0">
                      <children>
-                        <Button mnemonicParsing="false" onAction="#register" text="Create an account" />
-                        <Button mnemonicParsing="false" onAction="#forgotPassword" styleClass="secondary-button" text="Forgot password?" />
+                        <VBox alignment="CENTER_RIGHT" spacing="2.0" HBox.hgrow="ALWAYS">
+                           <Label styleClass="login-footer-quote" text="Small steps. Real progress." />
+                           <Label styleClass="login-footer-caption" text="A student-friendly space to learn at your pace." />
+                        </VBox>
+                        <ImageView fitHeight="118.0" fitWidth="118.0" preserveRatio="true" smooth="true"
+                                   accessibleText="EduBuddy study owl">
+                           <image>
+                              <Image url="@edubuddy-avatar.png" />
+                           </image>
+                        </ImageView>
                      </children>
                   </HBox>
                </children>
             </VBox>
-         </bottom>
-      </BorderPane>
+
+            <!-- Login and registration form; controller IDs and actions are preserved -->
+            <BorderPane maxHeight="690.0" maxWidth="555.0" prefWidth="555.0" styleClass="login-card login-form-card">
+               <padding>
+                  <Insets bottom="36.0" left="42.0" right="42.0" top="32.0" />
+               </padding>
+               <top>
+                  <VBox spacing="16.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                           <children>
+                              <VBox spacing="1.0">
+                                 <Label styleClass="brand-title" text="Welcome to EduHelper" />
+                                 <Label styleClass="brand-subtitle" text="YOUR CAMPUS LEARNING COMPANION" />
+                              </VBox>
+                              <Region HBox.hgrow="ALWAYS" />
+                              <ChoiceBox fx:id="roleChoiceBox" prefWidth="112.0" />
+                           </children>
+                        </HBox>
+                        <Separator />
+                     </children>
+                  </VBox>
+               </top>
+               <center>
+                  <VBox alignment="CENTER_LEFT" spacing="16.0" BorderPane.alignment="CENTER">
+                     <padding>
+                        <Insets bottom="16.0" top="22.0" />
+                     </padding>
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label styleClass="login-title" text="Welcome back." />
+                              <Label styleClass="login-subtitle" text="Sign in or create an account to get started." wrapText="true" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="7.0">
+                           <children>
+                              <Label styleClass="field-caption" text="NAME" />
+                              <TextField fx:id="nameTextField" prefHeight="44.0" promptText="Enter your name" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="7.0">
+                           <children>
+                              <Label styleClass="field-caption" text="PASSWORD" />
+                              <PasswordField fx:id="passwordTextField" prefHeight="44.0" promptText="Enter your password" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="7.0">
+                           <children>
+                              <Label styleClass="field-caption" text="CONTACT NUMBER (FOR REGISTRATION)" />
+                              <TextField fx:id="contactTextField" prefHeight="44.0" promptText="9–12 digits, shared after matching" />
+                           </children>
+                        </VBox>
+                        <Label fx:id="errorLabel" maxWidth="Infinity" styleClass="message-error" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+               </center>
+               <bottom>
+                  <VBox spacing="11.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <Button defaultButton="true" maxWidth="Infinity" mnemonicParsing="false"
+                                onAction="#login" styleClass="primary-button login-submit" text="Login" />
+                        <HBox alignment="CENTER" spacing="8.0">
+                           <children>
+                              <Button mnemonicParsing="false" onAction="#register" styleClass="text-action"
+                                      text="Create an account" />
+                              <Label styleClass="muted" text="·" />
+                              <Button mnemonicParsing="false" onAction="#forgotPassword"
+                                      styleClass="text-action" text="Forgot password?" />
+                           </children>
+                        </HBox>
+                        <Label styleClass="login-privacy-note" text="Your contact number is only shared after a tutor match is accepted."
+                               wrapText="true" />
+                     </children>
+                  </VBox>
+               </bottom>
+            </BorderPane>
+         </children>
+      </HBox>
    </children>
 </StackPane>

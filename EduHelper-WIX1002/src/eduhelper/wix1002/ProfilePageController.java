@@ -12,16 +12,15 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
-import javafx.scene.control.ProgressBar;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
  * Controller for ProfilePage.fxml (students and tutors).
  * Everyone: name, contact number, teaching mode, password, log out
  * Student:  maximum budget = the highest hourly fee the student accepts from a tutor
- * Tutor:    hourly rate (checked against the Gold/Standard maximum) + Gold Tutor progression tracker
+ * Tutor:    hourly rate (checked against the Gold/Standard maximum)
+ * Course code, subject and topic are NOT edited here (they belong to the diagnostic test).
  */
 public class ProfilePageController {
 
@@ -35,12 +34,6 @@ public class ProfilePageController {
     @FXML private ComboBox<String> modeComboBox;
     @FXML private Node budgetBox, rateBox;
     @FXML private PasswordField currentPasswordField, newPasswordField, confirmPasswordField;
-
-    // Gold Tutor Progression Tracker (optional FXML elements; safe if not yet added to ProfilePage.fxml)
-    @FXML private VBox goldProgressBox;
-    @FXML private Label goldTierHeaderLabel;
-    @FXML private ProgressBar goldProgressBar;
-    @FXML private Label goldProgressLabel;
 
     private User user;
     private User[] users;
@@ -84,9 +77,6 @@ public class ProfilePageController {
         boolean isTutor = user instanceof Tutor;
         setShown(isStudent, budgetLabel, budgetBox);
         setShown(isTutor, rateLabel, rateBox);
-        if (goldProgressBox != null) {
-            setShown(isTutor, goldProgressBox);
-        }
 
         if (isStudent) {
             Student s = (Student) user;
@@ -106,56 +96,6 @@ public class ProfilePageController {
             stat1Caption.setText("Average rating (" + t.ratingCount + " reviews)");
             stat2Value.setText(t.diagnosticScore + "/20");
             stat2Caption.setText("Diagnostic score");
-            updateGoldTracker(t);
-        }
-    }
-
-    /** Updates the Gold Tutor progress bar and status label using completed sessions & rating. */
-    private void updateGoldTracker(Tutor tutor) {
-        if (goldProgressBox == null || fileManager == null) {
-            return;
-        }
-
-        Session[] allSessions = new Session[200];
-        int totalSessions = fileManager.loadSessions(allSessions, users, userCount);
-
-        int completed = 0;
-        for (int i = 0; i < totalSessions; i++) {
-            Session s = allSessions[i];
-            if (s != null && s.tutor != null
-                    && s.tutor.userId.equals(tutor.userId)
-                    && "COMPLETED".equalsIgnoreCase(s.status)) {
-                completed++;
-            }
-        }
-
-        double avgRating = tutor.getAverageRating();
-        if (tutor instanceof GoldTutor) {
-            if (goldTierHeaderLabel != null) {
-                goldTierHeaderLabel.setText("GOLD TUTOR UNLOCKED (Max RM15.00/hr)");
-            }
-            if (goldProgressBar != null) {
-                goldProgressBar.setProgress(1.0);
-            }
-            if (goldProgressLabel != null) {
-                goldProgressLabel.setText(
-                    completed + " completed session(s) | Rating: " + String.format("%.1f", avgRating) + "/5.0"
-                );
-            }
-        } else {
-            double sessionRatio = Math.min(1.0, completed / 5.0);
-            double ratingRatio = Math.min(1.0, avgRating / 4.5);
-            if (goldTierHeaderLabel != null) {
-                goldTierHeaderLabel.setText("Gold Tutor Progression (Standard Tier)");
-            }
-            if (goldProgressBar != null) {
-                goldProgressBar.setProgress((sessionRatio + ratingRatio) / 2.0);
-            }
-            if (goldProgressLabel != null) {
-                goldProgressLabel.setText(
-                    completed + "/5 completed sessions | Rating: " + String.format("%.1f", avgRating) + "/4.5 required"
-                );
-            }
         }
     }
 

@@ -5,78 +5,204 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox stylesheets="@student-theme.css" styleClass="page-content" alignment="CENTER_LEFT" prefHeight="480.0" prefWidth="620.0" spacing="12.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="eduhelper.wix1002.TutorNegotiationController">
-   <padding>
-      <Insets bottom="25.0" left="35.0" right="35.0" top="25.0" />
-   </padding>
-   <children>
-      <Label styleClass="page-title" text="Tutor Matching &amp; Rate Negotiation">
-         <font>
-            <Font name="System Bold" size="22.0" />
-         </font>
-      </Label>
-      <Separator prefWidth="200.0" />
-
-      <!-- Tutor Selection via Matcher -->
-      <HBox alignment="CENTER_LEFT" spacing="10.0">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="tutor-page-scroll"
+           stylesheets="@student-theme.css"
+           xmlns="http://javafx.com/javafx/27.0.1.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="eduhelper.wix1002.TutorNegotiationController">
+   <content>
+      <VBox styleClass="tutor-page-content">
          <children>
-            <Label text="Select Matched Tutor:" />
-            <ComboBox fx:id="tutorComboBox" onAction="#handleTutorSelected" prefWidth="280.0" promptText="Choose a tutor..." />
-         </children>
-      </HBox>
-
-      <Label fx:id="tutorInfoLabel" text="Tutor: - | Asking Rate: RM0.00/hr">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </Label>
-      
-      
-      <!-- Tutor profile (feature: student checks the tutor before offering) -->
-      <Button fx:id="viewProfileBtn" mnemonicParsing="false" onAction="#handleViewProfile" styleClass="secondary-button" text="View Tutor Profile" />
-      <Label fx:id="profileTitleLabel" styleClass="text-bold" text="" />
-      <Label fx:id="profileLabel" styleClass="text-muted" text="" wrapText="true" />
-      
-      <Label fx:id="statusLabel" text="Status: NEGOTIATING">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="roundsLeftLabel" text="Rounds Left: 3">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="counterOfferLabel" text="Tutor Counter-Offer: None yet">
-         <font>
-            <Font name="System Bold" size="15.0" />
-         </font>
-      </Label>
-
-      <Separator prefWidth="200.0" />
-
-      <!-- Hours & Hourly Offer Inputs -->
-      <HBox alignment="CENTER_LEFT" spacing="12.0">
+      <!-- Page introduction -->
+      <VBox spacing="7.0" styleClass="tutor-page-heading">
          <children>
-            <Label text="Session Hours:" />
-            <TextField fx:id="hoursTextField" prefHeight="35.0" prefWidth="70.0" text="1" />
-            <Label text="Hourly Offer (RM):" />
-            <TextField fx:id="offerTextField" prefHeight="35.0" prefWidth="120.0" promptText="e.g. 12.00" />
+            <Label styleClass="eyebrow" text="YOUR NEXT STUDY PARTNER" />
+            <Label styleClass="tutor-page-title" text="Find a tutor who gets you." />
+            <Label styleClass="tutor-page-subtitle"
+                   text="Explore peer tutors who can help with your course, at a rate that works for you."
+                   wrapText="true" />
          </children>
-      </HBox>
+      </VBox>
 
-      <HBox alignment="CENTER_LEFT" spacing="12.0">
+      <!-- What the matching engine uses -->
+      <VBox spacing="9.0" styleClass="match-context-card">
          <children>
-            <Button fx:id="makeOfferBtn" mnemonicParsing="false" onAction="#handleMakeOffer" prefHeight="35.0" prefWidth="120.0" styleClass="primary-button" text="Make Offer" />
-            <Button fx:id="acceptCounterBtn" disable="true" mnemonicParsing="false" onAction="#handleAcceptCounter" prefHeight="35.0" prefWidth="160.0" styleClass="secondary-button" text="Accept Counter-Offer" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label styleClass="card-kicker" text="YOUR MATCHING PREFERENCES" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="quiet-tag" text="PERSONALISED MATCHES" />
+               </children>
+            </HBox>
+            <Label fx:id="studentContextLabel" styleClass="student-context-value"
+                   text="Course · Budget · Learning mode" wrapText="true" />
+            <Label styleClass="helper-copy"
+                   text="Tutors are matched using your course, hourly budget and preferred teaching mode."
+                   wrapText="true" />
          </children>
-         
-          <!-- EduBuddy mascot (AI offer coach) is added here by the controller -->
-      </HBox>
-   </children>
-</VBox>
+      </VBox>
+
+      <!-- Matched tutor selection -->
+      <VBox spacing="12.0" styleClass="surface-card">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <VBox spacing="3.0">
+                     <Label styleClass="section-title" text="Tutors for you" />
+                     <Label styleClass="helper-copy" text="Choose a tutor to see their details and start a conversation." />
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="matchCountLabel" styleClass="match-count-pill" text="Finding matches…" />
+               </children>
+            </HBox>
+            <ComboBox fx:id="tutorComboBox" maxWidth="Infinity" onAction="#handleTutorSelected"
+                      prefHeight="44.0" promptText="Select a matched tutor…" />
+            <VBox spacing="8.0" styleClass="selected-tutor-panel">
+               <children>
+                  <Label styleClass="card-kicker" text="SELECTED TUTOR" />
+                  <Label fx:id="tutorInfoLabel" styleClass="tutor-info-label"
+                         text="Choose a tutor to see their matching information."
+                         wrapText="true" />
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+               <children>
+                  <Button fx:id="viewProfileBtn" mnemonicParsing="false" onAction="#handleViewProfile"
+                          styleClass="secondary-button" text="View tutor profile" />
+                  <Label styleClass="helper-copy" text="Check their experience and reviews before making an offer."
+                         wrapText="true" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+
+      <!-- Tutor profile, filled when the student presses View tutor profile -->
+      <VBox spacing="9.0" styleClass="surface-card profile-card">
+         <children>
+            <Label styleClass="card-kicker" text="GET TO KNOW YOUR TUTOR" />
+            <Label fx:id="profileTitleLabel" styleClass="section-title" text="Tutor profile" />
+            <GridPane hgap="18.0" vgap="10.0" styleClass="profile-grid">
+               <children>
+                  <Label styleClass="profile-key" text="Tier" GridPane.rowIndex="0" />
+                  <Label fx:id="pTierLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                  <Label styleClass="profile-key" text="Qualification" GridPane.rowIndex="1" />
+                  <Label fx:id="pQualLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label styleClass="profile-key" text="Course" GridPane.rowIndex="2" />
+                  <Label fx:id="pCourseLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label styleClass="profile-key" text="Teaching mode" GridPane.rowIndex="3" />
+                  <Label fx:id="pModeLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label styleClass="profile-key" text="Hourly rate" GridPane.rowIndex="4" />
+                  <Label fx:id="pRateLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label styleClass="profile-key" text="Rating" GridPane.rowIndex="5" />
+                  <Label fx:id="pRatingLabel" styleClass="profile-value" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+               </children>
+               <columnConstraints>
+                  <ColumnConstraints minWidth="120.0" prefWidth="130.0" />
+                  <ColumnConstraints hgrow="ALWAYS" />
+               </columnConstraints>
+            </GridPane>
+            <Separator />
+            <Label styleClass="card-kicker" text="STUDENT REVIEWS" />
+            <Label fx:id="profileLabel" styleClass="profile-detail-label"
+                   text="View a tutor profile to see their tier, qualification score, teaching mode and student reviews."
+                   wrapText="true" />
+         </children>
+      </VBox>
+
+      <!-- Offer and negotiation -->
+      <VBox spacing="13.0" styleClass="surface-card negotiation-card">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <VBox spacing="3.0">
+                     <Label styleClass="section-title" text="Plan your session" />
+                     <Label styleClass="helper-copy" text="Set the session length and suggest an hourly rate." />
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="statusLabel" styleClass="status-pill" text="Status: Ready to make an offer"
+                         wrapText="true" />
+               </children>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="negotiation-meta-row">
+               <children>
+                  <Label fx:id="roundsLeftLabel" styleClass="helper-copy" text="Rounds left: 3" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="counterOfferLabel" styleClass="offer-status-label"
+                         text="Tutor counter-offer: None yet" wrapText="true" />
+               </children>
+            </HBox>
+            <Separator />
+
+            <HBox alignment="TOP_LEFT" spacing="14.0">
+               <children>
+                  <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+                     <Label styleClass="field-caption" text="SESSION LENGTH" />
+                     <TextField fx:id="hoursTextField" prefHeight="43.0" text="1" promptText="e.g. 2" />
+                     <Label styleClass="helper-copy" text="Number of hours" />
+                  </VBox>
+                  <VBox spacing="7.0" HBox.hgrow="ALWAYS">
+                     <Label styleClass="field-caption" text="HOURLY RATE (RM)" />
+                     <TextField fx:id="offerTextField" prefHeight="43.0" promptText="e.g. 12.00" />
+                     <Label styleClass="helper-copy" text="Enter your offer or review the tutor's counter-offer" wrapText="true" />
+                  </VBox>
+               </children>
+            </HBox>
+
+            <VBox spacing="4.0" styleClass="estimate-panel">
+               <children>
+                  <Label styleClass="card-kicker" text="COST PREVIEW" />
+                  <Label fx:id="estimateLabel" styleClass="estimate-value"
+                         text="Choose a tutor to preview your estimated session total." wrapText="true" />
+                  <Label styleClass="helper-copy"
+                         text="Your final total is based on the hourly rate agreed by both sides."
+                         wrapText="true" />
+               </children>
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button fx:id="makeOfferBtn" defaultButton="true" mnemonicParsing="false"
+                          onAction="#handleMakeOffer" styleClass="primary-button" text="Send offer" />
+                  <Button fx:id="acceptCounterBtn" disable="true" mnemonicParsing="false"
+                          onAction="#handleAcceptCounter" styleClass="secondary-button"
+                          text="Accept counter-offer" />
+               </children>
+            </HBox>
+
+            <!-- Next-step guide: tells the student exactly what happens now -->
+            <Label fx:id="nextStepLabel" styleClass="next-step-label" wrapText="true"
+                   text="Pick a tutor above, then send your first offer to start the conversation." />
+
+            <!-- Conversation log: every offer / counter / accept appears here -->
+            <VBox spacing="6.0" styleClass="chat-panel">
+               <children>
+                  <Label styleClass="card-kicker" text="NEGOTIATION CONVERSATION" />
+                  <TextArea fx:id="chatArea" editable="false" prefHeight="150.0" wrapText="true"
+                            styleClass="chat-area" />
+                  <Label styleClass="helper-copy"
+                         text="This log shows every message from you and the tutor, in order - like a chat."
+                         wrapText="true" />
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+
+      <!-- EduBuddy is inserted here by the existing controller -->
+      <VBox fx:id="buddyContainer" styleClass="buddy-slot" />
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="26.0" />
+         </padding>
+      </VBox>
+   </content>
+</ScrollPane>

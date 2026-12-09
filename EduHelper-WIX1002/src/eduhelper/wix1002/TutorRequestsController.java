@@ -22,6 +22,8 @@ public class TutorRequestsController {
     @FXML private Button rejectOfferBtn;
     @FXML private javafx.scene.control.Label contactTitleLabel;
     @FXML private javafx.scene.control.Label contactLabel;
+    @FXML private javafx.scene.control.TextArea chatArea;
+    @FXML private javafx.scene.control.Label nextStepLabel;
 
     private final AIHelper aiHelper = new AIHelper();
 
@@ -197,17 +199,30 @@ public class TutorRequestsController {
             statusLabel.setText("Status: Waiting for Student to respond to your RM" + String.format("%.2f", s.agreedPrice) + "/hr counter");
             disableButtons();
         }
+
+        // Conversation view (bug 2): chat log + next-step guide for the tutor.
+        if (chatArea != null) {
+            chatArea.setText(s.getChatLog());
+            chatArea.setScrollTop(Double.MAX_VALUE);
+        }
+        if (nextStepLabel != null) {
+            nextStepLabel.setText("What happens next: " + s.getNextStepGuide(false));
+        }
     }
 
     @FXML
     public void handleAcceptOffer(ActionEvent event) {
         if (selectedSession == null) return;
         selectedSession.acceptSession(selectedSession.agreedPrice, selectedSession.hours);
+        // Add the acceptance to the conversation log.
+        selectedSession.logTutorAccept(tutor);
         fileManager.saveSessions(sessions, sessionCount);
 
         showAlert(Alert.AlertType.INFORMATION, "Deal Accepted",
-                "Session " + selectedSession.sessionId + " confirmed at RM" + selectedSession.agreedPrice + "/hr!");
-        refreshRequestList();
+                "Session " + selectedSession.sessionId + " confirmed at RM" + selectedSession.agreedPrice + "/hr!\n\n"
+                + "Next: check the student's contact below and arrange your class.\n"
+                + "The student will take Test 2 after your session.");
+        displaySession(selectedSession);
     }
 
     @FXML
@@ -223,12 +238,17 @@ public class TutorRequestsController {
 
             int nextRoundsLeft = selectedSession.getRoundsLeft() - 1;
             selectedSession.sendCounterToStudent(counter, nextRoundsLeft);
+            // Add the counter to the conversation log.
+            selectedSession.logTutorCounter(tutor, counter);
             fileManager.saveSessions(sessions, sessionCount);
 
             if (selectedSession.status.equals("CANCELLED")) {
                 showAlert(Alert.AlertType.INFORMATION, "Negotiation Ended", "Max rounds reached. Session cancelled.");
             } else {
-                showAlert(Alert.AlertType.INFORMATION, "Counter Sent", "Sent counter-offer of RM" + counter + "/hr to student.");
+                showAlert(Alert.AlertType.INFORMATION, "Counter Sent",
+                        "Sent counter-offer of RM" + counter + "/hr to student.\n\n"
+                        + "Next: wait for the student to respond - you will see\n"
+                        + "their answer the next time you open this page.");
             }
             counterOfferField.clear();
             refreshRequestList();
@@ -242,9 +262,13 @@ public class TutorRequestsController {
     public void handleRejectOffer(ActionEvent event) {
         if (selectedSession == null) return;
         selectedSession.cancelSession();
+        // Add the decline to the conversation log.
+        selectedSession.logTutorDecline(tutor);
         fileManager.saveSessions(sessions, sessionCount);
 
-        showAlert(Alert.AlertType.INFORMATION, "Request Declined", "Session " + selectedSession.sessionId + " has been cancelled.");
+        showAlert(Alert.AlertType.INFORMATION, "Request Declined",
+                "Session " + selectedSession.sessionId + " has been cancelled.\n"
+                + "The student can send a new offer to another tutor.");
         refreshRequestList();
     }
 
