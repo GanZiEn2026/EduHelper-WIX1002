@@ -3,10 +3,12 @@ package eduhelper.wix1002;
 import java.io.InputStream;
 import java.util.function.Supplier;
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -15,6 +17,8 @@ import javafx.scene.layout.VBox;
 /**
  * A reusable study buddy panel. The mascot gives the student a visual guide,
  * while the action button runs a real helper task and shows its result.
+ * Bug 1 fix: the speech bubble follows the page width and long AI answers
+ * scroll inside a fixed-height area instead of being cut off.
  */
 public class EduBuddy extends HBox {
 
@@ -23,6 +27,7 @@ public class EduBuddy extends HBox {
     private final Label bubbleLabel = new Label();
     private final Button actionButton = new Button();
     private final ProgressIndicator spinner = new ProgressIndicator();
+    private final ScrollPane bubbleScroll = new ScrollPane(bubbleLabel);
 
     public EduBuddy() {
         this("Hi! I'm EduBuddy. Tell me what you're working on and I'll help you take the next step.");
@@ -45,7 +50,15 @@ public class EduBuddy extends HBox {
         bubbleLabel.setText(greeting);
         bubbleLabel.setWrapText(true);
         bubbleLabel.getStyleClass().add("buddy-message");
-        bubbleLabel.setMaxWidth(620);
+        // Bug 1 fix: no fixed max width - the bubble stretches with the page.
+        bubbleLabel.setMaxWidth(Double.MAX_VALUE);
+
+        bubbleScroll.setFitToWidth(true);
+        bubbleScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        bubbleScroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        bubbleScroll.setMaxHeight(200);   // long AI answers scroll instead of clipping
+        bubbleScroll.setStyle("-fx-background-color: transparent; -fx-border-color: transparent;");
+        bubbleScroll.setPadding(new Insets(0));
 
         statusLabel.getStyleClass().add("buddy-status");
         Label nameLabel = new Label("EduBuddy");
@@ -59,10 +72,11 @@ public class EduBuddy extends HBox {
         actionButton.setManaged(false);
         actionButton.getStyleClass().add("buddy-action");
 
-        VBox copy = new VBox(6, nameLabel, statusLabel, bubbleLabel, actionButton);
+        VBox copy = new VBox(6, nameLabel, statusLabel, bubbleScroll, actionButton);
         copy.setAlignment(Pos.CENTER_LEFT);
         copy.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(copy, javafx.scene.layout.Priority.ALWAYS);
+        HBox.setHgrow(bubbleScroll, javafx.scene.layout.Priority.ALWAYS);
 
         VBox avatarBox = new VBox(avatarView);
         avatarBox.setAlignment(Pos.CENTER);
@@ -80,6 +94,7 @@ public class EduBuddy extends HBox {
     /** Show a message from the mascot without making an AI call. */
     public void say(String message) {
         bubbleLabel.setText(message);
+        bubbleScroll.setVvalue(0);   // start reading from the top
     }
 
     /** Update the small status beside the mascot instead of displaying text faces. */
