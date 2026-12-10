@@ -1,2 +1,6 @@
 S004|T003|5||SES007
 S008|T004|5|Tutor See explain very well|SES010
+S004|T004|4|very patient|SES012
+S004|T005|5|explain very well and patient|SES016
+S009|T005|5|tutor has very clear logic|SES017
+S009|T005|5|Tutor has very strong fundamental in teaching|SES018

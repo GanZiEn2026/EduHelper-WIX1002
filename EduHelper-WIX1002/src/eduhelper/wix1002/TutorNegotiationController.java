@@ -40,13 +40,14 @@ public class TutorNegotiationController {
 
     private final Matcher matcher = new Matcher();
     private final AIHelper aiHelper = new AIHelper();
-    
+
     // EduBuddy - the little AI mascot with the offer-coach button.
     private final EduBuddy buddy = new EduBuddy(
             "Hi, I'm EduBuddy. Choose a tutor and I can help you work out a fair hourly offer.");
 
-
     private Student student;
+    private User[] allUsers;
+    private int allUserCount;
     private Tutor[] matchedTutors;
     private Tutor selectedTutor;
     private Session session;
@@ -58,6 +59,8 @@ public class TutorNegotiationController {
 
     public void initData(Student s, User[] users, int userCount, FileManager fm, Session[] allSessions, int count) {
         this.student = s;
+        this.allUsers = users;
+        this.allUserCount = userCount;
         this.fileManager = fm;
         this.sessions = allSessions;
         this.sessionCount = count;
@@ -68,7 +71,7 @@ public class TutorNegotiationController {
         if (counterOfferLabel != null) {
             counterOfferLabel.setWrapText(true);
         }
-        
+
         // Place EduBuddy in its own section so it does not interrupt the matching flow.
         if (buddyContainer != null && buddy.getParent() == null) {
             buddy.setMaxWidth(Double.MAX_VALUE);
@@ -100,9 +103,7 @@ public class TutorNegotiationController {
             profileLabel.setWrapText(true);
         }
 
-        if (this.fileManager != null && this.sessions != null) {
-            this.sessionCount = this.fileManager.loadSessions(this.sessions, users, userCount);
-        }
+        reloadSessionsFromDisk();
 
         Tutor[] allTutors = new Tutor[userCount];
         int tutorCount = 0;
@@ -116,8 +117,14 @@ public class TutorNegotiationController {
         try {
             matchedTutors = matcher.findMatchingTutors(student, allTutors, tutorCount);
 
+            String previousTutorId = (selectedTutor != null) ? selectedTutor.userId : null;
             tutorComboBox.getItems().clear();
-            for (Tutor t : matchedTutors) {
+            int selectedIdx = 0;
+            for (int i = 0; i < matchedTutors.length; i++) {
+                Tutor t = matchedTutors[i];
+                if (previousTutorId != null && previousTutorId.equals(t.userId)) {
+                    selectedIdx = i;
+                }
                 String tMode = (t.teachingMode == null || t.teachingMode.isEmpty()) ? "Online" : t.teachingMode;
                 String tutorTier = (t instanceof GoldTutor) ? "Gold" : "Standard";
                 String tutorRating = String.format("%.1f", t.getAverageRating());
@@ -130,8 +137,8 @@ public class TutorNegotiationController {
             if (matchCountLabel != null) {
                 matchCountLabel.setText(matchedTutors.length + " MATCH" + (matchedTutors.length == 1 ? "" : "ES"));
             }
-            tutorComboBox.getSelectionModel().selectFirst();
-            startSessionWithTutor(matchedTutors[0]);
+            tutorComboBox.getSelectionModel().select(selectedIdx);
+            startSessionWithTutor(matchedTutors[selectedIdx]);
 
         } catch (NoTutorFound e) {
             if (matchCountLabel != null) {
@@ -153,8 +160,15 @@ public class TutorNegotiationController {
         }
     }
 
+    public void reloadSessionsFromDisk() {
+        if (this.fileManager != null && this.sessions != null && this.allUsers != null) {
+            this.sessionCount = this.fileManager.loadSessions(this.sessions, this.allUsers, this.allUserCount);
+        }
+    }
+
     @FXML
     public void handleTutorSelected(ActionEvent event) {
+        reloadSessionsFromDisk();
         int index = tutorComboBox.getSelectionModel().getSelectedIndex();
         if (matchedTutors != null && index >= 0 && index < matchedTutors.length) {
             startSessionWithTutor(matchedTutors[index]);
@@ -204,7 +218,6 @@ public class TutorNegotiationController {
         roundsLeftLabel.setText("Rounds left: " + session.getRoundsLeft());
         updateEstimate();
 
-        
         // EduBuddy comments on the new tutor selection.
         if (buddy != null) {
             buddy.say("You picked " + tutor.name + " ("

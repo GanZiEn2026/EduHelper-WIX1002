@@ -28,10 +28,12 @@ public class TutorRequestsController {
     private final AIHelper aiHelper = new AIHelper();
 
     private Tutor tutor;
+    private User[] allUsers;
+    private int allUserCount;
     private FileManager fileManager;
     private Session[] sessions;
     private int sessionCount;
-    
+
     // EduBuddy mascot - announces each request with a friendly voice.
     private final EduBuddy buddy = new EduBuddy(
             "Hi, I'm EduBuddy. Select a request and I'll summarise the key details for you.");
@@ -41,7 +43,13 @@ public class TutorRequestsController {
     private Session selectedSession;
 
     public void initData(Tutor t, FileManager fm, Session[] allSessions, int count) {
+        initData(t, null, 0, fm, allSessions, count);
+    }
+
+    public void initData(Tutor t, User[] users, int userCount, FileManager fm, Session[] allSessions, int count) {
         this.tutor = t;
+        this.allUsers = users;
+        this.allUserCount = userCount;
         this.fileManager = fm;
         this.sessions = allSessions;
         this.sessionCount = count;
@@ -49,7 +57,7 @@ public class TutorRequestsController {
         if (studentInfoLabel != null) {
             studentInfoLabel.setWrapText(true);
         }
-        
+
         // Drop EduBuddy into the page (last child of the VBox).
         if (requestComboBox != null && buddy.getParent() == null) {
             javafx.scene.Parent page = requestComboBox.getParent();
@@ -78,19 +86,31 @@ public class TutorRequestsController {
             }
         }
 
-
         refreshRequestList();
     }
 
+    private void reloadSessionsFromDisk() {
+        if (this.fileManager != null && this.sessions != null && this.allUsers != null) {
+            this.sessionCount = this.fileManager.loadSessions(this.sessions, this.allUsers, this.allUserCount);
+        }
+    }
+
     private void refreshRequestList() {
+        reloadSessionsFromDisk();
+
+        String previousSessionId = (selectedSession != null) ? selectedSession.sessionId : null;
         tutorRequests = new Session[sessionCount];
         requestCount = 0;
         requestComboBox.getItems().clear();
 
+        int selectedIdx = 0;
         for (int i = 0; i < sessionCount; i++) {
             Session s = sessions[i];
             if (s.tutor != null && s.tutor.userId.equals(tutor.userId)
                     && (s.isPendingTutor() || s.isPendingStudent() || s.status.equals("ACCEPTED"))) {
+                if (previousSessionId != null && previousSessionId.equals(s.sessionId)) {
+                    selectedIdx = requestCount;
+                }
                 tutorRequests[requestCount] = s;
                 requestCount++;
 
@@ -109,8 +129,8 @@ public class TutorRequestsController {
         }
 
         if (requestCount > 0) {
-            requestComboBox.getSelectionModel().selectFirst();
-            displaySession(tutorRequests[0]);
+            requestComboBox.getSelectionModel().select(selectedIdx);
+            displaySession(tutorRequests[selectedIdx]);
         } else {
             studentInfoLabel.setText("No active student requests right now.");
             offerDetailsLabel.setText("-");
@@ -121,6 +141,7 @@ public class TutorRequestsController {
 
     @FXML
     public void handleRequestSelected(ActionEvent event) {
+        reloadSessionsFromDisk();
         int index = requestComboBox.getSelectionModel().getSelectedIndex();
         if (index >= 0 && index < requestCount) {
             displaySession(tutorRequests[index]);
@@ -145,7 +166,7 @@ public class TutorRequestsController {
                         + String.format("%.2f", s.agreedPrice) + "/hr counter-offer.");
             }
         }
-        
+
         String baseStudentInfo = "Student: " + st.name + " (" + st.userId + ") | Course: "
                 + st.courseCode + " - " + st.topic + " | Mode: " + studentMode
                 + " | Pre-Test: " + st.test1score + "/5";

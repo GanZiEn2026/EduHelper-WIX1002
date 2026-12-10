@@ -1,17 +1,39 @@
 ===== EduHelper Summary Report =====
 
 --- Students ---
-Mariah (S001) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
-Test (S002) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
-SEE (S003) : Pre-Test 0/5, Post-Test 0/5, Improvement 0
+Mariah (S001) [Online] : Pre-Test 0/5, Post-Test 0/5, Improvement 0
+Test (S002) [Online] : Pre-Test 0/5, Post-Test 0/5, Improvement 0
+Nihao (S003) [Online] : Pre-Test 3/5, Post-Test 0/5, Improvement -3
+Zi (S004) [Online] : Pre-Test 0/5, Post-Test 0/5, Improvement 0
+Martin (S005) [Online] : Pre-Test 1/5, Post-Test 0/5, Improvement -1
+Dragon (S006) [Online] : Pre-Test 3/5, Post-Test 0/5, Improvement -3
+doggie (S007) [Online] : Pre-Test 4/5, Post-Test 0/5, Improvement -4
+Ali (S008) [Online] : Pre-Test 2/5, Post-Test 0/5, Improvement -2
+Adam (S009) [Online] : Pre-Test 0/5, Post-Test 0/5, Improvement 0
 
 --- Tutors ---
-Tutor (T001) : Average rating 0.0/5 from 0 rating(s)
-Minions (T002) : Average rating 0.0/5 from 0 rating(s)
-SEE (T003) : Average rating 0.0/5 from 0 rating(s)
+Pang (T001) [Either] : Average rating 0.0/5 from 0 rating(s)
+Buhao (T002) [Online] : Average rating 0.0/5 from 0 rating(s)
+Gan Zi En (T003) [Either] : Average rating 5.0/5 from 1 rating(s)
+See Jing Xian (T004) [Online] : Average rating 4.5/5 from 2 rating(s)
+Aisyah (T005) [Either] : Average rating 5.0/5 from 3 rating(s)
 
 --- Sessions ---
 SES001 : COMPLETED | Total cost RM10.0 | Score improvement 0
 SES002 : ACCEPTED | Total cost RM10.0 | Score improvement 0
 SES003 : ACCEPTED | Total cost RM10.0 | Score improvement 0
 SES004 : ACCEPTED | Total cost RM8.0 | Score improvement 0
+SES005 : ACCEPTED | Total cost RM10.0 | Score improvement 0
+SES006 : ACCEPTED | Total cost RM10.0 | Score improvement 0
+SES007 : COMPLETED | Total cost RM10.0 | Score improvement -2
+SES008 : ACCEPTED | Total cost RM10.0 | Score improvement -4
+SES009 : PENDING_TUTOR:2 | Total cost RM9.25 | Score improvement -4
+SES010 : COMPLETED | Total cost RM9.0 | Score improvement 1
+SES011 : CANCELLED | Total cost RM6.0 | Score improvement -2
+SES012 : COMPLETED | Total cost RM9.0 | Score improvement 1
+SES013 : PENDING_TUTOR:3 | Total cost RM10.0 | Score improvement -2
+SES014 : PENDING_TUTOR:2 | Total cost RM9.0 | Score improvement -2
+SES015 : PENDING_TUTOR:3 | Total cost RM16.0 | Score improvement -3
+SES016 : COMPLETED | Total cost RM10.0 | Score improvement 2
+SES017 : COMPLETED | Total cost RM10.5 | Score improvement 2
+SES018 : COMPLETED | Total cost RM10.5 | Score improvement 2

@@ -1,0 +1,28 @@
+==========================================
+        EDUHELPER SESSION RECEIPT         
+==========================================
+Session ID   : SES017
+Status       : COMPLETED
+
+--- People ---
+Student      : Adam (S009)
+Mode Pref    : Online
+Contact      : 0183638765
+Tutor        : Aisyah (T005)
+Mode Pref    : Either
+Contact      : 0123977754
+
+--- Payment ---
+Agreed rate  : RM10.5/hr
+Hours        : 1
+TOTAL        : RM10.5
+
+--- Learning Record ---
+Pre-Test 1   : 3/5
+Post-Test 2  : 5/5
+Improvement  : 2 point(s)
+
+--- Review ---
+Rating       : 5/5 stars
+==========================================
+Thank you for using EduHelper!

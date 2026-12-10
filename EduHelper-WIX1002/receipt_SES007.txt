@@ -1,0 +1,28 @@
+==========================================
+        EDUHELPER SESSION RECEIPT         
+==========================================
+Session ID   : SES007
+Status       : COMPLETED
+
+--- People ---
+Student      : Zi (S004)
+Mode Pref    : Online
+Contact      : 01111149698
+Tutor        : Gan Zi En (T003)
+Mode Pref    : Either
+Contact      : 01111149698
+
+--- Payment ---
+Agreed rate  : RM10.0/hr
+Hours        : 1
+TOTAL        : RM10.0
+
+--- Learning Record ---
+Pre-Test 1   : 5/5
+Post-Test 2  : 3/5
+Improvement  : -2 point(s)
+
+--- Review ---
+Rating       : 5/5 stars
+==========================================
+Thank you for using EduHelper!

@@ -2285,3 +2285,654 @@ Q5 [HARD]: Given double d = 9.75; and int i = (int) d; what is the value of i an
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Since Zi has mastered the fundamentals, here are 3 challenging exercises that push into problem-solving territory — each targeting a different skill beyond basic syntax:
+
+## Exercise 1: Digit Detective
+Write a program that reads an integer and determines whether it's a **"happy number"** — repeatedly replace the number with the sum of the squares of its digits, and check whether the sequence eventually reaches 1 (or loops forever).
+
+**Hint:** Use a `HashSet` to detect cycles — if a number reappears, you're stuck in a loop.
+
+## Exercise 2: Reverse with Constraints
+Reverse the words in a sentence **in-place** (e.g., `"java is fun"` → `"fun is java"`) without using `split()`, `StringBuilder.reverse()`, or any built-in reverse functionality.
+
+**Hint:** Try reversing the entire character array first, then reversing each word individually.
+
+## Exercise 3: Custom Matrix Spiral
+Given an `n × n` 2D array filled with numbers, print them in **spiral order** (clockwise from the top-left corner), and handle the edge cases for non-square `n × m` matrices.
+
+**Hint:** Track four boundaries (top, bottom, left, right) and shrink them inward as you traverse each side.
+
+---
+
+**Tutor notes:** These three exercises test loop control + data structures (Exercise 1), array manipulation without library crutches (Exercise 2), and 2D array traversal with boundary logic (Exercise 3). Encourage Zi to verbalize her reasoning before coding — since she's scored 100%, the goal now is strengthening *problem decomposition*, not syntax. If she finishes early, ask her to analyze the time/space complexity of each solution.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct entry point (main method) of a standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static main(String args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q2 [MEDIUM]: Java source code (.java) is compiled by javac into which intermediate form that is executed by the JVM?
+   A. Machine code
+   B. Bytecode (.class files)
+   C. Assembly code
+   D. Source object files
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [EASY]: Which statement about Java is TRUE?
+   A. Java is platform-dependent and compiles directly to machine code
+   B. Java is a low-level procedural language
+   C. Java is platform-independent, following the principle "Write Once, Run Anywhere"
+   D. Java source files execute directly without compilation
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is used to declare a constant in Java?
+   A. const
+   B. constant
+   C. static
+   D. final
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q5 [MEDIUM]: What will be the result of the integer expression 7 / 2 in Java?
+   A. 3.5
+   B. 3.0
+   C. 3
+   D. 4
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 2 / 4
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Report: Student Zi
+**Topic: Java Compilation Basics & Syntax Fundamentals**
+
+## Summary of Missed Questions
+1. **Java bytecode file extension** — Student selected B instead of the correct answer (C), suggesting confusion about the output of the `javac` compiler. The correct concept: `javac` compiles `FileName.java` into `FileName.class` files containing JVM-executable bytecode. Selecting a wrong option here often means the student is conflating intermediate bytecode output with either source files, executable binaries (like `.exe` from compiled C/C++), or compiler log/intermediate files.
+2. **Java comment syntax** — Student selected A instead of the correct answer (C), indicating a partial or incorrect mental model of Java's comment forms. Java supports `//` single-line comments, `/* ... */` multi-line comments, and `/** ... */` documentation (Javadoc) comments. Missing this question typically means the student knows only one comment style or misremembers which forms are valid combinations.
+
+## Recommended Tutor Focus (in priority order)
+
+- **Prioritize the compilation pipeline first (Question 1 concept).** This is the more consequential gap: without understanding that `.java` → (javac) → `.class` bytecode → (JVM/java) → execution, the student will struggle to debug build errors, locate compiled classes, or understand why Java is "write once, run anywhere." Walk through an actual compile-and-run demonstration: create `Hello.java`, run `javac Hello.java`, and point out the generated `Hello.class` file and the resulting `Main-Class: Hello` bytecode structure.
+- **Reinforce comment syntax through contrast, not memorization.** Have the student practice distinguishing `//`, `/* */`, and `/** */` by writing a small class that uses all three. Emphasize that the question was likely a "select all valid forms" style — the student may have chosen only one style (A) not realizing multiple forms are valid, which is a *question-reading* issue as much as a syntax issue.
+- **Connect the two concepts with a quick practical exercise.** Since both questions touch basic Java mechanics, have the student annotate a `.java` file with all three comment types, compile it, then identify the `.class` output. This reinforces both gaps in a single activity and builds confidence before moving on to more advanced topics (data types, control flow).
+
+AI Session Prep (For Tutor):
+# Peer Tutor Session: 3 Hands-On Exercises for Student Zi
+**Topic: Java Compilation Basics & Syntax Fundamentals**
+
+---
+
+## Exercise 1: The Compilation Pipeline Detective 🔍
+**Target:** `.java` → `javac` → `.class` bytecode → `java` → execution
+
+**Task:**
+Create a file called `Hello.java` containing a simple program that prints your name. Before compiling, write down on paper **three predictions**:
+1. What file(s) will exist in the folder *before* you run `javac`?
+2. What *new* file will appear after `javac Hello.java`?
+3. What command actually *executes* the program — and does it take `Hello` or `Hello.class` as its argument?
+
+Then run each step and check your predictions. Finally, try running `java Hello.class` and note the error — explain in one sentence why it failed.
+
+**Hint:** *The compiler's output is a "recipe" for the JVM, not a program the OS runs directly — check the extension of the new file that appears.*
+
+---
+
+## Exercise 2: The Triple-Comment Challenge 💬
+**Target:** All three valid Java comment forms (`//`, `/* */`, `/** */`)
+
+**Task:**
+Write a class called `CommentDemo.java` that uses **all three comment styles**:
+- one `//` comment explaining a single line of code,
+- one `/* ... */` block comment (spanning at least 2 lines) describing the class purpose,
+- one `/** ... */` Javadoc comment above a method.
+
+Your tutor will then **delete one comment symbol at random** (e.g., remove one `/` or `*`) — your job is to identify *which* comment broke and *why* it no longer compiles or behaves differently.
+
+**Hint:** *Javadoc comments aren't just decorative — they're what the `javadoc` tool reads; all three start with the same character but diverge on the second.*
+
+---
+
+## Exercise 3: Comment the Bytecode Journey 📦
+**Target:** Combining both concepts (comments + compilation output)
+
+**Task:**
+Create a file named `Journey.java` that:
+1. Uses a Javadoc comment (`/** */`) at the top stating what the program does,
+2. Prints `"Source: Journey.java"` in one statement and `"Bytecode: ?"` in another — but **you must replace the `?` yourself with the correct filename and extension** before compiling.
+
+Compile it with `javac`, list the directory contents (using `dir` or `ls`), and verify the printed output matches the actual file that appeared. If the print statement's `?` guess is wrong, fix it, recompile, and re-verify.
+
+**Hint:** *Comments vanish from the compiled output — only the code between the braces survives into the `.class` file, so check what `javac` actually names the result (it takes the class name, not the file name of your comments).*
+
+---
+
+### Tutor Notes
+- **Exercise 1 is the priority** — start there since the compilation pipeline is the more consequential gap.
+- **Watch for question-reading habits** in Exercise 2: if Zi chose only one comment form originally, gently check whether she reads "valid forms" questions as single-answer.
+- **Exercise 3 is the confidence-builder** — end the session with it, and only move on to data types/control flow if she completes it without hints.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following is the correct entry point of a standalone Java application?
+   A. public static void main(String[] args)
+   B. public void start(String[] args)
+   C. static void main(int[] args)
+   D. public Main(String[] args)
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q2 [EASY]: What is the file extension of the bytecode produced when the Java compiler (javac) compiles a .java source file?
+   A. .java
+   B. .bytecode
+   C. .class
+   D. .jvm
+   Student Answer: B | Correct Answer: C (WRONG)
+
+Q3 [MEDIUM]: Which statement best explains the meaning of Java's platform independence ("Write Once, Run Anywhere")?
+   A. Java source code runs directly on the CPU without compilation
+   B. The JVM executes bytecode, so the same compiled program can run on any system with a JVM
+   C. Java programs must be recompiled for every operating system
+   D. The JVM converts source code directly into machine code at compile time
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following are valid ways to write comments in Java?
+   A. Only // for single-line comments
+   B. Only /* ... */ for multi-line comments
+   C. // for single-line comments and /* ... */ for multi-line comments
+   D. ## for single-line comments and // // for multi-line comments
+   Student Answer: A | Correct Answer: C (WRONG)
+
+==================================================
+
+==================================================
+STUDENT: Adam (S009)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Report: Adam
+
+**Topic:** Java Fundamentals (Type Casting & Array Reference Semantics)
+
+## Summary of Missed Questions
+
+| # | Concept | Student Answer | Correct Answer |
+|---|---------|---------------|----------------|
+| 1 | Narrowing cast `double` → `int` (truncation) | A | B |
+| 2 | Arrays as reference types / pass-by-value of references | D | B |
+
+## Key Conceptual Weaknesses & Recommended Tutor Focus
+
+- **Weakness 1: Narrowing type casting and truncation behavior.** Adam appears not to understand that an explicit `(int)` cast from `double` to `int` *discards* the fractional part (truncation toward zero), rather than rounding. For `(int) 9.78`, the value of `x` is `9`, not `10` (rounded) or `10`/some other result he may have assumed. This is likely the first concept to address, as it's foundational and quick to remediate.
+
+- **Weakness 2: Reference semantics — how arrays are passed to methods.** Adam likely believes the method's changes to the array are local to the method (or that a new copy is created), missing that Java passes a *copy of the reference*, so both `main` and `change` point to the *same* array object. The output is `99`, not `1` (the original value). Suggested teaching approach: draw a memory diagram showing the reference variable and the single array object on the heap.
+
+- **Recommended tutoring priority and approach:** Start with the **array reference question (#2)**, since it is the deeper conceptual gap that will recur throughout the course (objects, ArrayLists, method side effects). Then briefly cover **casting/truncation (#1)** with a quick contrast of `(int) 9.78` vs. `(int) -9.78` and `Math.round()`. Reinforce both with live tracing exercises ("predict the output before running") and simple memory diagrams to build an accurate mental model of primitives vs. references.
+
+AI Session Prep (For Tutor):
+# Peer Tutor Exercises for Adam (Java Fundamentals)
+
+## Exercise 1: Cast Detective 🔍 *(targets truncation)*
+
+```java
+public class CastDetective {
+    public static void main(String[] args) {
+        double a = 9.78;
+        double b = -9.78;
+        double c = 0.99;
+
+        System.out.println((int) a);
+        System.out.println((int) b);
+        System.out.println((int) c);
+        System.out.println(Math.round(a));
+    }
+}
+```
+
+**Task:** Predict all 4 outputs *on paper first*, then run the code and explain any mismatch.
+
+> 💡 Hint: A cast from `double` to `int` chops toward zero — it never rounds.
+
+---
+
+## Exercise 2: The Vanishing Zero 🪄 *(targets array reference semantics)*
+
+```java
+public class VanishingZero {
+    public static void main(String[] args) {
+        int[] scores = {0, 5, 10};
+        change(scores);
+        System.out.println(scores[0]);
+    }
+
+    static void change(int[] arr) {
+        arr[0] = 999;
+    }
+}
+```
+
+**Task:** Draw a memory diagram (variable box → array object on the "heap") showing what exists in `main` and in `change` at the moment `arr[0] = 999` executes. Then predict the output and verify.
+
+> 💡 Hint: How many array objects exist in this program? Count them.
+
+---
+
+## Exercise 3: Two Kinds of Parameters ⚖️ *(contrasts primitives vs. references)*
+
+```java
+public class TwoKinds {
+    public static void main(String[] args) {
+        int n = 7;
+        int[] nums = {7};
+        changeBoth(n, nums);
+        System.out.println(n);
+        System.out.println(nums[0]);
+    }
+
+    static void changeBoth(int x, int[] data) {
+        x = 100;
+        data[0] = 100;
+    }
+}
+```
+
+**Task:** Predict both printed values, then explain in one sentence *why they behave differently*.
+
+> 💡 Hint: One parameter receives a copy of the value; the other receives a copy of a pointer.
+
+---
+
+**Tutor tip:** For each exercise, have Adam commit to a written prediction *before* running — the prediction errors are exactly where his mental model needs repair. Exercise 3 is the payoff: it forces him to articulate the primitive-vs-reference distinction that Exercise 2 set up.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which component executes Java bytecode to achieve "Write Once, Run Anywhere"?
+   A. The Java Compiler (javac)
+   B. The Java Virtual Machine (JVM)
+   C. The operating system directly
+   D. The .class editor
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which of the following is the correct entry point of a standalone Java application?
+   A. public void main(String args)
+   B. public static void main(String[] args)
+   C. static void start(String[] args)
+   D. public static start(String[] args)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What is the result of evaluating the expression 7 / 2 in Java?
+   A. 3.5
+   B. 4
+   C. 3
+   D. 0
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: Given the code: double d = 9.78; int x = (int) d; what is the value of x after execution?
+   A. 10
+   B. 9
+   C. 9.78
+   D. The code causes a compilation error
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q5 [HARD]: Consider the following code:\n\npublic class Test {\n    public static void change(int[] arr) {\n        arr[0] = 99;\n    }\n    public static void main(String[] args) {\n        int[] nums = {1, 2, 3};\n        change(nums);\n        System.out.println(nums[0]);\n    }\n}\n\nWhat is the output?
+   A. 1
+   B. 99
+   C. 0
+   D. ArrayIndexOutOfBoundsException
+   Student Answer: D | Correct Answer: B (WRONG)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+**Diagnostic Summary — Student Zi: Java Platform Independence**
+
+**Context:** Zi answered **A** on the question about how Java achieves "Write Once, Run Anywhere" (WORA); the correct answer was **B**. In standard versions of this question, option A is typically "the Java compiler" and option B is "the JVM (Java Virtual Machine) executing bytecode." The analysis below assumes that framing.
+
+**Bullet Summary of Weaknesses & Tutoring Priorities:**
+
+1. **Confusing the compiler's role with the JVM's role.** Zi likely attributed platform independence to the compiler rather than the JVM. While the compiler (*javac*) does produce platform-neutral **bytecode**, it is the **JVM** — implemented separately for each platform — that actually interprets/JIT-compiles that bytecode into machine code. The tutor should first clarify the division of labor: *compiler → bytecode (platform-independent output), JVM → execution (platform-specific implementation)*.
+
+2. **Incomplete mental model of the two-stage execution pipeline.** Missing this question suggests Zi doesn't yet have the full "source code → bytecode (.class file) → JVM on any OS" pipeline internalized. A quick diagram walk-through showing the same .class file running on Windows, Linux, and macOS JVMs would directly reinforce why the *virtual machine abstraction layer* is the key to WORA.
+
+3. **Recommended first focus for the session.** Start with a concrete contrast question (e.g., "Why doesn't a C executable compiled for Windows run on Linux, but a Java .class file does?") to surface the misconception, then reinforce with the roles of *javac*, the JVM, and bytecode. Check retention by asking Zi to explain WORA in their own words before moving to related topics like JRE vs. JDK or JIT compilation.
+
+**Note:** If the actual option labels differ from the assumed A/B mapping, the tutor should adjust accordingly — but the core gap (compiler vs. JVM responsibility in platform independence) remains the most likely target.
+
+AI Session Prep (For Tutor):
+# Hands-On Exercises for Zi's Tutoring Session
+**Topic: How Java Achieves Platform Independence (WORA)**
+
+These exercises are designed to make Zi *see* the bytecode pipeline in action rather than just hear about it, directly addressing the compiler-vs-JVM misconception.
+
+---
+
+## Exercise 1: "One Compiler, Many Machines" — Inspect the Bytecode Yourself
+
+**Task:** Write a simple `HelloWora.java` with a `main` method. Compile it with `javac`, then run `javap -c HelloWora.class` in the terminal to view the bytecode instructions.
+
+- **Follow-up questions for the tutor:** *"Where in this output do you see any mention of Windows, Linux, or your CPU type? Who produced this file — the compiler or the JVM?"*
+
+**Hint:** *If bytecode contained machine-specific instructions, a Linux JVM would reject your Windows-compiled `.class` file — try copying it to a different OS (or an online Java runner) and running it.*
+
+---
+
+## Exercise 2: "Break the Chain" — Predict Before You Run
+
+**Task:** Given the three commands `javac Demo.java`, `java Demo`, and the `Demo.class` file, Zi must predict what happens if:
+1. You delete `Demo.class` but keep `Demo.java` and run `java Demo`
+2. You delete the JDK (keeping only the JRE) and try to run an existing `Demo.class`
+3. You keep the JDK but move `Demo.class` to a machine with no JVM installed
+
+- **Check:** Can Zi correctly identify *which stage* (compile vs. execute) fails in each case?
+
+**Hint:** *`javac` needs a .java file; `java` needs a .class file and a JVM — match each failure to the missing piece of the pipeline.*
+
+---
+
+## Exercise 3: "Debug the Mental Model" — Fix the Explanation in Code Comments
+
+**Task:** Give Zi this buggy comment to fix in code:
+
+```java
+// WORA works because javac converts source code directly
+// into machine code that every operating system understands.
+public class WoraCheck { ... }
+```
+
+**Task:** Rewrite the comment in 2–3 sentences so it correctly describes the pipeline (source → bytecode → JVM), then add a second comment explaining why the JVM must be *installed separately for each OS* if the `.class` file itself is universal.
+
+**Hint:** *Think about what the JVM translates bytecode *into* — and who has to do that translation differently on Windows vs. Linux.*
+
+---
+
+**Suggested session flow:** Run Exercise 1 first (concrete observation), then Exercise 2 (prediction = retention check), then Exercise 3 as the "explain in your own words" exit ticket before moving on to JRE vs. JDK or JIT compilation.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of the compiled bytecode produced by the Java Compiler (javac)?
+   A. .java
+   B. .class
+   C. .jvm
+   D. .exe
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [MEDIUM]: Which of the following allows Java to achieve "Write Once, Run Anywhere" platform independence?
+   A. The Java compiler converts source code directly into machine code
+   B. The JVM executes bytecode, which is platform-independent
+   C. Java programs are interpreted directly from .java files
+   D. Java source code can only run on one operating system
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q3 [EASY]: What is the correct signature of the entry point method for a standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static start(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [MEDIUM]: Which statement correctly describes how a Java program is compiled and executed?
+   A. Source code (.java) is compiled to bytecode (.class), which is executed by the JVM
+   B. Source code (.java) is executed directly by the JVM without compilation
+   C. Bytecode (.class) is compiled back into .java files by the javac compiler
+   D. The JVM compiles source code and the compiler executes the bytecode
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q5 [HARD]: Given the declaration final int MAX = 100; in Java, which of the following statements is TRUE?
+   A. MAX is a constant whose value can be reassigned once inside a loop
+   B. MAX is a constant whose value cannot be changed after initialization, and attempting to reassign it causes a compile-time error
+   C. MAX is automatically a static variable shared across all instances
+   D. MAX is a reference type that stores the memory address of the value 100
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Adam (S009)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Adam scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Great! Since Adam scored 100% on General Java fundamentals, here are 3 challenging, hands-on exercises that push into problem-solving territory:
+
+---
+
+## Exercise 1: Prime Number Sieve + Optimization
+
+**Task:** Write a program that prints all prime numbers from 2 to N (N given by the user). First, do it with a naive `isPrime()` check. Then, refactor it using the **Sieve of Eratosthenes** and compare execution times using `System.nanoTime()`.
+
+**Hint:** An array of `boolean` can track which numbers have been "crossed out."
+
+---
+
+## Exercise 2: Word Frequency Analyzer (HashMap challenge)
+
+**Task:** Read a sentence from the user and print each word with its frequency, sorted by frequency (highest first), then alphabetically for ties. Ignore case and punctuation.
+
+**Example:** `"The cat and the dog and the bird"` → `the: 3, and: 2, bird: 1, cat: 1, dog: 1`
+
+**Hint:** `HashMap` for counting, but sorting requires converting its entries into a `List<Map.Entry<...>>` with a custom `Comparator`.
+
+---
+
+## Exercise 3: Recursive Digit Manipulation
+
+**Task:** Write a recursive method (no loops!) that:
+- (a) Reverses the digits of an integer → `reverse(12345)` returns `54321`
+- (b) Sums the digits of a long number → `digitSum(9876)` returns `30`
+- Handle negative inputs gracefully.
+
+**Hint:** For reversal, think about how `reverse(n/10) * 10 + (n % 10)` builds up the result.
+
+---
+
+These exercises test algorithm design (1), data structures + comparators (2), and recursion fluency (3) — all natural next steps after mastering Java basics. Since Adam is strong, encourage the peer tutor to have him explain his reasoning aloud as he codes (a good habit for interviews too).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct signature of the main method that serves as the entry point of a standalone Java application?
+   A. public static void main(String[] args)
+   B. static public int main(String args)
+   C. void main(String[] args)
+   D. public void run(String[] args)
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q2 [EASY]: Which of the following is the file extension produced by the Java compiler (javac) after compiling source code?
+   A. .java
+   B. .bytecode
+   C. .class
+   D. .exe
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: Java achieves "Write Once, Run Anywhere" because the compiled bytecode is executed by which component?
+   A. The Java Compiler (javac)
+   B. The Java Virtual Machine (JVM)
+   C. The operating system directly
+   D. The Java Development Kit (JDK)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which statement about comments in Java is TRUE?
+   A. Single-line comments start with /* and end with */
+   B. Multi-line comments start with //
+   C. Single-line comments start with // and multi-line comments are enclosed in /* ... */
+   D. Java does not support multi-line comments
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Which of the following correctly describes the Java compilation and execution process?
+   A. The JVM translates .java source code directly into machine code at compile time
+   B. javac compiles .java files into bytecode (.class), which is then interpreted by the JVM
+   C. javac executes the source code and produces both .class and machine code files
+   D. The .class files are compiled by javac back into .java files before running
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Adam (S009)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 3 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+**Diagnostic Summary: Adam — Java Fundamentals**
+
+- **Compilation vs. execution (Question 1):** Adam chose option A instead of B, indicating confusion about what `javac` actually produces. He likely believes the compiler directly creates an executable or machine-code file, rather than understanding that `javac` produces **bytecode (.class files)** that run on the JVM. This is a foundational misconception — without it, discussions of platform independence, the role of the JVM, and the compile-then-run workflow will not make sense. **Tutor priority #1.**
+
+- **Primitive types and default values (Question 2):** Adam was asked to identify the FALSE statement and picked the wrong one, meaning he holds at least one incorrect belief about Java's primitives. Common misconceptions to probe: whether local variables get default values (they don't — only fields do), the correct defaults (`0` for numeric, `false` for boolean, `'\u0000'` for char), and the distinction between primitives and reference types (whose default is `null`).
+
+- **Recommended tutoring sequence:** Start with the **compilation pipeline** (source → bytecode → JVM), since it underpins everything else in Java; then address **primitive defaults and scope**, using a short hands-on exercise (e.g., print an uninitialized field vs. an uninitialized local variable) to make the field-vs-local distinction concrete. Follow up with a re-quiz on both concepts to confirm retention.
+
+AI Session Prep (For Tutor):
+# Hands-On Exercises for Adam's Tutoring Session
+
+## Exercise 1 — "What's in the .class?" (Compilation pipeline)
+
+Write a tiny `Hello.java` file, compile it with `javac Hello.java`, then run `ls` (or `dir`) in the folder **before** running anything. Adam must name the exact file(s) the compiler created, what type of code is inside them, and then run the program with the *correct* command — being able to explain why the command he uses is not `javac` again.
+
+> 💡 *Hint: "hex" — the JVM, not your operating system, is the thing that can read what `javac` made.*
+
+## Exercise 2 — Field vs. Local: The Compile-Trap
+
+Given a partially written class where a `static int count;` field is printed at the start of `main()` but a `int local;` is declared inside a method and printed one line later — predict which line compiles and which line won't, **before** typing anything. Then type it exactly and verify the prediction, and fix the broken line in two different ways.
+
+> 💡 *Hint: Java only "zeros things out" for variables it considers part of the object, not ones inside `{ }`.*
+
+## Exercise 3 — Default Value Detective
+
+Declare one of each as **fields only**: `int`, `double`, `boolean`, `char`, `String` — all uninitialized. Print them all and match each output to its default value; then Adam must explain why the `String` result is suspiciously different from the rest.
+
+> 💡 *Hint: ask yourself — is a `String` really "just a box holding a number," or does it point to something?
+
+---
+
+**Suggested session flow:** Exercise 1 → re-quiz Q1 concept → Exercise 2 → Exercise 3 → re-quiz Q2 concept. Keep each exercise to ~5 minutes of hands-on time; the goal is Adam *predicting* output before running, since his errors are conceptual, not syntactic.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct entry point (main method signature) that every standalone Java application must have?
+   A. public void main(String[] args)
+   B. static void main(String args)
+   C. public static void main(String[] args)
+   D. void main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q2 [EASY]: Which type of comment is used for multi-line comments in Java?
+   A. // ...
+   B. /* ... */
+   C. # ... #
+   D. -- ... --
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What does the Java compiler (javac) produce when compiling a .java source file?
+   A. Machine code executed directly by the CPU
+   B. Bytecode stored in a .class file
+   C. An executable .exe file
+   D. A text file with pseudocode
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q4 [MEDIUM]: What is the result of the expression 7 / 2 in Java, assuming both are int literals?
+   A. 3.5
+   B. 4
+   C. 3
+   D. 7.0
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Which statement about primitive data types and default values in Java is FALSE?
+   A. The default value of a boolean instance variable is false
+   B. The default value of an int array element instantiated with new is 0
+   C. The default value of a String reference instance variable is null
+   D. The default value of a char instance variable is ' ' (a blank space)
+   Student Answer: B | Correct Answer: D (WRONG)
+
+==================================================
+
+==================================================
+STUDENT: Adam (S009)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Adam scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Great — since Adam has mastered the fundamentals of General Java, here are 3 hands-on exercises designed to stretch his problem-solving skills:
+
+---
+
+**Exercise 1: Word Frequency Counter**
+Write a program that reads a sentence from the user, then prints each unique word and how many times it appears, sorted from most to least frequent. Words should be case-insensitive ("The" and "the" count as the same word).
+
+*Hint: A `HashMap<String, Integer>` pairs naturally with counting — think about how you'd sort the entries afterwards.*
+
+---
+
+**Exercise 2: Pascal's Triangle Generator**
+Generate and print the first N rows of Pascal's Triangle, where N is entered by the user. Each row must be stored in an `int[]` array, and each row should be built from the previous one (no factorial formulas allowed!).
+
+*Hint: Each element at position i in a row is the sum of elements at positions i-1 and i in the row above — but be careful at the edges.*
+
+---
+
+**Exercise 3: Roman Numeral Converter**
+Write a program with two methods: one that converts an integer (1–3999) into a Roman numeral, and one that converts a Roman numeral string back into an integer. Validate input and handle invalid cases (e.g., 4000, "IIII", "ABC") with a custom exception.
+
+*Hint: For both directions, a parallel array of value/symbol pairs like {1000, "M", 900, "CM", ...} lets one loop do all the work — and watch how "IV" differs from "VI".*
+
+---
+
+**Suggested session flow:** Let Adam pick one to start, have him talk through his approach *before* coding (whiteboard or comments first), and only reveal the hint if he's stuck for more than 5 minutes. If he finishes all three quickly, a good extension is asking him to refactor one solution to handle edge cases he missed.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following best describes Java's platform independence?
+   A. Java programs run only on Windows machines
+   B. Java bytecode can run on any device with a JVM, achieving "Write Once, Run Anywhere"
+   C. Java compiles directly to native machine code for each platform
+   D. Java requires rewriting the source code for each operating system
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: What is the correct signature of the entry point method that every standalone Java application must have?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static start(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What is the output of the Java Compiler (javac) when compiling a source file named Hello.java?
+   A. Hello.exe, a native executable file
+   B. Hello.java bytecode, stored inside the source file
+   C. Hello.class, a bytecode file executed by the JVM
+   D. Hello.jar, a compressed archive of classes
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q4 [EASY]: Which statement correctly describes comments and statement terminators in Java?
+   A. All statements end with a colon (:) and comments use /* */ only
+   B. Statements end with a semicolon (;), single-line comments start with //, and multi-line comments are enclosed in /* ... */
+   C. Statements end with a period (.) and comments start with #
+   D. Comments must be written inside curly braces, and statements end with a semicolon (;)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q5 [MEDIUM]: Arrange the stages of a Java program correctly: what does the source code (.java) go through before execution?
+   A. The JVM compiles the source code directly into machine code and then executes it
+   B. The .java file is interpreted line-by-line by javac without producing bytecode
+   C. The Java Compiler (javac) compiles the source code into bytecode (.class), which is then executed by the JVM
+   D. The .java file is first executed by the JVM and then compiled into a .class file
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+

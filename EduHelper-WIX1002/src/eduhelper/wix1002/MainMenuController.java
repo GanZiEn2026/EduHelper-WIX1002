@@ -258,7 +258,8 @@ public class MainMenuController {
                 root = loader.load();
 
                 TutorRequestsController reqController = loader.getController();
-                reqController.initData((Tutor) currentUser, fileManager, sessions, sessionCount);
+                reqController.initData((Tutor) currentUser, users, userCount,
+                        fileManager, sessions, sessionCount);
                 contentArea.getChildren().setAll(root);
 
             } else if (currentUser instanceof Student) {
