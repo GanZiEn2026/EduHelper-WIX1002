@@ -4,3 +4,4 @@ S004|T004|4|very patient|SES012
 S004|T005|5|explain very well and patient|SES016
 S009|T005|5|tutor has very clear logic|SES017
 S009|T005|5|Tutor has very strong fundamental in teaching|SES018
+S004|T004|5||SES013

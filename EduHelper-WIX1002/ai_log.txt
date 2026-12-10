@@ -2936,3 +2936,307 @@ Q5 [MEDIUM]: Arrange the stages of a Java program correctly: what does the sourc
 
 ==================================================
 
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+# Advanced Exercises for Student Zi — General Java (1-on-1 Session)
+
+Since Zi has mastered the fundamentals of General Java, these exercises focus on **challenging problem-solving** — combining logic building, data handling, and edge-case thinking.
+
+---
+
+## Exercise 1: Number Digit Analyzer
+Write a program that reads an integer (can be negative) and prints:
+- The sum of its digits
+- The digit that appears most frequently (handle ties by printing the smallest digit)
+
+**Input example:** `-47184` → Sum: 24, Most frequent: 4
+
+> 💡 **Hint:** Think about how to process a number digit-by-digit without converting it to a String — what does `% 10` and `/ 10` give you?
+
+---
+
+## Exercise 2: Array Rotation Without Extra Array
+Given an array of integers and a number `k`, rotate the array to the right by `k` positions **in-place** (no new array allowed, no built-in rotation methods).
+
+**Input example:** `[1, 2, 3, 4, 5, 6, 7]`, `k = 3` → `[5, 6, 7, 1, 2, 3, 4]`
+
+> 💡 **Hint:** Try reversing three separate sections of the array — what happens if you reverse the whole thing first?
+
+---
+
+## Exercise 3: Nested Loop Pattern Challenge
+Print the following diamond pattern for any odd number `n` (rows = n). Then identify *which* loop controls rows vs. spaces vs. stars, and explain why.
+
+**Output for `n = 5`:**
+```
+  *
+ ***
+*****
+ ***
+  *
+```
+
+> 💡 **Hint:** Work out a formula connecting the row number to the count of spaces and stars — `Math.abs()` on a centered row index might help.
+
+---
+
+### Suggested Session Flow (30 min)
+1. **Warm-up (5 min):** Quick Q&A on `while` vs `do-while` vs `for` loops to confirm mastery.
+2. **Exercises (20 min):** Let Zi attempt each one solo; step in only with guiding questions, not code.
+3. **Debrief (5 min):** Have Zi explain their solution out loud — teaching it back is the best confirmation of mastery.
+
+**Extension if Zi finishes early:** Ask them to refactor Exercise 2 into a reusable method with input validation (e.g., `k` larger than array length, null arrays).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: Which of the following is the correct entry point of a standalone Java application?
+   A. public static void main(String[] args)
+   B. public void start(String[] args)
+   C. static void Main(String args)
+   D. public static start(String[] args)
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q2 [EASY]: What is the result of compiling a Java source file (.java) with the Java Compiler (javac)?
+   A. Machine code (.exe)
+   B. Bytecode (.class)
+   C. Assembly code (.asm)
+   D. Source code (.txt)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q3 [MEDIUM]: What does the Java Virtual Machine (JVM) enable through the execution of bytecode?
+   A. Write Once, Run Anywhere (platform independence)
+   B. Automatic garbage collection of source files
+   C. Conversion of .class files back to .java files
+   D. Faster compilation of source code
+   Student Answer: A | Correct Answer: A (CORRECT)
+
+Q4 [MEDIUM]: Which statement about Java comments is correct?
+   A. // starts a multi-line comment
+   B. /* ... */ is used for single-line comments only
+   C. // starts a single-line comment and /* ... */ encloses a multi-line comment
+   D. Java does not support comments
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Consider: final double PI = 3.14159; — which of the following is TRUE about this declaration?
+   A. PI is a variable whose value can be reassigned later in the program
+   B. PI is a constant declared with the final keyword and attempting to reassign it causes a compilation error
+   C. final is used to declare a floating-point literal, not a constant
+   D. PI must always be declared inside a method to be a constant
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 4 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+# Diagnostic Report: Student Zi — Java Compilation & Execution Model
+
+**Topic:** Java "Write Once, Run Anywhere" (WORA)
+
+**Missed Question:** *Java achieves "Write Once, Run Anywhere" primarily through which mechanism?* — Student selected A (compiler-based/native compilation), but the correct answer was B (bytecode executed on the JVM).
+
+---
+
+## Key Conceptual Weaknesses & Tutoring Priorities
+
+- **Confusion about Java's compilation target (highest priority).** Zi appears to believe the Java compiler translates source code directly into native machine code. In reality, `javac` compiles source code into **platform-independent bytecode** (`.class` files). Start the session by drawing the two-stage pipeline: source code → bytecode (by the compiler) → native machine code (by the JVM at runtime). This distinction is the single concept the missed question hinges on.
+
+- **Unclear role of the JVM vs. the compiler in portability.** The student likely doesn't understand that the JVM, not the compiler, is what makes Java portable: each platform has its own JVM implementation that interprets/JIT-compiles the *same* bytecode. A useful framing: the compiler is platform-*independent*, while the JVM is platform-*specific* — which is the reverse of what Zi's answer implies. A short comparison with C/C++ (where the compiler *does* target a specific machine) may resolve the misconception.
+
+- **Gaps in runtime execution vocabulary that will compound later.** Since the answer suggests unfamiliarity with "bytecode" and "JVM," related concepts like the Java Runtime Environment (JRE), JIT compilation, and the "compile once, execute everywhere" consequence of WORA are probably also shaky. A quick diagram-based check-in on these terms (plus having Zi re-explain WORA in their own words) will confirm the fix before moving on to more advanced topics like Java's architecture-neutral data types or the class loading process.
+
+---
+
+**Recommended first session focus:** ~10 minutes on the source → bytecode → JVM pipeline with a side-by-side C++ vs. Java compilation diagram, then a quick oral re-check of the WORA explanation.
+
+AI Session Prep (For Tutor):
+# Hands-On Exercises for Zi's Tutoring Session (Topic: Java Compilation & Execution Model)
+
+These exercises are designed to directly attack the misconception that `javac` produces native machine code. Each one is short (5–10 min), works on any machine with the JDK installed, and uses **observable evidence** rather than lecture-style explanation.
+
+---
+
+## Exercise 1: "Catch the Compiler Red-Handed" — Inspect a `.class` File
+
+**Task:** Write a `Hello.java` file with a simple `main` method. Compile it with `javac Hello.java`, then open the resulting `Hello.class` file in a text editor (or run `javap -c Hello`).
+
+```java
+public class Hello {
+    public static void main(String[] args) {
+        System.out.println("Hello, bytecode!");
+    }
+}
+```
+
+**Answer these out loud:**
+- Can you read the contents as normal assembly for your CPU? Is it plain readable Java source?
+- What does `javap -c` show you? (Look up what instructions like `getstatic` and `invokevirtual` are executing *on*.)
+
+💡 **Hint:** If `javac` produced *native* machine code, this file would only run on *this* CPU architecture — try predicting what would happen if you emailed it to a friend on a Mac, then test it.
+
+---
+
+## Exercise 2: "The Portable File Test" — Run Bytecode Without Recompiling
+
+**Task:** Take the `Hello.class` file from Exercise 1 and run it using **only the JVM** (`java Hello`). Then write a one-line C++ equivalent, compile it with `g++`, and try to run *that* on a different platform (or look up what happens when you do).
+
+**Fill in this table:**
+
+| | Java `.class` file | C++ `a.out` binary |
+|---|---|---|
+| Created by... | | |
+| Runs on a different OS without recompiling? | | |
+| Needs what installed to run? | | |
+
+💡 **Hint:** Only *one* of these files is a "recipe"; the other is a meal cooked for a specific kitchen — figure out which is which and who the "translator" is on each machine.
+
+---
+
+## Exercise 3: "Fix the Broken Explanation" — Trace the Full Pipeline in Code Comments
+
+**Task:** Below is Zi's (incorrect) explanation from the quiz, written as a comment. Write a small Java program that prints each stage of the pipeline in the correct order — one `System.out.println` per stage — and **rewrite the comment** accurately:
+
+```java
+// ORIGINAL (Zi's version — WRONG):
+// "javac translates my source code into machine code that my CPU runs directly."
+
+public class Pipeline {
+    public static void main(String[] args) {
+        // TODO: print the 3 stages in order, e.g.:
+        // Stage 1: Hello.java  →  (what tool? what does it produce?)
+        // Stage 2: ???         →  (what tool executes this? where does JIT fit in?)
+        // Stage 3: ???         →  (what actually reaches the CPU?)
+    }
+}
+// TODO: Rewrite the comment above in one accurate sentence.
+```
+
+💡 **Hint:** Your program's *source* and *bytecode* never change across platforms — name the one component that *does* differ per platform, and where in your 3 stages it does its job.
+
+---
+
+**Tutor notes:** Exercise 1 targets the highest-priority weakness (compilation target), Exercise 2 targets the JVM-vs-compiler portability role via the C++ contrast, and Exercise 3 serves as the oral re-check — have Zi read their corrected comment and pipeline aloud as their "WORA in their own words" exit ticket before moving on.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What does the Java compiler (javac) produce when compiling a .java source file?
+   A. Machine code (.exe)
+   B. Bytecode (.class)
+   C. Assembly code (.asm)
+   D. HTML (.html)
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which of the following is the correct signature of the main method that serves as the entry point of a standalone Java application?
+   A. public void main(String[] args)
+   B. static void main(int[] args)
+   C. public static void main(String[] args)
+   D. public static main(String args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [EASY]: Java achieves "Write Once, Run Anywhere" primarily through which mechanism?
+   A. The Java compiler translates code directly to native machine code for each OS
+   B. The JVM executes compiled bytecode, which is platform-independent
+   C. Java source code is interpreted line-by-line without compilation
+   D. Java programs can only run on Windows machines
+   Student Answer: A | Correct Answer: B (WRONG)
+
+Q4 [MEDIUM]: What is the purpose of the single-line comment symbol // and the multi-line comment delimiters /* ... */ in Java?
+   A. They are compiled into documentation automatically
+   B. They are ignored by the compiler and used to explain code
+   C. They terminate the program execution
+   D. They declare constants and variables
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q5 [HARD]: Consider the following code snippet: int result = 7 / 2; What is the value of result and why?
+   A. 3.5, because Java always performs floating-point division
+   B. 3, because integer division truncates the decimal portion
+   C. 4, because Java rounds the result to the nearest integer
+   D. 2, because / computes the remainder
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+
+==================================================
+STUDENT: Zi (S004)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Zi scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+# Peer Tutor Session Plan — Student Zi (General Java)
+
+**Status:** 100% mastery. Goal: stretch into problem-solving beyond basic syntax.
+
+---
+
+## Exercise 1: Reverse Number & Palindrome Check (Logic + Loops)
+Ask Zi to write a method `boolean isPalindrome(int n)` that returns `true` if the number reads the same backward (e.g., 12321 → true, 1234 → false). Do it using only arithmetic (%, /) — **no strings allowed**.
+
+> 💡 *Hint: Extract digits from the right one at a time and "build" the reversed number with `rev = rev * 10 + digit`.*
+
+---
+
+## Exercise 2: Word Frequency Map (Collections + Strings)
+Given a sentence like `"the quick brown fox jumps over the lazy dog the end"`, print each unique word with its count, sorted by count descending.
+
+> 💡 *Hint: A `HashMap` stores the counts — but Maps don't guarantee order, so think about what happens after counting.*
+
+---
+
+## Exercise 3: Custom Exception — Simple Bank Account (OOP + Error Handling)
+Create a `BankAccount` class with `deposit()` and `withdraw()`. Define a custom `InsufficientFundsException` and throw it when a withdrawal exceeds the balance. Write a small `main` that catches it and prints a friendly message.
+
+> 💡 *Hint: Custom exceptions just need to `extends Exception` (or `RuntimeException`) — then decide which one fits a checked vs. unchecked scenario.*
+
+---
+
+**Tutor note:** Zi is strong on fundamentals, so push for edge cases (negative inputs, empty string, zero-balance account) rather than repeating basics. If all three are solved quickly, ask Zi to refactor Exercise 2 using Java Streams.
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the file extension of Java bytecode produced by the Java compiler (javac)?
+   A. .java
+   B. .class
+   C. .bytecode
+   D. .jvm
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q2 [EASY]: Which of the following is the correct signature of the main method in a standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. public static main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q3 [MEDIUM]: What is the primary purpose of the Java Virtual Machine (JVM)?
+   A. To compile Java source code into bytecode
+   B. To enable "Write Once, Run Anywhere" by executing bytecode
+   C. To convert bytecode back into .java files
+   D. To manage Java source file organization
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which statement about Java comments is TRUE?
+   A. // starts a multi-line comment
+   B. /* ... */ starts a single-line comment
+   C. Comments must be enclosed in curly braces
+   D. // starts a single-line comment while /* ... */ encloses a multi-line comment
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q5 [HARD]: Consider the compilation process of a Java program. Which statement is TRUE?
+   A. javac executes bytecode directly on the hardware
+   B. The JVM compiles .java files into bytecode before execution
+   C. Java source code (.java) is compiled by javac into bytecode (.class), which is then executed by the JVM
+   D. Java source files are interpreted directly without any compilation step
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+==================================================
+

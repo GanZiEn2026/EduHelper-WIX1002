@@ -3,7 +3,7 @@ package eduhelper.wix1002;
 // Load and save all data using plain text files
 
 // users.txt:
-// STUDENT|id|name|password|contact|courseCode|subject|topic|budget|test1|test2|teachingMode
+// STUDENT|id|name|password|contact|courseCode|subject|topic|budget|test1|test2|test1Done|teachingMode
 // TUTOR|id|name|password|contact|courseCode|diagnosticScore|hourlyRate|ratingSum|ratingCount|teachingMode
 
 // sessions.txt:
@@ -32,8 +32,9 @@ public class FileManager {
                 String[] parts = line.split("\\|");
                 
                 //parts[0] tells STUDENT or TUTOR
-                 //Student (12 fields = new format with test1Done flag,
-                //         11 fields = old format without it - both load)
+                //Student (13 fields = includes teachingMode,
+                //         12 fields = test1Done flag,
+                //         11 fields = old format without it - all load)
                 if(parts[0].equals("STUDENT") && parts.length >= 11){
                     Student s = new Student(parts[1],parts[2],parts[3],parts[4]);
                     s.setCourseCode(parts[5]);
@@ -46,6 +47,9 @@ public class FileManager {
                     // still implies done via isTest1Done()).
                     if (parts.length >= 12 && parts[11].equals("1")) {
                         s.markTest1Done();
+                    }
+                    if (parts.length >= 13 && !parts[12].trim().isEmpty()) {
+                        s.setTeachingMode(parts[12].trim());
                     }
                     users[count]=s;
                     count ++;
@@ -93,11 +97,14 @@ public class FileManager {
                 User u = users[i];
                 if (u instanceof Student) {
                     Student s = (Student) u;
+                    String mode = (s.teachingMode == null || s.teachingMode.trim().isEmpty())
+                            ? "Online" : s.teachingMode.trim();
                     writer.println("STUDENT|" + s.userId + "|" + s.name + "|" + s.password
                             + "|" + s.contact + "|" + s.courseCode + "|" + s.subject
                             + "|" + s.topic + "|" + s.budget
                             + "|" + s.test1score + "|" + s.test2score
-                            + "|" + (s.isTest1Done() ? "1" : "0"));
+                            + "|" + (s.isTest1Done() ? "1" : "0")
+                            + "|" + mode);
                 } else if (u instanceof Tutor) {
                     Tutor t = (Tutor) u;
                     writer.println("TUTOR|" + t.userId + "|" + t.name + "|" + t.password
@@ -310,3 +317,4 @@ public class FileManager {
         return text;
     }
 }
+
