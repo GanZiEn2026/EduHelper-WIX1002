@@ -3240,3 +3240,80 @@ Q5 [HARD]: Consider the compilation process of a Java program. Which statement i
 
 ==================================================
 
+==================================================
+STUDENT: Adam (S009)
+SUBJECT: WIX1002 | TOPIC: 
+SCORE: 5 / 5
+
+--- AI WEAKNESS ANALYSIS ---
+Student Adam scored 100% on topic . Recommend advancing to challenging problem-solving exercises.
+
+AI Session Prep (For Tutor):
+Great news — Adam has fully mastered the fundamentals, so these exercises push into **problem-solving and applied logic** rather than syntax recall. Here are 3 hands-on exercises for the tutoring session:
+
+---
+
+## Exercise 1: Number Theory Loop — "Prime Factorizer"
+
+**Task:** Write a program that reads an integer `n` from the user and prints its **prime factorization**, e.g. `60 → 2 2 3 5`. Handle invalid input (`n ≤ 1`) gracefully without crashing.
+
+**Hint:** Repeatedly divide `n` by the smallest divisor that leaves no remainder, starting from 2.
+
+---
+
+## Exercise 2: Array Manipulation — "In-Place Rotation"
+
+**Task:** Given an array like `{1, 2, 3, 4, 5}` and a number `k = 2`, rotate the array **to the right by k positions** *without using a second array* (in-place). Output: `{4, 5, 1, 2, 3}`.
+
+**Hint:** Try reversing three segments of the array instead of shifting elements one by one.
+
+---
+
+## Exercise 3: Design & Decomposition — "Mini Text Analyzer"
+
+**Task:** Read a sentence from the user and build a small program with at least **two methods** that: (a) return the *longest word*, and (b) return whether the sentence is a *palindrome* (ignoring spaces, punctuation, and case). Print both results.
+
+**Hint:** `split()` for words, and normalize the string (uppercase, strip non-letters) before comparing it to its reverse.
+
+---
+
+**Tutoring tips:** Let Adam attempt each one solo for ~10 minutes first; intervene only if he's stuck on *approach*, not syntax. Exercise 3 also opens a natural discussion on method design and `String` API methods. If he finishes early, ask him to add **unit-style test cases** (edge cases: empty string, single character, `k` larger than array length).
+
+--- QUESTIONS & STUDENT ANSWERS ---
+Q1 [EASY]: What is the correct signature of the main method that serves as the entry point for every standalone Java application?
+   A. public void main(String args)
+   B. static void main(String[] args)
+   C. public static void main(String[] args)
+   D. void main(String[] args)
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q2 [EASY]: Which of the following is used to declare a constant in Java?
+   A. const
+   B. static
+   C. fixed
+   D. final
+   Student Answer: D | Correct Answer: D (CORRECT)
+
+Q3 [MEDIUM]: What is the result of the expression 7 / 2 in Java when both operands are int?
+   A. 3.5
+   B. 3
+   C. 4
+   D. 3.0
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+Q4 [MEDIUM]: Which of the following is NOT a primitive data type in Java?
+   A. char
+   B. boolean
+   C. String
+   D. double
+   Student Answer: C | Correct Answer: C (CORRECT)
+
+Q5 [HARD]: Java source code is compiled by the Java Compiler (javac) into bytecode, which is then executed by the JVM. This feature enables which well-known Java slogan?
+   A. Compile once, run forever
+   B. Write Once, Run Anywhere
+   C. Code once, execute everywhere
+   D. Build once, deploy all
+   Student Answer: B | Correct Answer: B (CORRECT)
+
+==================================================
+

@@ -51,3 +51,6 @@
 [Aisyah (Tutor)] How about RM11.00/hr instead? That reflects my qualification and rating.
 [Adam (Student)] I would like 1 hour(s) of tutoring at RM10.50/hr.
 [Aisyah (Tutor)] Deal! RM10.50/hr works for me. See you in class!
+### SES019
+[Adam (Student)] I would like 2 hour(s) of tutoring at RM9.00/hr.
+[Aisyah (Tutor)] How about RM10.00/hr instead? That reflects my qualification and rating.
